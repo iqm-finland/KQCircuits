@@ -40,11 +40,11 @@ class Marker(Element):
     def produce_geometry(self):
         """Produce common marker geometry."""
 
-        layer_gap = self.get_layer("base_metal_gap_wo_grid")
-        layer_pads = self.get_layer("airbridge_pads")
-        layer_flyover = self.get_layer("airbridge_flyover")
-        layer_gap_for_ebl = self.get_layer("base_metal_gap_for_EBL")
-        layer_protection = self.get_layer("ground_grid_avoidance")
+        layer_gap = self.get_layer("base_metal_gap_wo_grid", self.active_face)
+        layer_pads = self.get_layer("airbridge_pads", self.active_face)
+        layer_flyover = self.get_layer("airbridge_flyover", self.active_face)
+        layer_gap_for_ebl = self.get_layer("base_metal_gap_for_EBL", self.active_face)
+        layer_protection = self.get_layer("ground_grid_avoidance", self.active_face)
 
         def insert_to_main_layers(shape):
             self.cell.shapes(layer_gap).insert(shape)

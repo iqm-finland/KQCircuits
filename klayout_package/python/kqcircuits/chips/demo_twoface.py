@@ -149,12 +149,15 @@ class DemoTwoface(Chip):
         point_3 = point_2 + pya.DPoint(-400 if mirrored else 400, 0)
         point_4 = point_3 + pya.DPoint(-100 if mirrored else 100, 0)
 
+        face_across_vacuum = self.stack.face_x_vac(self.face_ids, self.active_face)
+        face_id_across_vacuum = self.stack.face_id_x_vac(self.face_ids, self.active_face)
+
         waveguide_inst, _ = self.insert_cell(
             WaveguideComposite,
             nodes=[
                 Node(point_1),
                 Node(point_2),
-                Node(point_3, face_id=self.face_ids[1]),
+                Node(point_3, face_id=face_id_across_vacuum),
                 Node(point_4),
             ],
         )
@@ -171,7 +174,7 @@ class DemoTwoface(Chip):
             end_point=meander_end,
             length=float(self.readout_res_lengths[qubit_nr - 1]) - length_nonmeander,
             meanders=5,
-            face_ids=[self.face_ids[1]],
+            active_face=face_across_vacuum,
         )
 
         # capacitor and tcross waveguide connecting resonator to probeline
@@ -182,7 +185,7 @@ class DemoTwoface(Chip):
         else:
             cap_rot = 0
             tcross_rot = 3
-        cap_cell = self.add_element(FingerCapacitorSquare, finger_number=cap_finger_nr, face_ids=[self.face_ids[1]])
+        cap_cell = self.add_element(FingerCapacitorSquare, finger_number=cap_finger_nr, active_face=face_across_vacuum)
         cap_ref_rel = self.get_refpoints(cap_cell, pya.DTrans(cap_rot, False, 0, 0))
         cap_trans = pya.DTrans(cap_rot, False, meander_end + cap_ref_rel["base"] - cap_ref_rel["port_a"])
         _, cap_ref_abs = self.insert_cell(cap_cell, cap_trans)
@@ -192,7 +195,7 @@ class DemoTwoface(Chip):
             WaveguideCoplanarSplitter,
             lengths=[half_wg, half_wg, half_wg + 30],
             port_names=["right", "left", "bottom"],
-            face_ids=[self.face_ids[1]],
+            active_face=face_across_vacuum,
         )
         tcross_ref_rel = self.get_refpoints(tcross_cell, pya.DTrans(tcross_rot, False, 0, 0))
         tcross_trans = pya.DTrans(tcross_rot, False, cap_ref_abs["port_b"] - tcross_ref_rel["port_bottom"])
@@ -204,8 +207,11 @@ class DemoTwoface(Chip):
 
     def produce_probeline(self, probeline_name, qubit_a_nr, qubit_b_nr, mirrored, cap_finger_nr):
 
+        face_across_vacuum = self.stack.face_x_vac(self.face_ids, self.active_face)
+        face_id_across_vacuum = self.stack.face_id_x_vac(self.face_ids, self.active_face)
+
         cap_cell = self.add_element(
-            FingerCapacitorTaper, finger_number=cap_finger_nr, taper_length=20, face_ids=[self.face_ids[1]]
+            FingerCapacitorTaper, finger_number=cap_finger_nr, taper_length=20, active_face=face_across_vacuum
         )
         cap_trans = pya.DTrans(3, False, self.refpoints[f"PL{qubit_a_nr}_port_left"] + pya.DPoint(0, 700))
         _, cap_ref_abs = self.insert_cell(cap_cell, cap_trans)
@@ -222,7 +228,7 @@ class DemoTwoface(Chip):
                         self.refpoints[f"{probeline_name}-IN_port_corner"].y - 1000,
                     )
                 ),
-                Node(cap_ref_abs["port_a"] + pya.DPoint(0, 700), face_id=self.face_ids[1]),
+                Node(cap_ref_abs["port_a"] + pya.DPoint(0, 700), face_id=face_id_across_vacuum),
                 Node(cap_ref_abs["port_a"]),
             ],
         )
@@ -237,7 +243,7 @@ class DemoTwoface(Chip):
                 Node(cap_ref_abs["port_b"]),
                 Node(self.refpoints[f"PL{qubit_a_nr}_port_{port_1_side}"]),
             ],
-            face_ids=[self.face_ids[1]],
+            active_face=face_across_vacuum,
         )
 
         # segment 3
@@ -247,7 +253,7 @@ class DemoTwoface(Chip):
                 Node(self.refpoints[f"PL{qubit_a_nr}_port_{port_2_side}"]),
                 Node(self.refpoints[f"PL{qubit_b_nr}_port_{port_1_side}"]),
             ],
-            face_ids=[self.face_ids[1]],
+            active_face=face_across_vacuum,
         )
 
         # segment 4
@@ -264,7 +270,7 @@ class DemoTwoface(Chip):
                 ),
                 Node(
                     self.refpoints[f"PL{qubit_b_nr}_port_right"] + pya.DPoint(0, -1400),
-                    face_id=self.face_ids[1],
+                    face_id=face_id_across_vacuum,
                 ),
                 Node(self.refpoints[f"PL{qubit_b_nr}_port_{port_2_side}"]),
             ],

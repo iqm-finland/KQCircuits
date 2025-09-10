@@ -52,7 +52,6 @@ class QualityFactorTwoface(Chip):
         ["capped"] * 6,
         docstring="Choices: 'capped', 'twoface', 'etched', 'solid'",
     )
-    resonator_faces = Param(pdt.TypeList, "Resonator face order list", [0, 1])
     connector_distances = Param(
         pdt.TypeList,
         "Resonator input to face to face connector",
@@ -99,7 +98,6 @@ class QualityFactorTwoface(Chip):
         left_connector = face1_box.left + self.x_indentation
         right_connector = face1_box.right - self.x_indentation
         mid_y = face1_box.center().y
-        resonator_face_ids = [self.face_ids[int(i)] for i in self.resonator_faces]
 
         n_resonators = len(self.res_lengths)
         start_x = left_connector + self.spiral_box_width
@@ -133,9 +131,9 @@ class QualityFactorTwoface(Chip):
                 ),
                 Node(pya.DPoint(left_x, self.refpoints["PL-1-IN_port"].y)),
                 Node(pya.DPoint(left_x, mid_y)),
-                Node(pya.DPoint(left_connector, mid_y), face_id=resonator_face_ids[0]),
+                Node(pya.DPoint(left_connector, mid_y), face_id=self.face_ids[self.active_face]),
                 *splitter_nodes,
-                Node(pya.DPoint(right_connector, mid_y), face_id=self.face_ids[0]),
+                Node(pya.DPoint(right_connector, mid_y), face_id=self.face_ids[self.active_face]),
                 Node(pya.DPoint(right_x, mid_y)),
                 Node(pya.DPoint(right_x, self.refpoints["PL-1-OUT_port"].y)),
                 Node(
@@ -160,7 +158,6 @@ class QualityFactorTwoface(Chip):
                 float(self.n_fingers[i]),
                 float(self.l_fingers[i]),
                 self.type_coupler[i],
-                resonator_face_ids,
                 self.resonator_types[i],
                 float(self.connector_distances[i]),
                 float(self.extra_resonator_avoidance[i]),
@@ -177,7 +174,6 @@ class QualityFactorTwoface(Chip):
         n_fingers,
         l_fingers,
         type_coupler,
-        face_ids,
         resonator_type="capped",
         connector_distance=0.0,
         extra_resonator_avoidance=0.0,
@@ -199,7 +195,6 @@ class QualityFactorTwoface(Chip):
             n_fingers: Capacitor finger number, or finger_control for ``SmoothCapacitor``
             l_fingers: Capacitor finger length
             type_coupler: Type of capacitor, see ``cap_params``
-            face_ids: list of face ids for the resonator
             resonator_type: String, type of resonator, one of ``etched``, ``capped``, ``solid`` or ``twoface``
             connector_distance: For ``twoface`` resonators, distance of the flip chip connector starting from capacitor
             extra_resonator_avoidance: Extra ``ground_grid_avoidance`` margin around the resonator
@@ -225,7 +220,6 @@ class QualityFactorTwoface(Chip):
             l_fingers,
             type_coupler,
             protect_opposite_face=protect_opposite_face,
-            face_ids=face_ids,
             a=self.a_capped,
             b=self.b_capped,
             a2=a,
@@ -278,7 +272,6 @@ class QualityFactorTwoface(Chip):
             length=length,
             a=a,
             b=b,
-            face_ids=face_ids,
             protect_opposite_face=protect_opposite_face,
             **res_params,
             inst_name=f"resonator{i}",

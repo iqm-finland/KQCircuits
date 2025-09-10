@@ -1293,7 +1293,7 @@ class Simulation:
             a=waveguide_a,
             b=waveguide_b,
             etch_opposite_face=etch_opposite_face,
-            face_ids=[self.face_ids[face]],
+            active_face=face,
         )
 
         self.cell.insert(pya.DCellInstArray(tl.cell_index(), pya.DTrans()))

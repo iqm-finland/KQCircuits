@@ -48,8 +48,8 @@ class Fluxline(Element):
             right_gap (DPolygon): polygon for the right gap
         """
         # transfer to qubit coordinates
-        self.cell.shapes(self.get_layer("base_metal_gap_wo_grid")).insert(left_gap)
-        self.cell.shapes(self.get_layer("base_metal_gap_wo_grid")).insert(right_gap)
+        self.cell.shapes(self.get_layer("base_metal_gap_wo_grid", self.active_face)).insert(left_gap)
+        self.cell.shapes(self.get_layer("base_metal_gap_wo_grid", self.active_face)).insert(right_gap)
         # protection
         protection = (
             pya.Region([p.to_itype(self.layout.dbu) for p in [right_gap, left_gap]])

@@ -45,11 +45,23 @@ class FlipChipConnectorRf(Element):
     connector_b = Param(pdt.TypeDouble, "Gap width at the connector area", 40, unit="μm")
     round_connector = Param(pdt.TypeBoolean, "Use round connector shape", False)
     n_center_bumps = Param(pdt.TypeInt, "Number of center bumps in series", 1)
+    face_id_across_vacuum = Param(pdt.TypeString, "Face id of the face across from the active face", "")
 
     def build(self):
 
+        # get opposite face
+        logging.info(f"FlipChipConnectorRf.build() face_ids {self.face_ids}, active_face {self.active_face}")
+        if self.face_id_across_vacuum == "":
+            self.face_id_across_vacuum = self.stack.get_face_info(self.face_ids[self.active_face]).face_id_across_vacuum
+        self.face_across_vacuum = self.face_ids.index(self.face_id_across_vacuum)
+
         # Flip-chip bump
-        bump = self._get_bump()
+        bump_active_face = self.active_face
+        if self.stack.ml_stack is not None:
+            if self.face_ids[self.active_face] in self.stack.ml_stack[:-1]:
+                bump_active_face = self.face_ids.index(self.stack.ml_stack[-1])
+
+        bump = self._get_bump(face=bump_active_face)
         for i in range(self.n_center_bumps):
             self.insert_cell(bump, pya.DTrans((i - (self.n_center_bumps - 1) / 2) * self.inter_bump_distance, 0))
         bump_ref = self.get_refpoints(bump)
@@ -107,8 +119,8 @@ class FlipChipConnectorRf(Element):
                     face,
                 )
 
-            produce_shape(0, self.a, self.b, 0, 0)
-            produce_shape(1, eval_a2(self), eval_b2(self), 180, self.output_rotation - 180)
+            produce_shape(self.active_face, self.a, self.b, 0, 0)
+            produce_shape(self.face_across_vacuum, eval_a2(self), eval_b2(self), 180, self.output_rotation - 180)
 
         else:
             # Taper geometry
@@ -118,7 +130,8 @@ class FlipChipConnectorRf(Element):
             self.insert_cell(
                 Launcher,
                 trans,
-                self.face_ids[0],
+                inst_name=self.face_ids[self.active_face],
+                active_face=self.active_face,
                 s=s,
                 l=self.connector_a,
                 a_launcher=self.connector_a,
@@ -142,20 +155,22 @@ class FlipChipConnectorRf(Element):
                     pya.DPoint(l, -ubm / 2),
                     pya.DPoint(l - ibm, -ubm / 2),
                 ]
-                self.cell.shapes(self.get_layer("base_metal_addition", self.face_ids[1])).insert(pya.DPolygon(pts))
+                self.cell.shapes(self.get_layer("base_metal_addition", self.face_ids[self.face_across_vacuum])).insert(
+                    pya.DPolygon(pts)
+                )
 
                 lc = ubm * 1.5
                 ts = pya.DCplxTrans(1, 180, False, -lc, 0)
                 self.insert_cell(
                     Launcher,
                     ts * trans,
-                    None,
+                    inst_name=None,
+                    active_face=self.face_across_vacuum,
                     s=s - lc,
                     l=ubm,
                     a_launcher=self.connector_a,
                     b_launcher=self.connector_b,
                     launcher_frame_gap=self.connector_b,
-                    face_ids=[self.face_ids[1], self.face_ids[0]],
                     a=ubm,
                     b=ubm,
                 )
@@ -167,20 +182,20 @@ class FlipChipConnectorRf(Element):
             self.insert_cell(
                 Launcher,
                 tt * trans,
-                self.face_ids[1],
+                inst_name=self.face_ids[self.face_across_vacuum],
+                active_face=self.face_across_vacuum,
                 s=s,
                 l=self.connector_a,
                 a_launcher=self.connector_a,
                 b_launcher=self.connector_b,
                 launcher_frame_gap=self.connector_b,
-                face_ids=[self.face_ids[1], self.face_ids[0]],
                 a=eval_a2(self),
                 b=eval_b2(self),
                 add_metal=add_metal,
             )
 
         self._insert_ground_bumps(bump)
-        for face_id in self.face_ids[:2]:
+        for face_id in [self.face_ids[self.active_face], self.face_ids[self.face_across_vacuum]]:
             self.refpoints[f"{face_id}_signal_bump"] = pya.DPoint(0, 0)
 
     def _insert_ground_bumps(self, bump):
@@ -192,8 +207,10 @@ class FlipChipConnectorRf(Element):
         self.insert_cell(bump, pya.DCplxTrans(1, 0, False, dist_x, -dist_y))
         self.insert_cell(bump, pya.DCplxTrans(1, 0, False, -dist_x, -dist_y))
 
-    def _get_bump(self):
-        return self.add_element(FlipChipConnector, face_ids=self.face_ids, bump_type=self.bump_type)
+    def _get_bump(self, face=None):
+        if face is None:
+            face = self.active_face
+        return self.add_element(FlipChipConnector, bump_type=self.bump_type, active_face=face)
 
     @classmethod
     def get_sim_ports(cls, simulation):
@@ -210,8 +227,12 @@ class FlipChipConnectorRf(Element):
             min([0, 90, 180, 270, 360], key=diff_to_rotation)
         )
         return [
-            WaveguideToSimPort(f"{simulation.face_ids[0]}_port", side="left"),
+            WaveguideToSimPort(f"{simulation.face_ids[cls.active_face]}_port", side="left"),
             WaveguideToSimPort(
-                f"{simulation.face_ids[1]}_port", side=side, face=1, a=eval_a2(simulation), b=eval_b2(simulation)
+                f"{simulation.face_ids[cls.active_face]}_port",
+                side=side,
+                face=cls.active_face,
+                a=eval_a2(simulation),
+                b=eval_b2(simulation),
             ),
         ]

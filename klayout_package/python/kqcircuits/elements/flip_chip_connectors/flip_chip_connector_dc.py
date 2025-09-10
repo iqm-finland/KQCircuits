@@ -19,6 +19,7 @@
 
 from kqcircuits.elements.flip_chip_connectors.flip_chip_connector import FlipChipConnector
 from kqcircuits.util.geometry_helper import circle_polygon
+from kqcircuits.util.parameters import Param, pdt
 
 
 class FlipChipConnectorDc(FlipChipConnector):
@@ -27,16 +28,24 @@ class FlipChipConnectorDc(FlipChipConnector):
     .. MARKERS_FOR_PNG 0,0 0,15
     """
 
-    def build(self):
+    one_sided_bump = Param(pdt.TypeBoolean, "Only add bump on active face", False)
+    face_id_across_vacuum = Param(pdt.TypeString, "Face id of the face across from the active face", "")
 
+    def build(self):
         ubm_shape = circle_polygon(self.ubm_diameter / 2, self.n)
-        self.cell.shapes(self.get_layer("underbump_metallization", 0)).insert(ubm_shape)
-        self.cell.shapes(self.get_layer("underbump_metallization", 1)).insert(ubm_shape)
+        self.cell.shapes(self.get_layer("underbump_metallization", self.active_face)).insert(ubm_shape)
 
         avoidance_shape = circle_polygon(self.ubm_diameter / 2 + self.margin, self.n)
-        self.cell.shapes(self.get_layer("ground_grid_avoidance", 0)).insert(avoidance_shape)
-        self.cell.shapes(self.get_layer("ground_grid_avoidance", 1)).insert(avoidance_shape)
+        self.cell.shapes(self.get_layer("ground_grid_avoidance", self.active_face)).insert(avoidance_shape)
 
         bump_shape = circle_polygon(self.bump_diameter / 2, self.n)
-        self.cell.shapes(self.get_layer("indium_bump", 0)).insert(bump_shape)  # bottom In bump
-        self.cell.shapes(self.get_layer("indium_bump", 1)).insert(bump_shape)  # top In bump
+        self.cell.shapes(self.get_layer("indium_bump", self.active_face)).insert(bump_shape)  # bottom In bump
+        if not self.one_sided_bump:
+            if self.face_id_across_vacuum == "":
+                self.face_id_across_vacuum = self.stack.get_face_info(
+                    self.face_ids[self.active_face]
+                ).face_id_across_vacuum
+            face_across_vacuum = self.face_ids.index(self.face_id_across_vacuum)
+            self.cell.shapes(self.get_layer("underbump_metallization", face_across_vacuum)).insert(ubm_shape)
+            self.cell.shapes(self.get_layer("ground_grid_avoidance", face_across_vacuum)).insert(avoidance_shape)
+            self.cell.shapes(self.get_layer("indium_bump", face_across_vacuum)).insert(bump_shape)  # top In bump

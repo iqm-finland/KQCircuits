@@ -19,7 +19,7 @@
 
 from inspect import isclass
 
-from kqcircuits.defaults import default_layers, default_faces
+from kqcircuits.defaults import default_layers, default_faces, stacks
 from kqcircuits.pya_resolver import pya, lay, is_standalone_session
 from kqcircuits.simulations.epr.gui_config import epr_gui_visualised_partition_regions
 from kqcircuits.util.geometry_helper import get_cell_path_length
@@ -139,6 +139,7 @@ class Element(pya.PCellDeclarationHelper):
     r = Param(pdt.TypeDouble, "Turn radius", 100, unit="μm")
     margin = Param(pdt.TypeDouble, "Margin of the protection layer", 5, unit="μm")
     face_ids = Param(pdt.TypeList, "Chip face IDs list", ["1t1", "2b1", "1b1", "2t1"])
+    active_face = Param(pdt.TypeInt, "Active face when procession element", 0)
     display_name = Param(pdt.TypeString, "Name displayed in GUI (empty for default)", "")
     protect_opposite_face = Param(
         pdt.TypeBoolean,
@@ -149,6 +150,7 @@ class Element(pya.PCellDeclarationHelper):
     opposing_face_id_groups = Param(
         pdt.TypeList, "Opposing face ID groups (list of lists)", [["1t1", "2b1"]], hidden=True
     )
+    stack_name = Param(pdt.TypeString, "Name of the stack defined in stack_info.py", "default_stack")
     duplicate_face_ids = Param(
         pdt.TypeList,
         "Duplicate face IDs (list of lists), where the first face of each group is copied into other faces",
@@ -290,6 +292,12 @@ class Element(pya.PCellDeclarationHelper):
         refp = get_refpoints(layout.layer(default_layers["refpoints"]), cell, refpoint_transform, rec_levels)
         return cell, refp
 
+    @property
+    def stack(self):
+        if self.stack_name not in stacks:
+            raise ValueError(f"A nice informative message that no {self.stack_name} stack was defined")
+        return stacks[self.stack_name]
+
     def add_element(self, cls, **parameters):
         """Create a new cell for the given element in this layout.
 
@@ -300,6 +308,7 @@ class Element(pya.PCellDeclarationHelper):
         Returns:
            the created cell
         """
+        parameters["active_face"] = parameters.get("active_face", self.active_face)
         parameters = self.pcell_params_by_name(cls, **parameters)
         return cls.create(self.layout, library=self.LIBRARY_NAME, **parameters)
 
@@ -348,7 +357,7 @@ class Element(pya.PCellDeclarationHelper):
                 self.refpoints[new_name] = pos
         return cell_inst, refpoints_abs
 
-    def face(self, face_id=0):
+    def face(self, face_id=None):
         """Returns the face dictionary corresponding to face_id.
 
         The face dictionary contains key "id" for the face ID and keys for all the available layers in that face.
@@ -356,6 +365,8 @@ class Element(pya.PCellDeclarationHelper):
         Args:
             face_id: name or index of the face, default=0
         """
+        if face_id is None:
+            face_id = self.active_face
         return default_faces[resolve_face(face_id, self.face_ids)]
 
     def pcell_params_by_name(self, cls=None, **parameters):
@@ -384,7 +395,7 @@ class Element(pya.PCellDeclarationHelper):
         p = {k: self.__getattribute__(k) for k in keys if k != "refpoints"}  # pylint: disable=unnecessary-dunder-call
         return {**p, **parameters}
 
-    def add_port(self, name, pos, direction=None, face_id=0):
+    def add_port(self, name, pos, direction=None, face_id=None):
         """Add a port location to the list of reference points as well as ports layer for netlist extraction
 
         Args:
@@ -396,6 +407,8 @@ class Element(pya.PCellDeclarationHelper):
                 added.
             face_id: name or index of the face, default=0
         """
+        if face_id is None:
+            face_id = self.active_face
         text = pya.DText(name, pos.x, pos.y)
         self.cell.shapes(self.get_layer("ports", face_id)).insert(text)
 
@@ -494,13 +507,10 @@ class Element(pya.PCellDeclarationHelper):
             etch_shape = pya.Region(self.cell.begin_shapes_rec(self.get_layer("ground_grid_avoidance"))).merged()
             etch_shape.size((self.etch_opposite_face_margin - self.margin) / self.layout.dbu)
             protection = etch_shape.sized(self.margin / self.layout.dbu)
-            face = self.face_ids[0]
-            for group in self.opposing_face_id_groups:
-                if face in group:
-                    for other_face in group:
-                        if other_face != face:
-                            self.cell.shapes(self.get_layer("base_metal_gap_wo_grid", other_face)).insert(etch_shape)
-                            self.cell.shapes(self.get_layer("ground_grid_avoidance", other_face)).insert(protection)
+            opposite_face = self.stack.get_face_info(self.face_ids[self.active_face]).face_id_across_vacuum
+            if opposite_face is not None:
+                self.cell.shapes(self.get_layer("base_metal_gap_wo_grid", opposite_face)).insert(etch_shape)
+                self.cell.shapes(self.get_layer("ground_grid_avoidance", opposite_face)).insert(protection)
 
     def duplicate_face_impl(self):
         """Duplicates the shapes from one face to others, if the ``duplicate_face_ids`` is enabled."""
@@ -546,16 +556,21 @@ class Element(pya.PCellDeclarationHelper):
         """See `get_refpoints`."""
         return get_refpoints(self.layout.layer(default_layers["refpoints"]), cell, cell_transf, rec_levels)
 
-    def get_layer(self, layer_name, face_id=0):
+    def get_layer(self, layer_name, face_id=None):
         """Returns the specified Layer object.
 
         Args:
             layer_name: layer name text
             face_id: Name or index of the face to use, default=0
         """
-        if (face_id == 0) and (layer_name not in self.face(0)):
+        if face_id is None:
+            face_id = self.active_face
+        if layer_name in default_layers:
             return self.layout.layer(default_layers[layer_name])
-        return self.layout.layer(self.face(face_id)[layer_name])
+        elif isinstance(face_id, int):
+            return self.layout.layer(self.face(face_id)[layer_name])
+        else:
+            return self.layout.layer(self.face(self.face_ids.index(face_id))[layer_name])
 
     @staticmethod
     def _create_cell(elem_cls, layout, library=None, **parameters) -> pya.Cell:
@@ -644,7 +659,7 @@ class Element(pya.PCellDeclarationHelper):
         text_inst.set_property("error_on_cell_position", str(position))
         raise ValueError(error_msg)
 
-    def add_protection(self, shape, face_id=0):
+    def add_protection(self, shape, face_id=None, protect_opposite_face=None):
         """Add ground grid avoidance shape on given face (and on opposing face if self.protect_opposite_face is True).
         Use this function to protect signal carrying elements that typically include some metal between gaps.
         Do not use this function with pure flip-chip connectors, TSVs, or airbridges that doesn't include metal gaps.
@@ -652,15 +667,34 @@ class Element(pya.PCellDeclarationHelper):
         Args:
              shape: The shape (Region, DPolygon, etc.) to add to ground_grid_avoidance layer
              face_id: Name or index of the primary face of ground_grid_avoidance layer, default=0
+             protect_opposite_face: If the opposite face should have ground grid avoidance
         """
-        face = resolve_face(face_id, self.face_ids)
-        self.cell.shapes(self.get_layer("ground_grid_avoidance", face)).insert(shape)
-        if self.protect_opposite_face:
-            for group in self.opposing_face_id_groups:
-                if face in group:
-                    for other_face in group:
-                        if other_face != face:
-                            self.cell.shapes(self.get_layer("ground_grid_avoidance", other_face)).insert(shape)
+        if face_id is None:
+            face_id = self.active_face
+        face_id = resolve_face(face_id, self.face_ids)
+        self.cell.shapes(self.get_layer("ground_grid_avoidance", face_id)).insert(shape)
+        if protect_opposite_face is None:
+            protect_opposite_face = self.protect_opposite_face
+        if protect_opposite_face:
+            if self.stack.ml_stack is not None:
+                if face_id in self.stack.ml_stack:
+                    if face_id not in self.stack.ml_stack[-2:]:
+                        face_above = self.stack.get_face_above(self.face_ids, self.face_ids.index(face_id))
+                        self.cell.shapes(self.get_layer("ground_grid_avoidance", self.face_ids[face_above])).insert(
+                            shape
+                        )
+                    if face_id != self.stack.ml_stack[0]:
+                        face_below = self.stack.get_face_below(self.face_ids, self.face_ids.index(face_id))
+                        self.cell.shapes(self.get_layer("ground_grid_avoidance", self.face_ids[face_below])).insert(
+                            shape
+                        )
+                elif self.stack.get_face_info(face_id).face_id_across_vacuum is not None:
+                    opposite_face_id = self.stack.face_id_x_vac(self.face_ids, self.face_ids.index(face_id))
+                    self.cell.shapes(self.get_layer("ground_grid_avoidance", opposite_face_id)).insert(shape)
+
+            elif self.stack.get_face_info(face_id).face_id_across_vacuum is not None:
+                opposite_face_id = self.stack.face_id_x_vac(self.face_ids, self.face_ids.index(face_id))
+                self.cell.shapes(self.get_layer("ground_grid_avoidance", opposite_face_id)).insert(shape)
 
     @classmethod
     def get_sim_ports(cls, simulation):  # pylint: disable=unused-argument

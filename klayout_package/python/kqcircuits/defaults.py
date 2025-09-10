@@ -223,6 +223,8 @@ layer_config_path = Path(__file__).parent / "layer_config" / "default_layer_conf
 # Load layer/face related defaults from the layer config file
 
 layer_config_module = module_from_file(layer_config_path)
+# dictonary of possible chip stacks
+stacks = layer_config_module.stacks
 # pya layer information
 default_layers = layer_config_module.default_layers
 # default_faces[face_id] contains the face dictionary for the face determined by face_id.

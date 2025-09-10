@@ -51,6 +51,7 @@ from pathlib import Path
 
 from kqcircuits.pya_resolver import pya
 from kqcircuits.layer_cluster import LayerCluster
+from kqcircuits.layer_config.stack_info import StackInfo, FaceInfo
 
 # These layers are present in all faces. Layer id will have +128 for top face and data type +1 between chips
 _common_layers = {
@@ -274,6 +275,37 @@ default_mask_parameters = {
         "mask_text_scale": 0.7,
         "mask_marker_offset": 50000,
     },
+}
+stacks = {
+    "default_stack": StackInfo(
+        physical_order_face_ids=["1b1", "1t1", "2b1", "2t1"],
+        face_infos=[
+            FaceInfo(
+                face_id="1b1",
+                face_id_across_vacuum=None,
+                face_id_across_substrate="1t1",
+            ),
+            FaceInfo(
+                face_id="1t1",
+                face_id_across_vacuum="2b1",
+                face_id_across_substrate="1b1",
+            ),
+            FaceInfo(
+                face_id="2b1",
+                face_id_across_vacuum="1t1",
+                face_id_across_substrate="2t1",
+            ),
+            FaceInfo(
+                face_id="2t1",
+                face_id_across_vacuum=None,
+                face_id_across_substrate="2b1",
+            ),
+        ],
+    ),
+    "single_face_stack": StackInfo(
+        physical_order_face_ids=["1t1"],
+        face_infos=[FaceInfo(face_id="1t1", face_id_across_vacuum=None, face_id_across_substrate=None)],
+    ),
 }
 
 

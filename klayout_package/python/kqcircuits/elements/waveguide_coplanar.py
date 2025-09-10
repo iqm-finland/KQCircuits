@@ -158,7 +158,7 @@ class WaveguideCoplanar(Element):
         return v1, v2, alpha1, alpha2, corner_pos
 
     @staticmethod
-    def produce_end_termination(elem, point_1, point_2, term_len, face_index=0):
+    def produce_end_termination(elem, point_1, point_2, term_len, face_index=None):
         """Produces termination for a waveguide.
 
         The termination consists of a rectangular polygon in the metal gap layer, and grid avoidance around it.
@@ -170,11 +170,13 @@ class WaveguideCoplanar(Element):
             point_1: DPoint before point_2, used only to determine the direction
             point_2: DPoint after which termination is produced
             term_len (double): termination length, assumed positive
-            face_index (int): face index of the face in elem where the termination is created
+            face_index (int): face index of the face in elem where the termination is created,
+             default=None and uses elements.active_face
         """
         a = elem.a
         b = elem.b
-
+        if face_index is not None:
+            face_index = elem.active_face
         v = (point_2 - point_1) * (1 / point_1.distance(point_2))
         u = pya.DTrans.R270.trans(v)
         shift_start = pya.DTrans(pya.DVector(point_2))

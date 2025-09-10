@@ -78,7 +78,7 @@ class TutorialSim(Simulation):
 
         # create capacitors
         for face in self.capacitor_faces:
-            cell = self.add_element(SmoothCapacitor, face_ids=[face])
+            cell = self.add_element(SmoothCapacitor, active_face=face)
             cap_trans = pya.DTrans(0, False, self.box.center().x, element_y)
             element_y += self.box.height() / (number_of_elements + 1)
             _, refp = self.insert_cell(cell, cap_trans)
@@ -91,16 +91,18 @@ class TutorialSim(Simulation):
             port_count += 2
 
         # create flip chip connectors
-        for faces in self.connector_faces:
-            cell = self.add_element(FlipChipConnectorRf, face_ids=faces)
+        for face in self.connector_faces:
+            cell = self.add_element(FlipChipConnectorRf, active_face=face)
             cap_trans = pya.DTrans(0, False, self.box.center().x, element_y)
             element_y += self.box.height() / (number_of_elements + 1)
             _, refp = self.insert_cell(cell, cap_trans)
+            self.produce_waveguide_to_port(refp["1t1_port"], refp["1t1_port_corner"], port_count, "left", face=face)
             self.produce_waveguide_to_port(
-                refp["1t1_port"], refp["1t1_port_corner"], port_count, "left", face=self.face_ids.index(faces[0])
-            )
-            self.produce_waveguide_to_port(
-                refp["2b1_port"], refp["2b1_port_corner"], port_count + 1, "right", face=self.face_ids.index(faces[1])
+                refp["2b1_port"],
+                refp["2b1_port_corner"],
+                port_count + 1,
+                "right",
+                face=self.stack.face_x_vac(self.face_ids, face),
             )
             port_count += 2
 
@@ -134,8 +136,8 @@ class TutorialSim(Simulation):
             element_y += self.box.height() / (number_of_elements + 1)
 
         # create through silicon via
-        for faces in self.tsv_faces:
-            cell = self.add_element(TsvStandard, face_ids=faces)
+        for face in self.tsv_faces:
+            cell = self.add_element(TsvStandard, active_face=face)
             trans = pya.DTrans(0, False, self.box.center().x, element_y)
             _, refp = self.insert_cell(cell, trans)
             element_y += self.box.height() / (number_of_elements + 1)

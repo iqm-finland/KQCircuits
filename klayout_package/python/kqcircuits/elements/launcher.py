@@ -80,7 +80,7 @@ class Launcher(Element):
         ]
         pts2 = [p + s for p, s in zip(pts2, shifts)]
         shape = pya.DPolygon(pts2)
-        self.add_protection(shape)
+        self.add_protection(shape, protect_opposite_face=False)
 
         # add reference point
         self.add_port("", pya.DPoint(0, 0), pya.DVector(-1, 0))

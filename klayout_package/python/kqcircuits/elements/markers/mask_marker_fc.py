@@ -73,12 +73,12 @@ class MaskMarkerFc(Element):
             ]
         )
 
-        layer_gap = self.get_layer("base_metal_gap_wo_grid")
-        layer_pads = self.get_layer("airbridge_pads")
-        layer_flyover = self.get_layer("airbridge_flyover")
-        layer_ubm = self.get_layer("underbump_metallization")
-        layer_indium_bump = self.get_layer("indium_bump")
-        layer_protection = self.get_layer("ground_grid_avoidance")
+        layer_gap = self.get_layer("base_metal_gap_wo_grid", self.active_face)
+        layer_pads = self.get_layer("airbridge_pads", self.active_face)
+        layer_flyover = self.get_layer("airbridge_flyover", self.active_face)
+        layer_ubm = self.get_layer("underbump_metallization", self.active_face)
+        layer_indium_bump = self.get_layer("indium_bump", self.active_face)
+        layer_protection = self.get_layer("ground_grid_avoidance", self.active_face)
 
         def insert_to_main_layers(shape):
             self.cell.shapes(layer_gap).insert(shape)

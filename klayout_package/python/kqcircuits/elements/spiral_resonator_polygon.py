@@ -53,9 +53,8 @@ class SpiralResonatorPolygon(Element):
     `bridge_spacing`. Alternatively, one can independently set number of airbridges on each straight segment of spiral
     polygon by using parameter `n_bridges_pattern`.
 
-    Non-negative value to `connector_dist` inserts face-to-face connector to spiral resonator so that the waveguide
-    transitions on a different face. When `connector_dist` is a list of positive values, multiple connectors are
-    placed accordingly.
+    Non-negative value to `connector_dist` inserts face-to-face connector to spiral resonator so that the beginning and
+    the end of resonator will be on different faces.
     """
 
     length = Param(pdt.TypeDouble, "Resonator length", 5000, unit="μm")
@@ -75,13 +74,19 @@ class SpiralResonatorPolygon(Element):
         unit="µm",
         docstring="Negative value means single face resonator without connector.",
     )
+    other_resonator_face_id = Param(pdt.TypeString, "face id of the 'other' face that the resonator is on", "")
 
     def build(self):
+        if len(self.face_ids) > 1:
+            if self.other_resonator_face_id == "":
+                self.other_resonator_face = self.stack.face_x_vac(self.face_ids, self.active_face)
+            else:
+                self.other_resonator_face = self.face_ids.index(self.other_resonator_face_id)
         if self._connector_dist_list() and not self.include_connector_length:
             conn_cell = self.add_element(FlipChipConnectorRf)
             conn_ref = self.get_refpoints(conn_cell)
-            port0 = self.face_ids[0] + "_port"
-            port1 = self.face_ids[1] + "_port"
+            port0 = self.face_ids[self.active_face] + "_port"
+            port1 = self.face_ids[self.other_resonator_face] + "_port"
             conn_len, _ = vector_length_and_direction(conn_ref[port1] - conn_ref[port0])
             self.length += len(self._connector_dist_list()) * conn_len
         if isinstance(self.input_path, list):
@@ -403,8 +408,8 @@ class SpiralResonatorPolygon(Element):
         # Create connector cell
         conn_cell = self.add_element(FlipChipConnectorRf)
         conn_ref = self.get_refpoints(conn_cell)
-        port0 = self.face_ids[0] + "_port"
-        port1 = self.face_ids[1] + "_port"
+        port0 = self.face_ids[self.active_face] + "_port"
+        port1 = self.face_ids[self.other_resonator_face] + "_port"
         conn_len, conn_dir = vector_length_and_direction(conn_ref[port1] - conn_ref[port0])
 
         # Determine connector locations
@@ -441,7 +446,7 @@ class SpiralResonatorPolygon(Element):
         placements = [min(f, b) for f, b in zip(p_front, p_back[-len(cdist_list) :])]
 
         # insert waveguides and connectors
-        current_face = 0
+        current_face = self.active_face
         current_pts = [points[0]]
         current_segment = 0
         current_distance = 0.0
@@ -449,7 +454,7 @@ class SpiralResonatorPolygon(Element):
             s_len, s_dir = vector_length_and_direction(points[segment + 1] - points[segment])
             b_pos = points[segment] + distance * s_dir
 
-            if current_face == 0:
+            if current_face == self.active_face:
                 ang = get_angle(s_dir) - get_angle(conn_dir)
                 trans = pya.DCplxTrans(1.0, ang, False, b_pos) * pya.DTrans(-conn_ref[port0])
                 t_pos = self.insert_cell(conn_cell, trans=trans)[1][port1]
@@ -467,12 +472,12 @@ class SpiralResonatorPolygon(Element):
                     path=path,
                     term1=self.term1 if i == 0 else 0,
                     term2=0,
-                    face_ids=self.face_ids[1::-1] if current_face == 1 else self.face_ids,
+                    active_face=current_face,
                 )
             elif i == 0:
                 WaveguideCoplanar.produce_end_termination(self, points[1], points[0], self.term1)
 
-            current_face = 1 - current_face
+            current_face = self.active_face if current_face == self.other_resonator_face else self.other_resonator_face
             current_pts = [] if distance + conn_len > s_len - 1e-3 else [t_pos]
             current_segment = segment
             current_distance = distance + conn_len
@@ -483,7 +488,7 @@ class SpiralResonatorPolygon(Element):
                 WaveguideCoplanar,
                 path=path,
                 term1=0,
-                face_ids=self.face_ids[1::-1] if current_face == 1 else self.face_ids,
+                active_face=current_face,
             )
         else:
             WaveguideCoplanar.produce_end_termination(
