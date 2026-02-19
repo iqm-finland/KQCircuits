@@ -124,7 +124,7 @@ junction_sim_zoomed = SimClassManhattan(
 solution = ElmerEPR3DSolution(
     voltage_excitations=voltages,
     mesh_size=refine_metal_edges(5.0, 0.5),
-    p_element_order=1,
+    p_element_order=2,
     save_elmer_data=True,
     mg_smoother="CG" if parallel_elmer else "SGS",
 )

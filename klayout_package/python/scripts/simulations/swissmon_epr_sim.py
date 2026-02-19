@@ -50,7 +50,7 @@ sim_parameters = {
     "name": "swissmon_epr",
     "box": pya.DBox(pya.DPoint(0, 0), pya.DPoint(1000, 1000)),
     "tls_sheet_approximation": True,
-    "tls_layer_thickness": 0.01,
+    "tls_layer_thickness": [0.0048, 0.0003, 0.0024],
     "n": 24,
     "small_shape_area": 0.5,  # Suppress warnings about small shapes (default 1.0)
     "detach_tls_sheets_from_body": use_ansys,

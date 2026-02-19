@@ -97,8 +97,10 @@ def partition_regions(simulation: EPRTarget, prefix: str = "") -> list[Partition
 
     sector_region = island1_region + island2_region
 
-    # Lead region
+    # Lead region, minimum width 25um
     half_leads_w = max(simulation.island1_taper_width, simulation.island2_taper_width) / 2 + metal_edge_dimension
+    half_leads_w = max(half_leads_w, 25)
+
     leads_p1 = junction1 - pya.DPoint(half_leads_w, 0)
     leads_p2 = junction2 + pya.DPoint(half_leads_w, 0)
 

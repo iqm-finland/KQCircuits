@@ -253,6 +253,7 @@ class ElmerCrossSectionSolution(ElmerSolution):
     run_inductance_sim: bool = True
     voltage_excitations: list[float] | None = None
     electric_infinity_bc: bool = False
+    linear_system_preconditioning: str = "ILU2"  # overrides ElmerSolution default
 
 
 @dataclass(kw_only=True, frozen=True)

@@ -23,9 +23,10 @@ Args:
     - sheet_approximations: dictionary to transform sheet integral to thin layer integral. Includes parameters for
         thickness and eps_r
     - groups: List of layer keys. If given, the layers including a key are grouped together and other layers are ignored
-    - region_corrections: Dictionary with partition region names as keys and EPR correction keys as values.
-        If given, the script tries to look for cross-section results for EPR correction and groups EPRs by partition
-        region names.
+    - region_corrections: Dictionary with partition region names as keys and EPR correction simulation names (suffixes)
+        as values. If given, the script tries to look for cross-section results for EPR correction and groups EPRs by
+        partition region names. By default the EPR correction is computed from energies from layers ending with "mer".
+        This can be changed by appending a string of the format "@layer_suffix" to the correction simulation name.
 """
 import os
 import sys
@@ -37,6 +38,12 @@ if len(sys.argv) > 1:
 
 groups = pp_data.get("groups", [])
 region_corrections = pp_data.get("region_corrections", {})
+
+correction_layers_by_region = {}
+for region, value in region_corrections.items():
+    if value is not None:
+        region_corrections[region], _, suffix = value.partition("@")
+        correction_layers_by_region[region] = suffix or "mer"
 
 
 def _get_ith(d: list | tuple | float, i: int):
@@ -55,30 +62,38 @@ def get_ind_by_exc(simulation: str, excitation: int):
     return excitations.index(excitation) if excitation in excitations else 0
 
 
-def get_mer_coefficients(simulation: str, correction_key: str, excitation: int):
+def get_correction_coefficients(
+    simulation: str, correction_name: str, excitation: int, layer_suffix: str | list = "mer"
+):
     """
-    Returns the MER correction coefficients, i.e., EPRs from the 2D cross-section simulation normalized within MER.
+    Returns EPR correction coefficients from a secondary correction.
+
     Groups the EPRs according to the global variable `groups`
 
     Args:
         simulation: Simulation name
-        correction_key: Name of the correction cut
+        correction_name: Name of the correction simulation (excluding the parent simulation name).
         excitation: signal excitation for the 3D result
+        layer_suffix: correction simulation energies (layers) ending in this substring are taken into account.
+                      For example "mer" should be used with 2D cross-section corrections.
 
     Returns:
         Dictionary containing EPRs in metal-edge-region for each group
     """
 
-    cs_name = simulation + "_" + correction_key
+    cs_name = simulation + "_" + correction_name
     res = load_json(f"{cs_name}_project_results.json")
 
     result_ind = get_ind_by_exc(cs_name, excitation)
 
-    mer_keys = [k for k, _ in res.items() if "mer" in k and k.startswith("E_")]
+    if not isinstance(layer_suffix, list):
+        layer_suffix = [layer_suffix]
+
+    mer_keys = [k for k, _ in res.items() if any(k.endswith(l) for l in layer_suffix) and k.startswith("E_")]
 
     mer_total = sum(_get_ith(res[k], result_ind) for k in mer_keys)
     if mer_total == 0:
-        print(f'Total energy 0 for correction "{correction_key}" in "{simulation}"')
+        print(f'Total energy 0 for correction "{correction_name}" in "{simulation}"')
         mer_total = float("inf")
 
     coefficient = {
@@ -279,7 +294,9 @@ if result_files:
                             }
                         )
                     else:
-                        coefficients = get_mer_coefficients(original_key, correction_key, excitation)
+                        coefficients = get_correction_coefficients(
+                            original_key, correction_key, excitation, layer_suffix=correction_layers_by_region[reg]
+                        )
                         epr_dict[key].update(
                             {
                                 f"p_{group}_{reg}": coefficients[group] * sum(reg_energy.values()) / total_energy

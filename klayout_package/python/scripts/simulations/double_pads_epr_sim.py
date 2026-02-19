@@ -42,21 +42,26 @@ from kqcircuits.qubits.double_pads import DoublePads
 
 use_ansys = False
 
+# Correct the EPR of junction region using a 3D submodel instead of a 2D cross-section simulation
+# The submodel simulation is quite heavy due to using realistic TLS layers with small thicknesses
+use_submodel_correction = False
+submodel_margin = 1  # Make the submodel simulation 1um larger than the corrected region bounding box
+
 # Prepare output directory
 dir_path = create_or_empty_tmp_directory(Path(__file__).stem + "_output")
 
+sim_box = pya.DBox(pya.DPoint(0, 0), pya.DPoint(2000, 2000))
+
 # Simulation parameters
 SimClass = get_single_element_sim_class(
-    DoublePads, partition_region_function=partition_regions, ignore_ports=["port_drive"]
+    DoublePads, partition_region_function=partition_regions, ignore_ports=["port_drive"], center=sim_box.center()
 )
 
 sim_parameters = {
     "use_internal_ports": True,
     "use_ports": True,
-    "tls_sheet_approximation": True,
-    "tls_layer_thickness": 0.01,
     "name": "double_pads",
-    "box": pya.DBox(pya.DPoint(0, 0), pya.DPoint(2000, 2000)),
+    "box": sim_box,
     "face_stack": ["1t1"],
     "metal_height": 0.2,
     "coupler_a": 5,
@@ -67,7 +72,19 @@ sim_parameters = {
     "island1_taper_width": 8.0,
     "island2_taper_width": 8.0,
     "detach_tls_sheets_from_body": use_ansys,
+    "tls_sheet_approximation": True,
+    "tls_layer_thickness": [0.0048, 0.0003, 0.0024],
 }
+
+# Get layout
+logging.basicConfig(level=logging.WARN, stream=sys.stdout)
+layout = get_active_or_new_layout()
+layout.dbu = 1e-4
+
+simulation = SimClass(layout, **sim_parameters)
+
+bulk_corrections = None
+submodel_simulations = []
 
 if use_ansys:
     solution = AnsysEigenmodeSolution(
@@ -82,14 +99,61 @@ else:
         # Set opposite voltages [1, -1] on the islands and smaller voltage 0.1 on coupler
         voltage_excitations=[1, 0.1, -1],
         mesh_size=refine_metal_edges(5.0, 0.5),
+        save_elmer_data=use_submodel_correction,
         p_element_order=2,
     )
-# Get layout
-logging.basicConfig(level=logging.WARN, stream=sys.stdout)
-layout = get_active_or_new_layout()
+    if use_submodel_correction:
+        bulk_corrections = "leadsbulk"
+
+        submodel_params = {
+            # Disable warnings
+            "use_ports": False,
+            "small_shape_area": 0.01,
+            # 3D TLS layers
+            "tls_sheet_approximation": False,
+            "tls_layer_material": ["oxideMA", "oxideMS", "oxideSA"],
+            "material_dict": {
+                **simulation.get_material_dict(),
+                "oxideMA": {"permittivity": 8},
+                "oxideMS": {"permittivity": 11.4},
+                "oxideSA": {"permittivity": 4},
+            },
+        }
+        # Submodel centered at the junction
+        # When used as EPR correction, the partition region should be fully contained within the submodel domain
+        leads_part_reg = next(p for p in simulation.get_partition_regions() if p.name == bulk_corrections)
+        print("NOTE: Empty partition region warnings are expected when initializing the submodel", flush=True)
+        # Name needs to correspond to the partition region name we are correcting
+        submodel_name = sim_parameters["name"] + "_" + bulk_corrections
+        junction_sim = SimClass(
+            layout,
+            **{
+                **sim_parameters,
+                **submodel_params,
+                "name": submodel_name,
+                "box": leads_part_reg.region.bbox().to_dtype(dbu=simulation.layout.dbu).enlarge(submodel_margin),
+                "substrate_height": leads_part_reg.vertical_dimensions + submodel_margin,
+                "upper_box_height": leads_part_reg.vertical_dimensions + submodel_margin,
+                "parent_simulation": simulation,
+            },
+        )
+        # Updated solutions with finer meshing
+        submodel_solution = solution.updated(
+            mesh_size={**refine_metal_edges(0.05, 0.7), "*layerMA*": 1, "*layerMS*": 1, "*layerSA*": 1},
+            # mesh_optimizer=None, # Optimizer doesn't like the thin interfaces
+            linear_system_preconditioning="ILU3",  # For better convergence
+        )
+        submodel_simulations.append((junction_sim, submodel_solution))
 
 # Tuples of Simulation and Solution instances
-simulations = [(SimClass(layout, **sim_parameters), solution)]
+simulations = [(simulation, solution)]
+
+# produce 2D EPR correction simulations
+correction_simulations, post_process = get_epr_correction_simulations(
+    simulations, correction_cuts, metal_height=0.2, bulk_corrections=bulk_corrections
+)
+
+simulations = simulations + submodel_simulations
 
 # Export simulation files
 if use_ansys:
@@ -107,8 +171,6 @@ else:  # use Elmer
         post_process=PostProcess("epr", command=None, folder=""),
     )
 
-# produce EPR correction simulations
-correction_simulations, post_process = get_epr_correction_simulations(simulations, correction_cuts, metal_height=0.2)
 export_elmer(
     correction_simulations,
     dir_path,

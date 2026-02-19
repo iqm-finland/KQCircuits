@@ -16,20 +16,16 @@
 # Please see our contribution agreements for individuals (meetiqm.com/iqm-individual-contributor-license-agreement)
 # and organizations (meetiqm.com/iqm-organization-contributor-license-agreement).
 from typing import Callable, Sequence
+import logging
 
 from kqcircuits.simulations.export.cross_section.cross_section_export import (
     visualise_cross_section_cut_on_original_layout,
 )
 from kqcircuits.simulations.export.cross_section.cut_simulation import CutSimulation
-
 from kqcircuits.simulations.simulation import Simulation
-
 from kqcircuits.simulations.partition_region import get_list_of_two
-
 from kqcircuits.simulations.export.simulation_export import cross_combine
-
 from kqcircuits.simulations.export.elmer.elmer_solution import ElmerCrossSectionSolution
-
 from kqcircuits.pya_resolver import pya
 from kqcircuits.simulations.post_process import PostProcess
 
@@ -43,7 +39,7 @@ def get_epr_correction_elmer_solution(**override_args):
             "p_element_order": 3,
             "is_axisymmetric": False,
             "mesh_size": {
-                "ms_layer_mer&ma_layer_mer": [0.0005, 0.0005, 0.2],
+                "ms_layer*&ma_layer*": [0.0005, 0.0005, 0.2],
             },
             "integrate_energies": True,
             "run_inductance_sim": False,
@@ -62,6 +58,7 @@ def get_epr_correction_simulations(
     ms_thickness: float = 0.3e-3,  # in µm
     sa_thickness: float = 2.4e-3,  # in µm
     metal_height: float = 0.2,
+    bulk_corrections: str | list[str] | None = None,
 ) -> tuple[list[tuple[CutSimulation, ElmerCrossSectionSolution]], list[PostProcess]]:
     """Helper function to produce EPR correction simulations.
 
@@ -90,16 +87,35 @@ def get_epr_correction_simulations(
         ms_thickness: thickness of MS layer
         sa_thickness: thickness of SA layer
         metal_height: Thickness of metal layer if sheet in the source simulation
+        bulk_corrections: Partition region names (excluding mer/bulk) for which 3D EPR correction is done instead of the
+            2D correction specified in `correction_cuts`. The 3D simulation needs to be manually exported by the user.
+            This function does the required changes to post-processing and prevents correction cut from being exported.
 
     Returns:
         tuple containing list of correction simulations and list of post_process objects
     """
+    if bulk_corrections is None:
+        bulk_corrections = []
+    if isinstance(bulk_corrections, str):
+        bulk_corrections = [bulk_corrections]
+
+    bulk_corrections = {b.removesuffix("mer").removesuffix("bulk") for b in bulk_corrections}
+
     correction_simulations = []
     correction_layout = pya.Layout()
     simulations = [sim if isinstance(sim, Sequence) else (sim, None) for sim in simulations]
     source_sims, source_sols = list(zip(*simulations))
+    if any(s is None for s in source_sols):
+        logging.warning(
+            "It is recommended to call `get_epr_correction_simulations` with (Simulation, Solution) pairs.\n"
+            "Otherwise `voltage_excitations` will not be set in correction cuts."
+        )
 
     region_corrections = {p.name: None for s in source_sims for p in s.get_partition_regions()}
+    for b in bulk_corrections:
+        # Encode information about which layers are used for the correction after @
+        region_corrections[f"{b}mer"] = f"{b}bulk@{b}mer"
+        region_corrections[f"{b}bulk"] = f"{b}bulk@{b}bulk"
 
     for source_sim, source_sol in zip(source_sims, source_sols):
         cuts = correction_cuts(source_sim) if callable(correction_cuts) else correction_cuts
@@ -109,6 +125,8 @@ def get_epr_correction_simulations(
             tls_thickness = [source_sim.ith_value(source_sim.tls_layer_thickness, i) for i in range(3)]
 
         for key, cut in cuts.items():
+            if key.removesuffix("mer") in bulk_corrections:
+                continue
             if "simulations" in cut and source_sim.name not in cut["simulations"]:
                 continue
 
