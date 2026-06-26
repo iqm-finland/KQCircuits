@@ -21,6 +21,7 @@ import abc
 import ast
 from math import inf
 import logging
+import json
 
 from kqcircuits.defaults import default_faces
 from kqcircuits.elements.airbridges.airbridge import Airbridge
@@ -41,6 +42,7 @@ from kqcircuits.simulations.export.util import get_enclosing_polygon
 from kqcircuits.util.groundgrid import make_ground_grid_region
 from kqcircuits.junctions.sim import Sim
 from kqcircuits.util.library_helper import load_libraries
+from kqcircuits.util.geometry_json_encoder import GeometryJsonEncoder
 
 
 simulation_layer_dict = {}
@@ -335,6 +337,9 @@ class Simulation:  # pylint: disable=too-many-public-methods
             self.ports = ports
         self.create_simulation_layers()
         self.warn_of_small_shapes()
+
+        self._geometry_key = self._compute_geometry_key()
+        self._geometry_hash = hash(self._geometry_key)
 
     @classmethod
     def from_cell(cls, cell, margin=300, grid_size=1, ports=None, **kwargs):
@@ -1582,3 +1587,34 @@ class Simulation:  # pylint: disable=too-many-public-methods
         if face_id is None:
             return None
         return self.face_ids.index(face_id)
+
+    def _compute_geometry_key(self) -> tuple:
+        """Compute unique hashable object from Simulation parameters and geometry"""
+        included_parameters = {"box"}  # Only include parameters explicitly used in creating the mesh
+        p_dict = {p: getattr(self, p, None) for p in included_parameters}
+        compared_parameters = json.dumps(p_dict, cls=GeometryJsonEncoder)
+
+        layer_data = []
+        for name, data in self.layers.items():
+            layer_info = get_simulation_layer_by_name(name)
+            layer_index = self.layout.layer(layer_info)
+            shapes_data = tuple(l.shape().to_s() for l in self.cell.begin_shapes_rec(layer_index))
+            layer_data.append((layer_info.to_s(), shapes_data, tuple(data.items())))
+        layer_data = json.dumps(layer_data)
+
+        return (
+            compared_parameters,
+            self.get_refpoints(self.cell),
+            tuple(getattr(self, "ports", [])),
+            layer_data,
+        )
+
+    def geometry_equals_to(self, other) -> bool:
+        """Compare Simulation geometry to another Simulation.
+
+        For Simulations to be considered equal, all data used in `_compute_geometry_key` should match.
+        Notable exception of parameter which is not compared is self.name
+        """
+        if self._geometry_hash != other._geometry_hash:
+            return False
+        return self._geometry_key == other._geometry_key

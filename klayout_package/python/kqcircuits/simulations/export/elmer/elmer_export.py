@@ -634,15 +634,8 @@ def export_elmer(
     mesh_reuse_name = n_sim * [None]
     for i in range(n_sim):
         for j in range(i):
-            if (
-                sim_objects[i] == sim_objects[j]
-                and sol_objects[i].mesh_size == sol_objects[j].mesh_size
-                and sol_objects[i].mesh_optimizer == sol_objects[j].mesh_optimizer
-                and sol_objects[i].tool == sol_objects[j].tool
-            ):
-                mesh_reuse_name[i] = (
-                    mesh_reuse_name[j] if mesh_reuse_name[j] else (sim_objects[j].name + sol_objects[j].name)
-                )
+            if sim_objects[i].geometry_equals_to(sim_objects[j]) and sol_objects[i].mesh_equals_to(sol_objects[j]):
+                mesh_reuse_name[i] = mesh_reuse_name[j] or (sim_objects[j].name + sol_objects[j].name)
                 break
 
     if workflow["delete_meshes"] and any(mesh_reuse_name):

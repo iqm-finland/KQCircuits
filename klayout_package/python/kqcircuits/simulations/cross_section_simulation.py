@@ -78,6 +78,9 @@ class CrossSectionSimulation:
         self.build()
         self.process_layers()
 
+        self._geometry_key = self._compute_geometry_key()
+        self._geometry_hash = hash(self._geometry_key)
+
     # Inherit specific methods from Element
     get_schema = classmethod(Element.get_schema.__func__)
     get_layers = Simulation.get_layers
@@ -85,6 +88,9 @@ class CrossSectionSimulation:
     is_metal = Simulation.is_metal
     get_material_dict = Simulation.get_material_dict
     check_material_dict = Simulation.check_material_dict
+    get_refpoints = Simulation.get_refpoints
+    geometry_equals_to = Simulation.geometry_equals_to
+    _compute_geometry_key = Simulation._compute_geometry_key
 
     @abc.abstractmethod
     def build(self):

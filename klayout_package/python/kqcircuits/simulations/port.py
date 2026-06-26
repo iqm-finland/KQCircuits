@@ -64,6 +64,18 @@ class Port:
         """Returns attributes as a dictionary."""
         return vars(self)
 
+    def _key(self):
+        """Helper function for creating unique hashable object used in __eq__ and __hash__"""
+        return (type(self), frozenset(self.as_dict().items()))
+
+    def __eq__(self, other):
+        if not hasattr(other, "_key"):
+            return False
+        return self._key() == other._key()
+
+    def __hash__(self):
+        return hash(self._key())
+
 
 class InternalPort(Port):
     """Data structure for ports inside the simulation area."""
