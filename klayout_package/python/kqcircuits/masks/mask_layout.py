@@ -102,6 +102,11 @@ class MaskLayout:
             for each chip that was actually added to the mask.
         mirror_labels: Boolean, if True mask and chip copy labels are mirrored. Default False.
         bbox_face_ids: List of face_ids to consider when calcualting the bounding box of chips. Defaults to [face_id]
+        chip_copy_label_size: Character height in um of the chip copy labels
+            (position label and mask name). Default 350.
+        chip_copy_label_offset: Offset applied to the chip copy labels (position label and mask name).
+            A positive value moves the label toward the chip center, a negative value moves it
+            away from the chip center. Default DVector(0, 0).
     """
 
     def __init__(self, layout, name, version, with_grid, chips_map, face_id, **kwargs):
@@ -154,6 +159,11 @@ class MaskLayout:
         self.chips_placed_by_position_label = kwargs.get("chips_placed_by_position_label", {})
         self.mirror_labels = kwargs.get("mirror_labels", False)
         self.bbox_face_ids = kwargs.get("bbox_face_ids", [self.face_id])
+        self.chip_copy_label_size = kwargs.get("chip_copy_label_size", 350)
+        _offset = kwargs.get("chip_copy_label_offset", pya.DVector(0, 0))
+        if isinstance(_offset, (tuple, list)):
+            _offset = pya.DVector(_offset[0], _offset[1])
+        self.chip_copy_label_offset = _offset
 
         self.top_cell = self.layout.create_cell(f"{self.name} {self.face_id}")
         self.added_chips = []
@@ -429,28 +439,42 @@ class MaskLayout:
             labels_cell_2 = labels_cells[self]
             total_mirror_label = bool(dtrans.is_mirror()) ^ bool(self.mirror_labels)
             bbox_x1, bbox_x2 = (bbox.left, bbox.right) if total_mirror_label else (bbox.right, bbox.left)
+            # Calculate the position label offset for each corner
+            bbox_cx = (bbox.left + bbox.right) / 2
+            bbox_cy = (bbox.bottom + bbox.top) / 2
+            ox, oy = self.chip_copy_label_offset.x, self.chip_copy_label_offset.y
+            pos_label_offset = pya.DVector(
+                -ox if bbox_cx < bbox_x1 else ox,
+                -oy if bbox_cy < bbox.bottom else oy,
+            )
+            mask_name_offset = pya.DVector(
+                -ox if bbox_cx < bbox_x2 else ox,
+                -oy if bbox_cy < bbox.top else oy,
+            )
             produce_label(
                 labels_cell_2,
                 position_label,
-                dtrans * (pya.DPoint(bbox_x1, bbox.bottom)),
+                dtrans * (pya.DPoint(bbox_x1, bbox.bottom) + pos_label_offset),
                 LabelOrigin.BOTTOMRIGHT,
                 self.dice_width,
                 self.text_margin,
                 [self.face()[layer] for layer in layers],
                 self.face()["ground_grid_avoidance"],
                 mirror=self.mirror_labels,
+                size=self.chip_copy_label_size,
             )
             if mask_name_for_chip is not None:
                 produce_label(
                     labels_cell_2,
                     mask_name_for_chip,
-                    dtrans * (pya.DPoint(bbox_x2, bbox.top)),
+                    dtrans * (pya.DPoint(bbox_x2, bbox.top) + mask_name_offset),
                     LabelOrigin.TOPLEFT,
                     self.dice_width,
                     self.text_margin,
                     [self.face()[layer] for layer in layers],
                     self.face()["ground_grid_avoidance"],
                     mirror=self.mirror_labels,
+                    size=self.chip_copy_label_size,
                 )
             bbox_xr = bbox.right if dtrans.is_mirror() else bbox.left
             self.graphical_representation_inputs.append(
