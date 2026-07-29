@@ -91,9 +91,8 @@ def draw_epr_cross_section_cuts(element, layout_view, trans, epr_module):
 
     cuts = epr_module.correction_cuts(element)
     for cut_name, cut in cuts.items():
-        p1 = trans.trans(cut["p1"])
-        p2 = trans.trans(cut["p2"])
-
+        p1 = trans.trans(pya.DPoint(cut["p1"].x, cut["p1"].y))
+        p2 = trans.trans(pya.DPoint(cut["p2"].x, cut["p2"].y))
         line_marker = pya.Marker()
         line_marker.set_path(pya.DPath([p1, p2], 0))
         line_marker.line_width = 2
