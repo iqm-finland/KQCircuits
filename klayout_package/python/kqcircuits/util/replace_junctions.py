@@ -396,9 +396,8 @@ def extract_junctions(
     # Need to know face of junctions before performing chip specific transformation,
     # because we need to know for which face we need to perform the marker position test
     if found_junctions:
-        chip_trans = _transformation_for_junction_face(
-            top_cell, found_junctions[0].parameters["face_ids"], old_translation=old_translation
-        )
+        face = found_junctions[0].parameters["face_ids"][found_junctions[0].parameters["active_face"]]
+        chip_trans = _transformation_for_junction_face(top_cell, [face], old_translation=old_translation)
         for jj in found_junctions:
             jj.trans = chip_trans * jj.trans
     _check_junction_names_unique(found_junctions)

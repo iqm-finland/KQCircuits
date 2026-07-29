@@ -31,6 +31,10 @@ class FlipChipConnectorDc(FlipChipConnector):
     one_sided_bump = Param(pdt.TypeBoolean, "Only add bump on active face", False)
     face_id_across_vacuum = Param(pdt.TypeString, "Face id of the face across from the active face", "")
 
+    def coerce_parameters_impl(self):
+        if self.face_id_across_vacuum == "":
+            self.face_id_across_vacuum = self.stack.get_face_info(self.face_ids[self.active_face]).face_id_across_vacuum
+
     def build(self):
         ubm_shape = circle_polygon(self.ubm_diameter / 2, self.n)
         self.cell.shapes(self.get_layer("underbump_metallization", self.active_face)).insert(ubm_shape)
@@ -41,10 +45,6 @@ class FlipChipConnectorDc(FlipChipConnector):
         bump_shape = circle_polygon(self.bump_diameter / 2, self.n)
         self.cell.shapes(self.get_layer("indium_bump", self.active_face)).insert(bump_shape)  # bottom In bump
         if not self.one_sided_bump:
-            if self.face_id_across_vacuum == "":
-                self.face_id_across_vacuum = self.stack.get_face_info(
-                    self.face_ids[self.active_face]
-                ).face_id_across_vacuum
             face_across_vacuum = self.face_ids.index(self.face_id_across_vacuum)
             self.cell.shapes(self.get_layer("underbump_metallization", face_across_vacuum)).insert(ubm_shape)
             self.cell.shapes(self.get_layer("ground_grid_avoidance", face_across_vacuum)).insert(avoidance_shape)

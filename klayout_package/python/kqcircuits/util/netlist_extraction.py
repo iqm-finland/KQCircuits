@@ -345,11 +345,15 @@ def extract_circuits(cell_mapping, internal_cell, layout):
     if original_cell:
         is_pcell = original_cell.is_pcell_variant()
         circuit_for_export["is_pcell"] = is_pcell
-        pcell_parameters = original_cell.pcell_parameters_by_name()
-
-        # remove regardless if exists since it does not actually include more than base anyway
-        pcell_parameters.pop("refpoints", None)
         if is_pcell:
+            pcell_class = original_cell.pcell_declaration()
+            parameter_values = original_cell.pcell_parameters()
+            if hasattr(pcell_class, "coerce_parameters"):
+                parameter_values = pcell_class.coerce_parameters(layout, parameter_values)
+            pcell_parameters = {p.name: v for p, v in zip(pcell_class.get_parameters(), parameter_values)}
+
+            # remove regardless if exists since it does not actually include more than base anyway
+            pcell_parameters.pop("refpoints", None)
             circuit_for_export = {**circuit_for_export, **pcell_parameters}
         circuit_for_export["waveguide_length"] = get_cell_path_length(original_cell)
     return circuit_for_export

@@ -20,6 +20,7 @@
 from inspect import isclass
 
 from kqcircuits.defaults import default_layers, default_faces, stacks
+from kqcircuits.layer_config.stack_info import StackInfo
 from kqcircuits.pya_resolver import pya, lay, is_standalone_session
 from kqcircuits.simulations.epr.gui_config import epr_gui_visualised_partition_regions
 from kqcircuits.util.geometry_helper import get_cell_path_length
@@ -293,7 +294,7 @@ class Element(pya.PCellDeclarationHelper):
         return cell, refp
 
     @property
-    def stack(self):
+    def stack(self) -> StackInfo:
         if self.stack_name not in stacks:
             raise ValueError(f"A nice informative message that no {self.stack_name} stack was defined")
         return stacks[self.stack_name]
