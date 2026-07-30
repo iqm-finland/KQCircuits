@@ -146,6 +146,11 @@ def _print_surplus_junction_parameters(junction_schema_errors):
             logging.warning(f"for {junctions[:5]}\n")
 
 
+def _is_optional(key):
+    _OPTIONAL_MISSING_PARAMS = {"active_face", "stack_name"}
+    return str(key).strip().rsplit(".", 1)[-1] in _OPTIONAL_MISSING_PARAMS
+
+
 def _handle_missing_junction_parameters(junction_schema_errors, is_pcell, halt):
     """Format a message to show all missing parameter keys detected for each junction type
     and names the affected junctions, for entries where `junction_schema_errors` is not empty.
@@ -156,6 +161,9 @@ def _handle_missing_junction_parameters(junction_schema_errors, is_pcell, halt):
     error_text = ""
     for k, v in junction_schema_errors.items():
         missing_fields, junctions = v["missing_fields"]
+        for key in list(missing_fields):
+            if _is_optional(key):
+                del missing_fields[key]
         if len(missing_fields) > 0:
             missing_fields_report = set(missing_fields.keys()) if halt else missing_fields
             error_text = (
