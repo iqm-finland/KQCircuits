@@ -60,7 +60,8 @@ def merge_layout_layers_on_face(layout, cell, face, tolerance=0.004):
     metal = pya.Region(cell.begin_shapes_rec(layout.layer(face["base_metal_addition"])))
     grid = cell.begin_shapes_rec(layout.layer(face["ground_grid"]))
     res = cell.shapes(layout.layer(face["base_metal_gap"]))
-    res.insert(region_with_merged_polygons(gaps - metal, tolerance / layout.dbu))
+    gaps_clean = gaps - region_with_merged_polygons(metal, tolerance / layout.dbu)
+    res.insert(region_with_merged_polygons(gaps_clean, tolerance / layout.dbu))
     res.insert(grid)
 
 
