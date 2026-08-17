@@ -15,8 +15,6 @@
 # (meetiqm.com/iqm-open-source-trademark-policy). IQM welcomes contributions to the code.
 # Please see our contribution agreements for individuals (meetiqm.com/iqm-individual-contributor-license-agreement)
 # and organizations (meetiqm.com/iqm-organization-contributor-license-agreement).
-
-
 from inspect import isclass
 
 from kqcircuits.defaults import default_layers, default_faces, stacks, default_port_layers
@@ -26,7 +24,7 @@ from kqcircuits.simulations.epr.gui_config import epr_gui_visualised_partition_r
 from kqcircuits.util.geometry_helper import get_cell_path_length
 from kqcircuits.util.gui_epr_preview import draw_epr_markers
 from kqcircuits.util.library_helper import load_libraries, to_library_name, to_module_name
-from kqcircuits.util.parameters import Param, pdt
+from kqcircuits.util.parameters import Param, pdt, add_parameters_from
 from kqcircuits.util.refpoints import Refpoints
 
 
@@ -142,6 +140,24 @@ def parameter_order_key(key):
     if param_name.startswith("_epr_"):
         return (1,)
     return 0, param_name
+
+
+def set_default_stack(stack_name: str, active_face: int = 0, active_face_id: str | None = None):
+    """Shorthand decorator to set ``stack_name``, ``face_ids`` and ``active_face`` parameters.
+
+    ``face_ids`` is taken from the phyiscal order of face ids in the stack definition. The active face can either be
+    set by the integer index ``active_face``, or by the face id string ``active_face_id``. If neither are supplied, the
+    lowest order face is used.
+
+    Args:
+        stack_name: the stack name in default_stacks to use by default for this element
+        active_face: default active face index to use for this element. Defaults to 0.
+        active_face_id: default active face id string to use. If supplied, ``active_face`` is ignored.
+    """
+    face_ids = stacks[stack_name].physical_order_face_ids
+    if active_face_id is not None:
+        active_face = face_ids.index(active_face_id)
+    return add_parameters_from(Element, stack_name=stack_name, face_ids=face_ids, active_face=active_face)
 
 
 class Element(pya.PCellDeclarationHelper):

@@ -28,7 +28,6 @@ from kqcircuits.elements.waveguide_coplanar_straight import WaveguideCoplanarStr
 
 @add_parameters_from(WaveguideCoplanarStraight, "add_metal")
 @add_parameters_from(FingerCapacitorSquare, a2=Element.a * 2, b2=Element.b * 2)
-@add_parameters_from(Element, active_face=1)
 class WaveguideCoplanarTaper(Element):
     """The PCell declaration of a taper segment of a coplanar waveguide.
 
