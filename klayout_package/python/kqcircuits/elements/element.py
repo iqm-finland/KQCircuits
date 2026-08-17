@@ -61,7 +61,7 @@ def get_all_ports(layout, cell, rec_levels=0, port_layer_list=None):
             if shape.is_text():
                 all_ports[shape.dtext.string] = {
                     "pos": pya.DPoint(shape.dtext.x, shape.dtext.y),
-                    "properties": shape.properties(),
+                    "properties": shape.properties() if hasattr(shape, "properties") else {},
                 }
             shapes_iter.next()
     return all_ports

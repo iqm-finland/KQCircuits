@@ -23,6 +23,7 @@ import os.path
 from os import cpu_count
 
 from kqcircuits.defaults import default_layers, default_netlist_breakdown, default_faces
+from kqcircuits.elements.element import get_all_ports
 from kqcircuits.pya_resolver import pya
 from kqcircuits.util.geometry_helper import get_cell_path_length
 from kqcircuits.util.geometry_json_encoder import GeometryJsonEncoder
@@ -356,4 +357,5 @@ def extract_circuits(cell_mapping, internal_cell, layout):
             pcell_parameters.pop("refpoints", None)
             circuit_for_export = {**circuit_for_export, **pcell_parameters}
         circuit_for_export["waveguide_length"] = get_cell_path_length(original_cell)
+        circuit_for_export["ports"] = get_all_ports(layout, original_cell)
     return circuit_for_export
