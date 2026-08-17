@@ -228,6 +228,8 @@ default_path_length_layers = [
     "2t1_waveguide_path",
 ]
 
+default_port_layers = [layer for layer in default_layers if "ports" in layer]
+
 # default mask parameters for each face
 # dict of face_id: parameters
 default_mask_parameters = {

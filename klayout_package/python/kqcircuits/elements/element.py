@@ -19,7 +19,7 @@
 
 from inspect import isclass
 
-from kqcircuits.defaults import default_layers, default_faces, stacks
+from kqcircuits.defaults import default_layers, default_faces, stacks, default_port_layers
 from kqcircuits.layer_config.stack_info import StackInfo
 from kqcircuits.pya_resolver import pya, lay, is_standalone_session
 from kqcircuits.simulations.epr.gui_config import epr_gui_visualised_partition_regions
@@ -44,6 +44,27 @@ def get_refpoints(layer, cell, cell_transf=pya.DTrans(), rec_levels=None):
 
     """
     return Refpoints(layer, cell, cell_transf, rec_levels)
+
+
+def get_all_ports(layout, cell, rec_levels=0, port_layer_list=None):
+    all_ports = {}
+    if port_layer_list is None:
+        port_layer_dict = {layer_name: default_layers[layer_name] for layer_name in default_port_layers}
+    else:
+        port_layer_dict = {layer_name: default_layers[layer_name] for layer_name in port_layer_list}
+    for layer_name, layer in port_layer_dict.items():
+        shapes_iter = pya.RecursiveShapeIterator(cell.layout(), cell, layout.layer(layer))
+        if rec_levels is not None:
+            shapes_iter.max_depth = rec_levels
+        while not shapes_iter.at_end():
+            shape = shapes_iter.shape()
+            if shape.is_text():
+                all_ports[shape.dtext.string] = {
+                    "pos": pya.DPoint(shape.dtext.x, shape.dtext.y),
+                    "properties": shape.properties(),
+                }
+            shapes_iter.next()
+    return all_ports
 
 
 def insert_cell_into(
@@ -396,7 +417,7 @@ class Element(pya.PCellDeclarationHelper):
         p = {k: self.__getattribute__(k) for k in keys if k != "refpoints"}  # pylint: disable=unnecessary-dunder-call
         return {**p, **parameters}
 
-    def add_port(self, name, pos, direction=None, face_id=None):
+    def add_port(self, name, pos, direction=None, face_id=None, a=None, b=None, **port_properties):
         """Add a port location to the list of reference points as well as ports layer for netlist extraction
 
         Args:
@@ -411,7 +432,19 @@ class Element(pya.PCellDeclarationHelper):
         if face_id is None:
             face_id = self.active_face
         text = pya.DText(name, pos.x, pos.y)
-        self.cell.shapes(self.get_layer("ports", face_id)).insert(text)
+
+        if hasattr(pya, "DTextWithProperties"):  # Klayout version 0.28 and 0.29 don't have DTextWithProperties
+            props = {
+                "face_id": face_id if isinstance(face_id, str) else self.face_ids[face_id],
+                "a": a if a is not None else self.a,
+                "b": b if b is not None else self.b,
+                **port_properties,
+            }
+            prop_id = self.layout.properties_id(props)
+            text_with_props = pya.DTextWithProperties(text, prop_id)
+            self.cell.shapes(self.get_layer("ports", face_id)).insert(text_with_props)
+        else:
+            self.cell.shapes(self.get_layer("ports", face_id)).insert(text)
 
         port_name = name if "port" in name else ("port_" + name if name else "port")
         self.refpoints[port_name] = pos

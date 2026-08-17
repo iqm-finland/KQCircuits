@@ -255,3 +255,5 @@ default_path_length_layers = layer_config_module.default_path_length_layers
 default_mask_parameters = layer_config_module.default_mask_parameters
 # Path to layer properties file
 default_layer_props = layer_config_module.default_layer_props
+# Default port layers
+default_port_layers = layer_config_module.default_port_layers
