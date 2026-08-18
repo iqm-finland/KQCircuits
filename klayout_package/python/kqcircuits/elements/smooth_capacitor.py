@@ -207,8 +207,4 @@ class SmoothCapacitor(Element):
 
         # Create ports
         self.add_port("a", pya.DPoint(-xport, 0), pya.DVector(-1, 0))
-        self.add_port("b", pya.DPoint(xport, 0), pya.DVector(1, 0))
-
-    @classmethod
-    def get_sim_ports(cls, simulation):
-        return FingerCapacitorSquare.get_sim_ports(simulation)
+        self.add_port("b", pya.DPoint(xport, 0), pya.DVector(1, 0), a=eval_a2(self), b=eval_b2(self))

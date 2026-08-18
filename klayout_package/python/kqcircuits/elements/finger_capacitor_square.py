@@ -21,7 +21,6 @@ from kqcircuits.pya_resolver import pya
 from kqcircuits.util.parameters import Param, pdt, add_parameters_from
 from kqcircuits.elements.element import Element
 from kqcircuits.elements.finger_capacitor_taper import FingerCapacitorTaper
-from kqcircuits.util.refpoints import WaveguideToSimPort
 
 
 def eval_a2(element):
@@ -139,7 +138,7 @@ class FingerCapacitorSquare(Element):
         # ports
         x_port = max(x_end, self.fixed_length / 2)
         self.add_port("a", pya.DPoint(-x_port, 0), pya.DVector(-1, 0))
-        self.add_port("b", pya.DPoint(x_port, 0), pya.DVector(1, 0))
+        self.add_port("b", pya.DPoint(x_port, 0), pya.DVector(1, 0), a=eval_a2(self), b=eval_b2(self))
 
         # adds annotation based on refpoints calculated above
 
@@ -243,13 +242,3 @@ class FingerCapacitorSquare(Element):
                     ]
                 ).to_itype(self.layout.dbu)
             )
-
-    @classmethod
-    def get_sim_ports(cls, simulation):
-        """An implementation of get_sim_ports that adds left and right waveguides to port_a and port_b respectively.
-        The a and b values of right waveguide can be adjusted separately.
-        """
-        return [
-            WaveguideToSimPort("port_a", side="left", a=simulation.a, b=simulation.b),
-            WaveguideToSimPort("port_b", side="right", a=eval_a2(simulation), b=eval_b2(simulation)),
-        ]

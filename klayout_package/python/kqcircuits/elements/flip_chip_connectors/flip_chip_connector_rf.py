@@ -115,6 +115,8 @@ class FlipChipConnectorRf(Element):
                     dtrans * pya.DPoint(-bumps_length / 2, 0) + trace_dtrans * dtrans * pya.DVector(-w / 2, 0),
                     trace_dtrans * dtrans * pya.DVector(-1, 0),
                     face,
+                    a=a,
+                    b=b,
                 )
 
             produce_shape(self.active_face, self.a, self.b, 0, 0)

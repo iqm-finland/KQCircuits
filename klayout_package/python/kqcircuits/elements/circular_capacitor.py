@@ -106,7 +106,7 @@ class CircularCapacitor(Element):
         # ports
         x_port = max(x_end, self.fixed_length / 2)
         self.add_port("a", pya.DPoint(-x_port, 0), pya.DVector(-1, 0))
-        self.add_port("b", pya.DPoint(x_port, 0), pya.DVector(1, 0))
+        self.add_port("b", pya.DPoint(x_port, 0), pya.DVector(1, 0), a=eval_a2(self), b=eval_b2(self))
 
         # adds annotation based on refpoints calculated above
 
@@ -176,7 +176,3 @@ class CircularCapacitor(Element):
                 ]
             ).to_itype(self.layout.dbu)
         )
-
-    @classmethod
-    def get_sim_ports(cls, simulation):
-        return FingerCapacitorSquare.get_sim_ports(simulation)

@@ -19,7 +19,7 @@
 
 from math import pi, cos, sqrt
 
-from kqcircuits.elements.finger_capacitor_square import FingerCapacitorSquare, eval_a2, eval_b2
+from kqcircuits.elements.finger_capacitor_square import eval_a2, eval_b2
 from kqcircuits.elements.smooth_capacitor import SmoothCapacitor, unit_vector, segment_points
 from kqcircuits.pya_resolver import pya
 from kqcircuits.util.geometry_helper import get_angle
@@ -174,8 +174,4 @@ class SpiralCapacitor(Element):
 
         # Create ports
         self.add_port("a", port_pos, port_dir)
-        self.add_port("b", port_pos2, port_dir2)
-
-    @classmethod
-    def get_sim_ports(cls, simulation):
-        return FingerCapacitorSquare.get_sim_ports(simulation)
+        self.add_port("b", port_pos2, port_dir2, a=eval_a2(self), b=eval_b2(self))

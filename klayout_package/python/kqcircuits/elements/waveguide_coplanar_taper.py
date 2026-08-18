@@ -80,4 +80,4 @@ class WaveguideCoplanarTaper(Element):
 
         # refpoints for connecting to waveguides
         self.add_port("a", pya.DPoint(0, 0), pya.DVector(-1, 0))
-        self.add_port("b", pya.DPoint(self.taper_length, 0), pya.DVector(1, 0))
+        self.add_port("b", pya.DPoint(self.taper_length, 0), pya.DVector(1, 0), a=eval_a2(self), b=eval_b2(self))

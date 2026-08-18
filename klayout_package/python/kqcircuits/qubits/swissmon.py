@@ -22,7 +22,7 @@ import math
 from kqcircuits.util.parameters import Param, pdt
 from kqcircuits.qubits.qubit import Qubit
 from kqcircuits.pya_resolver import pya
-from kqcircuits.util.refpoints import JunctionSimPort, WaveguideToSimPort
+from kqcircuits.util.refpoints import JunctionSimPort
 
 
 class Swissmon(Qubit):
@@ -133,7 +133,7 @@ class Swissmon(Qubit):
 
         # add ref point
         port_ref = pya.DPoint(0, b)
-        self.add_port(f"cplr{cpl_nr}", (rotation * transf).trans(port_ref), rotation * pya.DVector(0, 1))
+        self.add_port(f"cplr{cpl_nr}", (rotation * transf).trans(port_ref), rotation * pya.DVector(0, 1), a=a, b=b)
 
     def _produce_cross_and_squid(self):
         """Produces the cross and squid for the Swissmon."""
@@ -211,6 +211,4 @@ class Swissmon(Qubit):
 
     @classmethod
     def get_sim_ports(cls, simulation):  # pylint: disable=unused-argument
-        return [JunctionSimPort()] + [
-            WaveguideToSimPort(f"port_cplr{i}", side=s) for i, s in enumerate(["left", "top", "right"])
-        ]
+        return [JunctionSimPort()] + super().get_sim_ports(simulation)

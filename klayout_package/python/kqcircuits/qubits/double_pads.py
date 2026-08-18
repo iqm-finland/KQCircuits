@@ -26,7 +26,7 @@ from kqcircuits.junctions.manhattan_single_junction import ManhattanSingleJuncti
 from kqcircuits.util.parameters import Param, pdt, add_parameters_from
 from kqcircuits.qubits.qubit import Qubit
 from kqcircuits.pya_resolver import pya
-from kqcircuits.util.refpoints import WaveguideToSimPort, JunctionSimPort
+from kqcircuits.util.refpoints import JunctionSimPort
 
 
 @add_parameters_from(Squid, junction_type="Manhattan")
@@ -129,6 +129,8 @@ class DoublePads(Qubit):
             "cplr",
             pya.DPoint(0, float(self.ground_gap[1]) / 2),
             direction=pya.DVector(pya.DPoint(0, float(self.ground_gap[1]))),
+            a=self.coupler_a,
+            b=self.b,
         )
 
         # Drive port
@@ -228,4 +230,4 @@ class DoublePads(Qubit):
 
     @classmethod
     def get_sim_ports(cls, simulation):  # pylint: disable=unused-argument
-        return [JunctionSimPort(floating=True), WaveguideToSimPort("port_cplr", side="top", a=simulation.coupler_a)]
+        return [JunctionSimPort(floating=True)] + super().get_sim_ports(simulation)

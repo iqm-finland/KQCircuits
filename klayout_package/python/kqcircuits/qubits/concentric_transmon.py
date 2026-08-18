@@ -23,7 +23,7 @@ from kqcircuits.pya_resolver import pya
 from kqcircuits.qubits.qubit import Qubit
 from kqcircuits.util.geometry_helper import circle_polygon, arc_points
 from kqcircuits.util.parameters import Param, pdt, add_parameters_from
-from kqcircuits.util.refpoints import WaveguideToSimPort, JunctionSimPort
+from kqcircuits.util.refpoints import JunctionSimPort
 
 
 @add_parameters_from(Element, n=180)
@@ -206,13 +206,15 @@ class ConcentricTransmon(Qubit):
 
     def _add_ports(self):
         # Add couplers ports
-        for i, c_angle in enumerate(map(float, self.couplers_angle)):
+        for i, (c_a, c_b, c_angle) in enumerate(zip(self.couplers_a, self.couplers_b, map(float, self.couplers_angle))):
             coupler_origin = arc_points(self.x_end, c_angle * math.pi / 180, 2 * math.pi, self.n, pya.DPoint(0, 0))[0]
             coupler_transf = pya.DCplxTrans(1, 90 + c_angle, False, coupler_origin)
             self.add_port(
                 f"coupler_{i + 1}",
                 coupler_transf * pya.DPoint(0, 0),
                 direction=pya.DVector(coupler_transf * pya.DPoint(0, 0)),
+                a=c_a,
+                b=c_b,
             )
         # Add driveline port
         drive_origin = arc_points(
@@ -228,10 +230,4 @@ class ConcentricTransmon(Qubit):
 
     @classmethod
     def get_sim_ports(cls, simulation):
-        ports = [JunctionSimPort(floating=True)]
-        return ports + [
-            WaveguideToSimPort(
-                f"port_coupler_{i+1}", side="bottom", a=simulation.couplers_a[i], b=simulation.couplers_b[i]
-            )
-            for i in range(len(simulation.couplers_angle))
-        ]
+        return [JunctionSimPort(floating=True)] + super().get_sim_ports(simulation)

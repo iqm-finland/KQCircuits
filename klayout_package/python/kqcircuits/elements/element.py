@@ -16,6 +16,8 @@
 # Please see our contribution agreements for individuals (meetiqm.com/iqm-individual-contributor-license-agreement)
 # and organizations (meetiqm.com/iqm-organization-contributor-license-agreement).
 from inspect import isclass
+import math
+import logging
 
 from kqcircuits.defaults import default_layers, default_faces, stacks, default_port_layers
 from kqcircuits.layer_config.stack_info import StackInfo
@@ -25,7 +27,7 @@ from kqcircuits.util.geometry_helper import get_cell_path_length
 from kqcircuits.util.gui_epr_preview import draw_epr_markers
 from kqcircuits.util.library_helper import load_libraries, to_library_name, to_module_name
 from kqcircuits.util.parameters import Param, pdt, add_parameters_from
-from kqcircuits.util.refpoints import Refpoints
+from kqcircuits.util.refpoints import Refpoints, WaveguideToSimPort
 
 
 def get_refpoints(layer, cell, cell_transf=pya.DTrans(), rec_levels=None):
@@ -797,11 +799,14 @@ class Element(pya.PCellDeclarationHelper):
                 self.cell.shapes(self.get_layer("ground_grid_avoidance", opposite_face_id)).insert(shape)
 
     @classmethod
-    def get_sim_ports(cls, simulation):  # pylint: disable=unused-argument
+    def get_sim_ports(cls, simulation, rec_levels=1):
         """List of RefpointToSimPort objects defining which refpoints
         should be turned to simulation ports for the given element class
 
-        Returns empty list if not implemented for Element subclass.
+        If not implemented for Element subclass, returns WaveguideToSimPort objects
+        for each port in get_all_ports() which has a port_*_corner refpoint indicating its direction.
+
+
         When implementing this method, the best practice is for this method
         to have no "side effects", that is all code contained within this method
         should only serve to derive the list of RefpointToSimPort objects and nothing
@@ -812,8 +817,44 @@ class Element(pya.PCellDeclarationHelper):
             simulation: Simulation object where a cell of this element class is placed.
                 Use this argument if you need to decide certain arguments
                 for RefpointToSimPort objects based on simulation's parameters
+            rec_levels: recursion level when looking for refpoints from subcells. Defaults to 1.
 
         Returns:
-            List of RefpointToSimPort objects, empty list by default
+            List of RefpointToSimPort objects
         """
-        return []
+
+        def _get_side(x: float, y: float) -> str:
+            """Returns the side of simulation box a vector is pointing to"""
+            sides = ["right", "top", "left", "bottom"]
+            return sides[math.floor(((math.atan2(y, x) + math.pi / 4) % (2 * math.pi)) / (math.pi / 2))]
+
+        ports = get_all_ports(simulation.layout, simulation.cell, rec_levels=rec_levels)
+        refpoint_layer = simulation.layout.layer(default_layers["refpoints"])
+        refpoints = get_refpoints(refpoint_layer, simulation.cell, rec_levels=rec_levels).dict()
+
+        warn_klayout_version = True
+        sim_ports = []
+        for port_id, port_data in ports.items():
+            port_name = f"port_{port_id}"
+            port_corner = f"{port_name}_corner"
+            port_prop = port_data["properties"]
+            if port_corner not in refpoints:
+                continue
+            if not port_prop:
+                # Check klayout version, if outdated, print this message
+                if warn_klayout_version and not hasattr(pya, "DTextWithProperties"):
+                    warn_klayout_version = False
+                    logging.warning(
+                        "You are attempting to call non-overloaded 'get_sim_ports' function "
+                        f"on {cls.__name__} element using an outdated KLayout (< 0.30), which is not supported. "
+                        "You can either update klayout pip library, or you can overload 'get_sim_ports' "
+                        "to implement your own functionality."
+                    )
+                continue
+
+            face = simulation.face_ids.index(port_prop["face_id"])
+            side_v = refpoints[port_corner] - refpoints[port_name]
+            side = _get_side(side_v.x, side_v.y)
+            sim_ports.append(WaveguideToSimPort(port_name, a=port_prop["a"], b=port_prop["b"], face=face, side=side))
+
+        return sim_ports

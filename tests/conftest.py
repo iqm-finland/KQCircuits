@@ -37,6 +37,8 @@ def get_simulation(layout):
     def get_sim(cls, **parameters):
         if issubclass(cls, Simulation):
             return cls(layout, **parameters)
+        if not hasattr(pya, "DTextWithProperties"):
+            pytest.skip("Skipped for KLayout version < 0.30, DTextWithProperties support is needed")
         return get_single_element_sim_class(cls)(layout, **parameters)
 
     return get_sim
