@@ -601,10 +601,8 @@ class Element(pya.PCellDeclarationHelper):
             face_id = self.active_face
         if layer_name in default_layers:
             return self.layout.layer(default_layers[layer_name])
-        elif isinstance(face_id, int):
-            return self.layout.layer(self.face(face_id)[layer_name])
         else:
-            return self.layout.layer(self.face(self.face_ids.index(face_id))[layer_name])
+            return self.layout.layer(self.face(face_id)[layer_name])
 
     @staticmethod
     def _create_cell(elem_cls, layout, library=None, **parameters) -> pya.Cell:

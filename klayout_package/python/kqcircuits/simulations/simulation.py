@@ -383,6 +383,7 @@ class Simulation:
     add_element = Element.add_element
     get_layer = Element.get_layer
     pcell_params_by_name = Element.pcell_params_by_name
+    stack = Element.stack
 
     def face_stack_list_of_lists(self):
         """Return self.face_stack forced to be list of lists"""

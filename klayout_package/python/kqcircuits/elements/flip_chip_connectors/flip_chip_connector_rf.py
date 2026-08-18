@@ -210,9 +210,10 @@ class FlipChipConnectorRf(Element):
             face = self.active_face
         return self.add_element(FlipChipConnector, bump_type=self.bump_type, active_face=face)
 
-    @classmethod
-    def get_sim_ports(cls, simulation):
+    @staticmethod
+    def get_two_face_sim_ports(simulation, other_face_id):
         """An implementation of get_sim_ports that adds waveguides on both sides of a face-changing element.
+        The first face is determined by 'simulation.active_face' and the other by 'other_face_id' argument.
         The port names are '{face_ids[0]}_port' and '{face_ids[1]}_port'.
         The first port points to left and the second port orientation is determined by output_rotation parameter.
         The a and b values of the second waveguide are adjusted by a2 and b2 parameters.
@@ -225,12 +226,19 @@ class FlipChipConnectorRf(Element):
             min([0, 90, 180, 270, 360], key=diff_to_rotation)
         )
         return [
-            WaveguideToSimPort(f"{simulation.face_ids[cls.active_face]}_port", side="left"),
+            WaveguideToSimPort(f"{simulation.face_ids[simulation.active_face]}_port", side="left"),
             WaveguideToSimPort(
-                f"{simulation.face_ids[cls.active_face]}_port",
+                f"{other_face_id}_port",
                 side=side,
-                face=cls.active_face,
+                face=simulation.face_ids.index(other_face_id),
                 a=eval_a2(simulation),
                 b=eval_b2(simulation),
             ),
         ]
+
+    @classmethod
+    def get_sim_ports(cls, simulation):
+        return cls.get_two_face_sim_ports(
+            simulation,
+            simulation.stack.face_id_x_vac(simulation.face_ids, simulation.active_face),
+        )
