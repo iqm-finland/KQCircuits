@@ -30,6 +30,11 @@ class FaceInfo:
             if k not in ["a", "b"]:
                 setattr(self, k, v)
 
+    def __repr__(self) -> str:
+        return (
+            f"FaceInfo({repr(self.face_id)}, {repr(self.face_id_across_vacuum)}, {repr(self.face_id_across_substrate)})"
+        )
+
 
 class StackInfo:
     def __init__(self, face_infos, physical_order_face_ids, ml_stack=None):
@@ -43,6 +48,27 @@ class StackInfo:
                 " of FaceInfo objects"
             )
         self.ml_stack = ml_stack
+
+    def __repr__(self) -> str:
+        """Returns the string representation of the stack info."""
+        stack = []
+        for face_id in self.physical_order_face_ids:
+            stack.append(face_id)
+            face_info = self.face_infos_dict[face_id]
+            across_vac = face_info.face_id_across_vacuum
+            across_sub = face_info.face_id_across_substrate
+            if across_sub and across_sub not in stack:
+                stack.append("sub")
+            elif across_vac and across_vac not in stack:
+                stack.append("vac")
+        return (
+            f"Layers: {' - '.join(stack)}\n"
+            f"StackInfo(\n"
+            f"  physical_order_face_ids: {repr(self.physical_order_face_ids)},\n"
+            f"  face_infos_dict: {repr(self.face_infos_dict)},\n"
+            f"  ml_stack: {repr(self.ml_stack)}\n"
+            f")"
+        )
 
     def get_face_info(self, face_name):
         return self.face_infos_dict[face_name]
