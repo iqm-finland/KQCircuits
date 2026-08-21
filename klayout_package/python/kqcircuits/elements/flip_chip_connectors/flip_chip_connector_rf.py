@@ -240,5 +240,5 @@ class FlipChipConnectorRf(Element):
     def get_sim_ports(cls, simulation):
         return cls.get_two_face_sim_ports(
             simulation,
-            simulation.stack.face_id_x_vac(simulation.face_ids, simulation.active_face),
+            simulation.stack.get_face_info(simulation.face_ids[simulation.active_face]).face_id_across_vacuum,
         )

@@ -149,8 +149,8 @@ class DemoTwoface(Chip):
         point_3 = point_2 + pya.DPoint(-400 if mirrored else 400, 0)
         point_4 = point_3 + pya.DPoint(-100 if mirrored else 100, 0)
 
-        face_across_vacuum = self.stack.face_x_vac(self.face_ids, self.active_face)
-        face_id_across_vacuum = self.stack.face_id_x_vac(self.face_ids, self.active_face)
+        face_across_vacuum = self.face_across_vac()
+        face_id_across_vacuum = self.face_id_across_vac()
 
         waveguide_inst, _ = self.insert_cell(
             WaveguideComposite,
@@ -207,8 +207,8 @@ class DemoTwoface(Chip):
 
     def produce_probeline(self, probeline_name, qubit_a_nr, qubit_b_nr, mirrored, cap_finger_nr):
 
-        face_across_vacuum = self.stack.face_x_vac(self.face_ids, self.active_face)
-        face_id_across_vacuum = self.stack.face_id_x_vac(self.face_ids, self.active_face)
+        face_across_vacuum = self.face_across_vac()
+        face_id_across_vacuum = self.face_id_across_vac()
 
         cap_cell = self.add_element(
             FingerCapacitorTaper, finger_number=cap_finger_nr, taper_length=20, active_face=face_across_vacuum

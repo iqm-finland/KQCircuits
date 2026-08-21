@@ -407,6 +407,40 @@ class Element(pya.PCellDeclarationHelper):
             face_id = self.active_face
         return default_faces[resolve_face(face_id, self.face_ids)]
 
+    def face_id_across_vac(self, face_id=None):
+        if face_id is None:
+            face_id = self.active_face
+        return self.stack.get_face_info(resolve_face(face_id, self.face_ids)).face_id_across_vacuum
+
+    def face_across_vac(self, face_id=None):
+        return self.face_ids.index(self.face_id_across_vac(face_id))
+
+    def face_id_across_sub(self, face_id=None):
+        if face_id is None:
+            face_id = self.active_face
+        return self.stack.get_face_info(resolve_face(face_id, self.face_ids)).face_id_across_substrate
+
+    def face_across_sub(self, face_id=None):
+        return self.face_ids.index(self.face_id_across_sub(face_id))
+
+    def get_face_above(self, face_id=None):
+        if face_id is None:
+            face_id = self.active_face
+        face_id = resolve_face(face_id, self.face_ids)
+        order = self.stack.physical_order_face_ids
+        if face_id == order[-1]:
+            raise ValueError(f"Current face_id {face_id} is the highest face")
+        return self.face_ids.index(order[order.index(face_id) + 1])
+
+    def get_face_below(self, face_id=None):
+        if face_id is None:
+            face_id = self.active_face
+        face_id = resolve_face(face_id, self.face_ids)
+        order = self.stack.physical_order_face_ids
+        if face_id == order[0]:
+            raise ValueError(f"Current face_id {face_id} is the lowest face")
+        return self.face_ids.index(order[order.index(face_id) - 1])
+
     def pcell_params_by_name(self, cls=None, **parameters):
         """Give PCell parameters as a dictionary.
 
@@ -557,7 +591,7 @@ class Element(pya.PCellDeclarationHelper):
             etch_shape = pya.Region(self.cell.begin_shapes_rec(self.get_layer("ground_grid_avoidance"))).merged()
             etch_shape.size((self.etch_opposite_face_margin - self.margin) / self.layout.dbu)
             protection = etch_shape.sized(self.margin / self.layout.dbu)
-            opposite_face = self.stack.get_face_info(self.face_ids[self.active_face]).face_id_across_vacuum
+            opposite_face = self.face_id_across_vac()
             if opposite_face is not None:
                 self.cell.shapes(self.get_layer("base_metal_gap_wo_grid", opposite_face)).insert(etch_shape)
                 self.cell.shapes(self.get_layer("ground_grid_avoidance", opposite_face)).insert(protection)
@@ -727,21 +761,21 @@ class Element(pya.PCellDeclarationHelper):
             if self.stack.ml_stack is not None:
                 if face_id in self.stack.ml_stack:
                     if face_id not in self.stack.ml_stack[-2:]:
-                        face_above = self.stack.get_face_above(self.face_ids, self.face_ids.index(face_id))
+                        face_above = self.get_face_above(face_id)
                         self.cell.shapes(self.get_layer("ground_grid_avoidance", self.face_ids[face_above])).insert(
                             shape
                         )
                     if face_id != self.stack.ml_stack[0]:
-                        face_below = self.stack.get_face_below(self.face_ids, self.face_ids.index(face_id))
+                        face_below = self.get_face_below(face_id)
                         self.cell.shapes(self.get_layer("ground_grid_avoidance", self.face_ids[face_below])).insert(
                             shape
                         )
                 elif self.stack.get_face_info(face_id).face_id_across_vacuum is not None:
-                    opposite_face_id = self.stack.face_id_x_vac(self.face_ids, self.face_ids.index(face_id))
+                    opposite_face_id = self.face_id_across_vac(face_id)
                     self.cell.shapes(self.get_layer("ground_grid_avoidance", opposite_face_id)).insert(shape)
 
             elif self.stack.get_face_info(face_id).face_id_across_vacuum is not None:
-                opposite_face_id = self.stack.face_id_x_vac(self.face_ids, self.face_ids.index(face_id))
+                opposite_face_id = self.face_id_across_vac(face_id)
                 self.cell.shapes(self.get_layer("ground_grid_avoidance", opposite_face_id)).insert(shape)
 
     @classmethod

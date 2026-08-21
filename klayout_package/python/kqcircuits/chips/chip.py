@@ -1,4 +1,4 @@
-﻿# This code is part of KQCircuits
+# This code is part of KQCircuits
 # Copyright (C) 2021 IQM Finland Oy
 #
 # This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public
@@ -376,7 +376,7 @@ class Chip(Element):
 
         # Count existing bump count for logging purpose
         existing_bump_region = pya.Region()
-        faces = [self.active_face, self.stack.face_x_vac(self.face_ids, self.active_face)]
+        faces = [self.active_face, self.face_across_vac()]
         for face in faces:
             existing_bump_region += pya.Region(self.cell.begin_shapes_rec(self.get_layer("indium_bump", face)))
         existing_bump_count = existing_bump_region.merged().count()

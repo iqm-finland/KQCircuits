@@ -93,7 +93,7 @@ class TutorialSim(Simulation):
         # create flip chip connectors
         for face_id in self.connector_faces:
             face = self.face_ids.index(face_id)
-            opposite_face = self.stack.face_x_vac(self.face_ids, face)
+            opposite_face = self.face_ids.index(self.stack.get_face_info(self.face_ids[face]).face_id_across_vacuum)
             opposite_face_id = self.face_ids[opposite_face]
             cell = self.add_element(FlipChipConnectorRf, active_face=face)
             cap_trans = pya.DTrans(0, False, self.box.center().x, element_y)

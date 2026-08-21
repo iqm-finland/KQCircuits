@@ -99,29 +99,3 @@ class StackInfo:
 
     def get_tier(self, face_id):
         return re.split("t|b", face_id)[0]
-
-    def get_face_above(self, face_ids, active_face):
-        if face_ids[active_face] == self.physical_order_face_ids[-1]:
-            raise ValueError(f"Current face_id {face_ids[active_face]} is the highest face")
-        return face_ids.index(
-            self.physical_order_face_ids[self.physical_order_face_ids.index(face_ids[active_face]) + 1]
-        )
-
-    def get_face_below(self, face_ids, active_face):
-        if face_ids[active_face] == self.physical_order_face_ids[0]:
-            raise ValueError(f"Current face_id {face_ids[active_face]} is the lowest face")
-        return face_ids.index(
-            self.physical_order_face_ids[self.physical_order_face_ids.index(face_ids[active_face]) - 1]
-        )
-
-    def face_id_x_vac(self, face_ids, active_face):
-        return self.get_face_info(face_ids[active_face]).face_id_across_vacuum
-
-    def face_x_vac(self, face_ids, active_face):
-        return face_ids.index(self.face_id_x_vac(face_ids, active_face))
-
-    def face_id_x_sub(self, face_ids, active_face):
-        return self.get_face_info(face_ids[active_face]).face_id_across_substrate
-
-    def face_x_sub(self, face_ids, active_face):
-        return face_ids.index(self.face_id_x_sub(face_ids, active_face))

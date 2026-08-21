@@ -79,7 +79,7 @@ class SpiralResonatorPolygon(Element):
     def build(self):
         if len(self.face_ids) > 1:
             if self.other_resonator_face_id == "":
-                self.other_resonator_face = self.stack.face_x_vac(self.face_ids, self.active_face)
+                self.other_resonator_face = self.face_across_vac()
             else:
                 self.other_resonator_face = self.face_ids.index(self.other_resonator_face_id)
         if self._connector_dist_list() and not self.include_connector_length:
