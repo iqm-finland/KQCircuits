@@ -125,7 +125,7 @@ class WaveguideComposite(Element):
         cell = super().create(layout, library, **parameters)
         setattr(cell, "segment_lengths", lambda: WaveguideComposite.get_segment_lengths(cell))
         setattr(cell, "segment_cells", lambda: WaveguideComposite.get_segment_cells(cell))
-
+        setattr(cell, "segment_instances", lambda: WaveguideComposite.get_segment_instances(cell))
         return cell
 
     @staticmethod
@@ -150,17 +150,35 @@ class WaveguideComposite(Element):
 
         Returns: A list of tuples (node_index: int, subcell: pya.Cell) ordered by node_index.
         """
-        layout = cell.layout()
+        return [(node_index, inst.cell) for node_index, inst in WaveguideComposite.get_segment_instances(cell)]
 
+    @staticmethod
+    def get_segment_instances(cell):
+        """Get the child instances a ``WaveguideComposite`` cell, ordered by node index.
+
+        The child instances include ``WaveguideCoplanar``, ``WaveguideCoplanarTaper`` and ``Meander`` cells for
+        straight, tapered and meandering segments, respectively, and any element cells that were inserted explicitly
+        (``element`` argument) or implicitly (changing ``a``, ``b`` or ``face_id``) at any ``Node``.
+
+        The ``node_index`` returned with each child instance is an index to the ``nodes`` parameter of the
+        ``WaveguideComposite`` cell. It points to the node that _created_ the subcell, which is the node following a
+        segment for regular ``WaveguideCoplanar`` segments, and the node that specified the element or parameter change
+        otherwise.
+
+        Note that there may be multiple child instances per node, and some nodes may not have associated instances (in
+        particular, regular ``WaveguideCoplanar`` segments are merged when possible). Child instances are returned in
+        the order in which they appear in the waveguide.
+
+        Args:
+            cell: A WaveguideComposite cell. Can be a PCell or static cell created from a PCell.
+
+        Returns: A list of tuples (node_index: int, instance: pya.Instance) ordered by node_index.
+        """
         segment_data = []
-
         for inst in cell.each_inst():
-            # Note: Using layout.cell(inst.cell_index) instead of inst.cell to work around KLayout issue #235
-            child_cell = layout.cell(inst.cell_index)
-
             node_index = inst.property("waveguide_composite_node_index")
             if node_index is not None:
-                segment_data.append((node_index, child_cell))
+                segment_data.append((node_index, inst))
 
         return list(sorted(reversed(segment_data), key=lambda x: x[0]))
 
@@ -471,6 +489,7 @@ class WaveguideComposite(Element):
         cell_inst, ref = self.insert_cell(cell, trans)
         cell_inst.set_property("waveguide_composite_node_index", ind)
         if inst_name is not None:
+            cell_inst.set_property("id", inst_name)
             for name, value in ref.items():
                 self._child_refpoints[f"{inst_name}_{name}"] = value
 
