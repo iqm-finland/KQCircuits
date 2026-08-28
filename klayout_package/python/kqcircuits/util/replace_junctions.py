@@ -489,9 +489,9 @@ def copy_one_layer_of_cell(
     translated so that bottom left corner is at origin. If `old_translation` is set to True,
     it will leave chip translation in place, only performing mirroring.
     """
-    # TODO: Assuming face of the junction determined by first element of 'face_ids'.
+    # TODO: Assuming face of the junction determined by active face.
     # Reconsider once multiface junctions are introduced.
-    faces_set = {j.parameters["face_ids"][0] for j in junctions}
+    faces_set = {j.parameters["face_ids"][j.parameters.get("active_face", 0)] for j in junctions}
     if len(faces_set) > 1:
         error_text = f"Detected inconsistent junction face assignments {faces_set}"
         logging.error(error_text)
