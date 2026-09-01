@@ -57,8 +57,7 @@ class TsvEllipse(Tsv):
             )
             for a in (x / n * 2 * math.pi for x in range(0, n + 1))
         ]
-        face_id_across_substrate = self.stack.get_face_info(self.face_ids[self.active_face]).face_id_across_substrate
-        face_across_substrate = self.face_ids.index(face_id_across_substrate)
+        face_across_substrate = self.face_across_sub()
 
         tsv_region = pya.Region(pya.DPolygon(tsv_pts).to_itype(self.layout.dbu))
 

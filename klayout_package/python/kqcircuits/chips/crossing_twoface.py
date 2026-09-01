@@ -112,7 +112,7 @@ class CrossingTwoface(Chip):
         crossings = self.crossings  # must be even
         step = (launchers["PL-3-IN"][0].y - launchers["PL-3-OUT"][0].y) / (crossings - 0.5) / 2
         wiggle = self.crossing_length / 2.0 + 250
-        face_id_across_vacuum = self.stack.get_face_info(self.face_ids[self.active_face]).face_id_across_vacuum
+        face_id_across_vacuum = self.face_id_across_vac()
         for i in range(crossings):
             nodes.append(Node((ref_x - wiggle, last_y)))
             nodes.append(Node((ref_x_1, last_y), face_id=face_id_across_vacuum))

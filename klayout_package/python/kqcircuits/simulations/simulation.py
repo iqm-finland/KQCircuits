@@ -80,7 +80,7 @@ def to_1d_list(data):
     "junction_lower_pad_length",
     "include_background_gap",
 )
-class Simulation:
+class Simulation:  # pylint: disable=too-many-public-methods
     """Base class for simulation geometries.
 
     Generally, this class is intended to be subclassed by a specific simulation implementation; the
@@ -1560,3 +1560,25 @@ class Simulation:
             # Visualize region
             region = pya.Region(pya.DPolygon(points_2d).to_itype(self.layout.dbu))
             self.visualise_region(region, label, "simulation_ports", label_location)
+
+    def face_id_across_vac(self, face=None):
+        if face is None:
+            face = self.active_face
+        return self.stack.get_face_info(self.face_ids[face]).face_id_across_vacuum
+
+    def face_across_vac(self, face=None):
+        face_id = self.face_id_across_vac(face)
+        if face_id is None:
+            return None
+        return self.face_ids.index(face_id)
+
+    def face_id_across_sub(self, face=None):
+        if face is None:
+            face = self.active_face
+        return self.stack.get_face_info(self.face_ids[face]).face_id_across_substrate
+
+    def face_across_sub(self, face=None):
+        face_id = self.face_id_across_sub(face)
+        if face_id is None:
+            return None
+        return self.face_ids.index(face_id)

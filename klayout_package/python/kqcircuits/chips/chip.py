@@ -663,7 +663,7 @@ class Chip(Element):
 
         face_ids = [
             self.face_ids[active_face],
-            self.stack.get_face_info(self.face_ids[active_face]).face_id_across_substrate,
+            self.face_id_across_sub(active_face),
         ]
         logging.info(f"Starting TSV grid generation on face(s) {face_ids}")
 

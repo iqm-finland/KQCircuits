@@ -30,8 +30,7 @@ class TsvStandard(Tsv):
 
     def build(self):
         tsv = circle_polygon(self.tsv_diameter / 2, self.n)
-        face_id_across_substrate = self.stack.get_face_info(self.face_ids[self.active_face]).face_id_across_substrate
-        face_across_substrate = self.face_ids.index(face_id_across_substrate)
+        face_across_substrate = self.face_across_sub()
         self.cell.shapes(self.get_layer("through_silicon_via", self.active_face)).insert(tsv)
         self.cell.shapes(self.get_layer("through_silicon_via", face_across_substrate)).insert(tsv)
         margin = circle_polygon(self.tsv_diameter / 2 + self.tsv_margin, self.n)

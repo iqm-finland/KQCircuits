@@ -49,10 +49,10 @@ class FlipChipConnectorRf(Element):
 
     def coerce_parameters_impl(self):
         if self.face_id_across_vacuum == "":
-            self.face_id_across_vacuum = self.stack.get_face_info(self.face_ids[self.active_face]).face_id_across_vacuum
+            self.face_id_across_vacuum = self.face_id_across_vac()
 
     def build(self):
-        face_across_vacuum = self.face_ids.index(self.face_id_across_vacuum)
+        face_across_vacuum = self.face_across_vac()
         # Flip-chip bump
         bump_active_face = self.active_face
         if self.stack.ml_stack is not None:
@@ -240,5 +240,5 @@ class FlipChipConnectorRf(Element):
     def get_sim_ports(cls, simulation):
         return cls.get_two_face_sim_ports(
             simulation,
-            simulation.stack.get_face_info(simulation.face_ids[simulation.active_face]).face_id_across_vacuum,
+            simulation.face_id_across_vac(),
         )

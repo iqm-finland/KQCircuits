@@ -407,35 +407,41 @@ class Element(pya.PCellDeclarationHelper):
             face_id = self.active_face
         return default_faces[resolve_face(face_id, self.face_ids)]
 
-    def face_id_across_vac(self, face_id=None):
+    def face_id_across_vac(self, face=None):
+        if face is None:
+            face = self.active_face
+        return self.stack.get_face_info(resolve_face(face, self.face_ids)).face_id_across_vacuum
+
+    def face_across_vac(self, face=None):
+        face_id = self.face_id_across_vac(face)
         if face_id is None:
-            face_id = self.active_face
-        return self.stack.get_face_info(resolve_face(face_id, self.face_ids)).face_id_across_vacuum
+            return None
+        return self.face_ids.index(face_id)
 
-    def face_across_vac(self, face_id=None):
-        return self.face_ids.index(self.face_id_across_vac(face_id))
+    def face_id_across_sub(self, face=None):
+        if face is None:
+            face = self.active_face
+        return self.stack.get_face_info(resolve_face(face, self.face_ids)).face_id_across_substrate
 
-    def face_id_across_sub(self, face_id=None):
+    def face_across_sub(self, face=None):
+        face_id = self.face_id_across_sub(face)
         if face_id is None:
-            face_id = self.active_face
-        return self.stack.get_face_info(resolve_face(face_id, self.face_ids)).face_id_across_substrate
+            return None
+        return self.face_ids.index(face_id)
 
-    def face_across_sub(self, face_id=None):
-        return self.face_ids.index(self.face_id_across_sub(face_id))
-
-    def get_face_above(self, face_id=None):
-        if face_id is None:
-            face_id = self.active_face
-        face_id = resolve_face(face_id, self.face_ids)
+    def get_face_above(self, face=None):
+        if face is None:
+            face = self.active_face
+        face_id = resolve_face(face, self.face_ids)
         order = self.stack.physical_order_face_ids
         if face_id == order[-1]:
             raise ValueError(f"Current face_id {face_id} is the highest face")
         return self.face_ids.index(order[order.index(face_id) + 1])
 
-    def get_face_below(self, face_id=None):
-        if face_id is None:
-            face_id = self.active_face
-        face_id = resolve_face(face_id, self.face_ids)
+    def get_face_below(self, face=None):
+        if face is None:
+            face = self.active_face
+        face_id = resolve_face(face, self.face_ids)
         order = self.stack.physical_order_face_ids
         if face_id == order[0]:
             raise ValueError(f"Current face_id {face_id} is the lowest face")
