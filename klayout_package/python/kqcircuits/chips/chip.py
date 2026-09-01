@@ -28,6 +28,7 @@ from kqcircuits.defaults import (
     default_mask_parameters,
     default_bump_parameters,
     default_marker_type,
+    default_tsv_type,
 )
 from kqcircuits.elements.chip_frame import ChipFrame
 from kqcircuits.elements.element import Element
@@ -367,22 +368,27 @@ class Chip(Element):
         """Return the element which will be used for the ground bumps"""
         return FlipChipConnector
 
-    def _produce_ground_bumps(self, extra_filter_regions=[], bump_box=None):  # pylint: disable=dangerous-default-value
+    def _produce_ground_bumps(
+        self, extra_filter_regions=[], bump_box=None, active_face=None
+    ):  # pylint: disable=dangerous-default-value
         """Produces a grid of indium bumps between given faces.
 
         The bumps avoid ground grid avoidance on both faces, and keep a minimum distance to existing bumps.
         """
         logging.info("Starting bump grid generation")
 
+        if active_face is None:
+            active_face = self.active_face
+
         # Count existing bump count for logging purpose
         existing_bump_region = pya.Region()
-        faces = [self.active_face, self.face_across_vac()]
+        faces = [active_face, self.face_across_vac(self.face_ids[active_face])]
         for face in faces:
             existing_bump_region += pya.Region(self.cell.begin_shapes_rec(self.get_layer("indium_bump", face)))
         existing_bump_count = existing_bump_region.merged().count()
 
         # Specify bump element, filter regions, and locations
-        bump = self.add_element(self._get_ground_bump_element())
+        bump = self.add_element(self._get_ground_bump_element(), active_face=active_face)
         shape_layers = [("indium_bump", face) for face in faces]
         filter_regions = self.get_filter_regions(
             [("ground_grid_avoidance", face, self.bump_edge_to_metal_gap - self.margin) for face in faces]
@@ -641,7 +647,7 @@ class Chip(Element):
         return self.make_grid_locations(tsv_box, delta_x=self.tsv_grid_spacing, delta_y=self.tsv_grid_spacing)
 
     def _produce_ground_tsvs(
-        self, tsv_box=None, extra_filter_regions=[], **kwargs
+        self, tsv_box=None, extra_filter_regions=[], active_face=None, **kwargs
     ):  # pylint: disable=dangerous-default-value
         """Produces a grid of TSVs between given faces.
 
@@ -652,9 +658,12 @@ class Chip(Element):
             kwargs: auxiliary inputs to be passed to self.get_ground_tsv_locations
         Returns: list of DPoint coordinates where a ground TSVs will be placed
         """
+        if active_face is None:
+            active_face = self.active_face
+
         face_ids = [
-            self.face_ids[self.active_face],
-            self.stack.get_face_info(self.face_ids[self.active_face]).face_id_across_substrate,
+            self.face_ids[active_face],
+            self.stack.get_face_info(self.face_ids[active_face]).face_id_across_substrate,
         ]
         logging.info(f"Starting TSV grid generation on face(s) {face_ids}")
 
@@ -665,9 +674,9 @@ class Chip(Element):
                 self.cell.begin_shapes_rec(self.get_layer("through_silicon_via", face_id))
             )
         existing_tsv_count = existing_tsv_region.merged().count()
-
         # Specify tsv element, filter regions, and locations
-        tsv = self.add_element(Tsv)
+        tsv_type = kwargs.pop("tsv_type", default_tsv_type)
+        tsv = self.add_element(Tsv, active_face=active_face, tsv_type=tsv_type)
         shape_layers = [("through_silicon_via", face_id) for face_id in face_ids]
         filter_regions = self.get_filter_regions(
             [("ground_grid_avoidance", face_id, 0) for face_id in face_ids]
@@ -677,7 +686,6 @@ class Chip(Element):
             + [("through_silicon_via", face_id, self.tsv_edge_to_tsv_edge_separation) for face_id in face_ids]
             + extra_filter_regions
         )
-
         if tsv_box is None:
             tsv_box = self.box.enlarged(-self.edge_from_tsv)
         locations = self.get_ground_tsv_locations(tsv_box, **kwargs)
