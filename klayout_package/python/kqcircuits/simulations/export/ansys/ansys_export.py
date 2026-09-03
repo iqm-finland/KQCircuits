@@ -118,6 +118,7 @@ def export_ansys_bat(
             'Remove-Item blocking_pids.xml"\n'
         )
 
+        print(f"Using ANSYS executable: {ANSYS_EXECUTABLE}", flush=True)
         # Commands for each simulation
         for i, json_filename in enumerate(json_filenames):
             # pylint: disable=consider-using-f-string

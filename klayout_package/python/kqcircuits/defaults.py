@@ -54,7 +54,8 @@ DRC_PATH = _py_path.joinpath("drc")
 
 TMP_PATH.mkdir(parents=True, exist_ok=True)  # TODO move elsewhere?
 
-ANSYS_EXECUTABLE = find_ansys_executable(r"%PROGRAMFILES%\AnsysEM\v241\Win64\ansysedt.exe")
+_ansys_default_path = r"%PROGRAMFILES%\AnsysEM\v241\Win64\ansysedt.exe"
+ANSYS_EXECUTABLE = os.getenv("ANSYS_EXECUTABLE", find_ansys_executable(_ansys_default_path))
 ANSYS_SCRIPT_PATHS = [
     SCRIPTS_PATH.joinpath("simulations").joinpath("ansys"),
     SCRIPTS_PATH.joinpath("simulations").joinpath("post_process"),
