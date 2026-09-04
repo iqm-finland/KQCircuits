@@ -48,7 +48,7 @@ def network_as_graph(network):
     used_names = set()
 
     # Add all edges from the netlist
-    for net in network["nets"].values():
+    for net_name, net in network["nets"].items():
         if len(net) >= 2:
             for i, net_i in enumerate(net):
                 for net_j in net[i + 1 :]:
@@ -59,7 +59,17 @@ def network_as_graph(network):
                     ]
                     if len(reasons_to_ignore_connections) > 0:
                         continue
-                    edges.append([net_i["subcircuit_id"], net_j["subcircuit_id"]])
+                    u, v = (
+                        net_i["subcircuit_id"],
+                        net_j["subcircuit_id"],
+                    )
+                    edges.append(
+                        [
+                            u,
+                            v,
+                            {"net_name": net_name, f"pin_{u}": net_i["pin"], f"pin_{v}": net_j["pin"]},
+                        ]
+                    )
                     used_subcircuit_ids.add(net_i["subcircuit_id"])
                     used_subcircuit_ids.add(net_j["subcircuit_id"])
     graph = nx.Graph()
@@ -68,7 +78,8 @@ def network_as_graph(network):
     # Add data to the nodes
     for subcircuit_id in used_subcircuit_ids:
         subcircuit = network["subcircuits"][str(subcircuit_id)]
-        graph.nodes[subcircuit_id]["cell_name"] = subcircuit["cell_name"]
+        for key, value in subcircuit.items():
+            graph.nodes[subcircuit_id][key] = value
         graph.nodes[subcircuit_id]["cell_type"] = subcircuit["cell_name"].split("$")[0].replace("*", " ")
         graph.nodes[subcircuit_id]["location"] = [
             subcircuit["subcircuit_location"]["x"],
@@ -87,7 +98,6 @@ def network_as_graph(network):
             i += 1
             name = f"{base_name}_{i}"
         used_names.add(base_name)
-
         graph.nodes[subcircuit_id]["instance_name"] = instance_name
         graph.nodes[subcircuit_id]["name"] = name
         graph.nodes[subcircuit_id]["properties"] = subcircuit.get("properties", {})
@@ -95,7 +105,15 @@ def network_as_graph(network):
     return graph
 
 
-def draw_graph(graph, with_labels=True, with_position=True, figsize=(8, 8), export_path=None):
+def draw_graph(
+    graph,
+    with_labels=True,
+    with_position=True,
+    figsize=(8, 8),
+    export_path=None,
+    with_edge_labels=False,
+    with_details=False,
+):
     """
     Draw a netlist graph
 
@@ -118,9 +136,88 @@ def draw_graph(graph, with_labels=True, with_position=True, figsize=(8, 8), expo
         pos = {node: data["location"] for node, data in graph.nodes(data=True)}
     else:
         pos = nx.spring_layout(graph)
-    labels = {node: data["name"] for node, data in graph.nodes(data=True)}
+    if with_details:
+        labels = None  # Use only node number = subcircuit id
+    else:
+        labels = {node: data["name"] for node, data in graph.nodes(data=True)}
+
     nx.draw(graph, pos=pos, labels=labels, with_labels=with_labels)
+    if with_details:
+        detail_str = {
+            node: "\n".join(
+                f"       {key}={data[key]}" for key in ["cell_name", "instance_name"] if data.get(key, "") != ""
+            )
+            for node, data in graph.nodes(data=True)
+        }
+        nx.draw_networkx_labels(
+            graph,
+            pos=pos,
+            labels=detail_str,
+            font_size="x-small",
+            horizontalalignment="left",
+            verticalalignment="center",
+            clip_on=False,
+        )
+
+    if with_edge_labels:
+        nx.draw_networkx_edge_labels(
+            graph,
+            pos=pos,
+            edge_labels={(u, v): d["net_name"] for u, v, d in graph.edges(data=True)},
+            label_pos=0.5,
+            font_color="#CC7700",
+        )
+        nx.draw_networkx_edge_labels(
+            graph,
+            pos=pos,
+            edge_labels={(u, v): d.get(f"pin_{u}", "") for u, v, d in graph.edges(data=True)},
+            label_pos=0.15,
+            font_color="#000000",
+            font_size="xx-small",
+            rotate=True,
+        )
+        nx.draw_networkx_edge_labels(
+            graph,
+            pos=pos,
+            edge_labels={(u, v): d.get(f"pin_{v}", "") for u, v, d in graph.edges(data=True)},
+            label_pos=0.85,
+            font_color="#000000",
+            font_size="xx-small",
+            rotate=True,
+        )
+
     if export_path is not None:
-        plt.savefig(export_path)
+        plt.savefig(export_path, bbox_inches="tight")
     else:
         plt.show()
+
+
+def netlist_json_from_graph(graph: nx.Graph, circuits=None, chip=None):
+    """Generate netlist format JSON from a graph loaded with ``network_as_graph``"""
+    if circuits is None:
+        circuits = {}
+    if chip is None:
+        chip = {}
+
+    nets = {}
+    for u, v, data in graph.edges(data=True):
+        nets[data["net_name"]] = [
+            {
+                "subcircuit_id": uv,
+                "pin": data[f"pin_{uv}"],
+            }
+            for uv in (u, v)
+            if f"pin_{uv}" in data
+        ]
+
+    subcircuits = {}
+    skip_keys = {"name", "location", "cell_type"}  # Fields added by network_as_graph
+    for n, data in graph.nodes(data=True):
+        subcircuits[str(n)] = {key: value for key, value in data.items() if key not in skip_keys}
+
+    return {
+        "nets": nets,
+        "subcircuits": subcircuits,
+        "circuits": circuits,
+        "chip": chip,
+    }

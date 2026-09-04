@@ -110,7 +110,15 @@ def _export_cell_netlist_breakdown(cell, filename, pcell, breakdown_list, inheri
     if circuit:
         log.info(f"Exporting netlist to {filename}")
         _export_netlist(
-            circuit, filename, ltn.internal_layout(), layout, cm, pcell, breakdown_list, inherit_id_on_circuit_flatten
+            circuit,
+            filename,
+            ltn.internal_layout(),
+            layout,
+            cm,
+            cell,
+            pcell,
+            breakdown_list,
+            inherit_id_on_circuit_flatten,
         )
     else:
         log.info(f"No circuit found for {cell.display_title()}")
@@ -136,6 +144,7 @@ def _export_netlist(
     internal_layout,
     original_layout,
     cell_mapping,
+    original_cell,
     pcell,
     breakdown_list,
     inherit_id_on_circuit_flatten=False,
@@ -148,8 +157,10 @@ def _export_netlist(
         internal_layout: pya layout object where the netlist cells are registered
         original_layout: pya Layout object where the original cells and pcells are registered
         cell_mapping: CellMapping object as given by pya LayoutToNetlist object
-        pcell: pya PCell object from which circuit was extracted
+        original_cell: Cell in ``original_layout`` (static or PCell) from which the circuit was extracted
+        pcell: PCell object from which circuit was extracted, parameters used for ``chip`` section of the netlist
         breakdown_list: a list of Elements to break down for the netlist
+        inherit_id_on_circuit_flatten
     """
 
     # first flatten subcircuits mentioned in elements to breakdown
@@ -171,14 +182,11 @@ def _export_netlist(
     subcircuits_for_export = {}
     used_internal_cells = set()
 
-    # selects last cell in the layout, which will contain all instances of all cells with user properties
-    *_, last_cell = original_layout.each_cell()
-
-    # retrieve all instances in last_cell hierarchy
+    # retrieve all instances in original_cell hierarchy
     # instances in original layout are identified by cell index and transformation
     # the concatenated transformation of instance's predecessors is stored as tuple's second element
     original_instances_by_cell_index = {}
-    instance_queue = list(last_cell.each_inst())
+    instance_queue = list(original_cell.each_inst())
     instance_queue = [(instance, pya.DCplxTrans.R0, None) for instance in instance_queue]
     while len(instance_queue) > 0:
         instance, instance_trans, id_property = instance_queue.pop(0)
