@@ -40,14 +40,12 @@ class LithographyTestTwoface(Chip):
         cell_horizontal_2, cell_vertical_2, cell_diagonal_2 = self.create_pattern(
             num_stripes=20, length=100, min_width=1, max_width=15, step=1, spacing=5
         )
-        self.active_face = self.face_across_vac()
         cell_horizontal_3, cell_vertical_3, cell_diagonal_3 = self.create_pattern(
-            num_stripes=20, length=100, min_width=1, max_width=15, step=1, spacing=1
+            num_stripes=20, length=100, min_width=1, max_width=15, step=1, spacing=1, active_face=self.face_across_vac()
         )
         cell_horizontal_4, cell_vertical_4, cell_diagonal_4 = self.create_pattern(
-            num_stripes=20, length=100, min_width=1, max_width=15, step=1, spacing=5
+            num_stripes=20, length=100, min_width=1, max_width=15, step=1, spacing=5, active_face=self.face_across_vac()
         )
-        self.active_face = self.face_across_vac()
         # bottom patterns
         self.insert_cell(cell_horizontal_1, pya.DCplxTrans(1, 0, False, 2000, 6500))
         self.insert_cell(cell_horizontal_1, pya.DCplxTrans(1, 0, False, 3000, 6500))
