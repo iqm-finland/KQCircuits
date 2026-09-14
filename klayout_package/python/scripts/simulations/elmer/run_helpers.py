@@ -338,16 +338,56 @@ def run_elmer_solver(json_data: dict[str, Any], exec_path_override: Path | str |
     )
 
 
-def run_paraview(result_path: Path | str, exec_path_override: Path | str | None = None, cross_section: bool = False):
-    """Open simulation results in paraview"""
+def run_paraview(
+    result_path: Path | str,
+    exec_path_override: Path | str | None = None,
+    cross_section: bool = False,
+    run_paraview_gui=False,
+):
+    """Open simulation results in paraview.
+
+    Args:
+        run_paraview_gui: if True, launches the ParaView GUI; if False, generates screenshots via pvbatch without a GUI.
+    """
+
+    result_path = Path(result_path)
+    pvtu_files = glob.glob(f"{result_path}*.pvtu")
+    vtu_files = glob.glob(f"{result_path}*.vtu")
+    sif_files = glob.glob(f"{result_path}*.sif")
+    data_files = pvtu_files if pvtu_files else vtu_files
+
+    logging.info(
+        f"run_paraview called: run_paraview_gui={run_paraview_gui}, "
+        f"pvbatch={shutil.which('pvbatch')}, paraview={shutil.which('paraview')}"
+    )
+
+    if not run_paraview_gui:
+        pvbatch_executable = shutil.which("pvbatch")
+        if pvbatch_executable:
+            logging.info(f"Using pvbatch for screenshot generation: {pvbatch_executable}")
+            paraview_macro_path = repr(str(Path(Path(Path.cwd()) / "scripts/paraview_macro.py").parent))
+            try:
+                pv_script_path = f"{result_path.name}_pv.py"
+                with open(pv_script_path, "w", encoding="utf-8") as f:
+                    f.write(
+                        f"import sys\n"
+                        f"sys.path.insert(0, {paraview_macro_path})\n"
+                        f"from paraview_macro import run_macro\n"
+                        f"run_macro({data_files}, {sif_files}, {cross_section})\n"
+                    )
+                subprocess.check_call([pvbatch_executable] + [pv_script_path])
+                logging.info("Screenshot generation completed successfully")
+                return
+            except (ValueError, NameError, TypeError, SyntaxError, subprocess.CalledProcessError) as e:
+                logging.warning(f"Failed to generate screenshots using pvbatch: {e}")
+                return
+        else:
+            logging.warning("pvbatch was not found. Screenshots will not be generated.")
+            return
 
     paraview_executable = shutil.which("paraview")
     if paraview_executable:
-        pvtu_files = glob.glob(f"{result_path}*.pvtu")
-        vtu_files = glob.glob(f"{result_path}*.vtu")
-        sif_files = glob.glob(f"{result_path}*.sif")
-        data_files = pvtu_files if pvtu_files else vtu_files
-
+        logging.info("Opening ParaView GUI")
         paraview_macro_path = repr(str(Path(Path(Path.cwd()) / "scripts/paraview_macro.py").parent))
         try:
             pv_script_path = f"{result_path.name}_pv.py"
@@ -358,13 +398,9 @@ def run_paraview(result_path: Path | str, exec_path_override: Path | str | None 
                     f"from paraview_macro import run_macro\n"
                     f"run_macro({data_files}, {sif_files}, {cross_section})\n"
                 )
-                f.close()
-                subprocess.check_call([paraview_executable] + data_files + [pv_script_path])
+            subprocess.check_call([paraview_executable] + data_files + [pv_script_path])
         except (ValueError, NameError, TypeError, SyntaxError, subprocess.CalledProcessError) as e:
-            logging.warning(
-                f"Paraview automated visualisation failed. Attempting to open ParaView with data only.\nError: {e}"
-            )
+            logging.warning(f"Paraview automated visualisation failed. Opening ParaView with data only. Error: {e}")
             subprocess.check_call([paraview_executable] + data_files, cwd=exec_path_override)
     else:
         logging.warning("Paraview was not found! Make sure you have it installed: https://www.paraview.org/")
-        sys.exit()

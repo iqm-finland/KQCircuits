@@ -520,7 +520,7 @@ def export_elmer_script(
                 _sim_part_echo(i, "Elmer"),
                 f"{python_run_cmd} --only-elmer\n",
                 _sim_part_echo(i, "Paraview"),
-                f"{python_run_cmd} --only-paraview\n",
+                f"{python_run_cmd} --only-paraview >> log_files/paraview.log\n",
                 _sim_part_echo(i, "Write results json"),
                 f'{python_run_cmd} --write-project-results {get_log_cmd("write_project_results")}',
             ]
@@ -770,7 +770,6 @@ def _update_elmer_workflow(simulations, common_solution, workflow):
         workflow["gmsh_n_threads"] = gmsh_n_threads
 
         workflow["delete_meshes"] = workflow.get("delete_meshes", False)
-
     parser = argparse.ArgumentParser()
     parser.add_argument("-q", "--quiet", action="store_true")
     args, _ = parser.parse_known_args()
@@ -780,8 +779,10 @@ def _update_elmer_workflow(simulations, common_solution, workflow):
             {
                 "run_gmsh_gui": False,  # For GMSH: if true, the mesh is shown after it is done
                 # (for large meshes this can take a long time)
-                "run_paraview": False,  # this is visual view of the results
+                "run_paraview_gui": False,  # -q: paraview GUI is not opened; pvbatch creates screenshots
             }
         )
+    else:
+        workflow["run_paraview_gui"] = True
 
     return workflow

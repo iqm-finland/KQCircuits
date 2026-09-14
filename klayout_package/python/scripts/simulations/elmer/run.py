@@ -134,8 +134,8 @@ if args.skip_paraview:
     workflow["run_paraview"] = False
 
 if args.q:
-    workflow["run_paraview"] = False
     workflow["run_gmsh_gui"] = False
+    workflow["run_paraview_gui"] = False  # -q at run time overrides exported workflow value
 
 # Set number of processes for elmer
 elmer_n_processes = workflow.get("elmer_n_processes", 1)
@@ -160,7 +160,9 @@ if tool == "cross-section":
         run_elmer_solver(json_data, path)
 
     if workflow.get("run_paraview", False):
-        run_paraview(path / name / name, path, cross_section=True)
+        run_paraview(
+            path / name / name, path, cross_section=True, run_paraview_gui=workflow.get("run_paraview_gui", True)
+        )
 
     if args.write_project_results:
         res = get_cross_section_capacitance_and_inductance(json_data, path.joinpath(name))
@@ -189,7 +191,7 @@ else:
             run_elmer_solver(json_data, path)
 
     if workflow.get("run_paraview", False):
-        run_paraview(path / name / name, path)
+        run_paraview(path / name / name, path, run_paraview_gui=workflow.get("run_paraview_gui", True))
 
     # Write result file
     if args.write_project_results:

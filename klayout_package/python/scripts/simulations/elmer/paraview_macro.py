@@ -27,30 +27,34 @@ import logging
 import re
 import json
 from pathlib import Path
-from paraview.simple import *  # pylint: disable=wildcard-import
+import paraview.simple as pv
 
 
-def format_data(registration_names: list[str], vtu_pvtu: str, cross_section: bool, render_view: object):
+def format_data(data_files: list[str], vtu_pvtu: str, cross_section: bool, render_view: object):
     """Formats the foundational data layers."""
 
-    for i, registration_name in enumerate(registration_names):
-        parent = FindSource(registration_name)  # pylint: disable=undefined-variable
+    for i, data_file in enumerate(data_files):
+        registration_name = Path(data_file).name
+        parent = pv.FindSource(registration_name)
+
+        if parent is None:
+            xml_reader = pv.XMLPartitionedUnstructuredGridReader if vtu_pvtu == "pvtu" else pv.XMLUnstructuredGridReader
+            parent = xml_reader(FileName=[data_file])
 
         if vtu_pvtu == "pvtu":
             parent.TimeArray = "None"
 
-        display = Show(parent, render_view, "UnstructuredGridRepresentation")  # pylint: disable=undefined-variable
+        display = pv.Show(parent, render_view, "UnstructuredGridRepresentation")
         display.Representation = "Surface"
         display.EdgeColor = (1.0, 1.0, 0.0)
-        display.Opacity = 0.2 if vtu_pvtu == "pvtu" else 1
+        display.Opacity = 1
 
-        if cross_section or vtu_pvtu == "vtu":
-            ColorBy(display, ("POINTS", "potential"))  # pylint: disable=undefined-variable
-        else:
-            display.SetScalarBarVisibility(render_view, True)
+        if vtu_pvtu == "vtu":
+            pv.ColorBy(display, ("POINTS", "potential"))
+        display.SetScalarBarVisibility(render_view, True)
 
-        if i + 1 < len(registration_names) or not cross_section:
-            Hide(parent, render_view)  # pylint: disable=undefined-variable
+        if i + 1 < len(data_files) or not cross_section:
+            pv.Hide(parent, render_view)
 
 
 def get_thresholds(sif_files: list[str]) -> list[int]:
@@ -70,32 +74,33 @@ def get_thresholds(sif_files: list[str]) -> list[int]:
     return None
 
 
-def apply_thresholds(
-    registration_names: list[str], vtu_pvtu: str, cross_section: bool, thresholds: list[int], render_view: object
-):
+def apply_thresholds(data_files: list[str], vtu_pvtu: str, thresholds: list[int], render_view: object):
     """Formats thresholds with information from get_thresholds."""
 
-    if (vtu_pvtu == "pvtu" and thresholds) or not (cross_section and thresholds):
-        for i, registration_name in enumerate(registration_names):
-            parent = FindSource(registration_name)  # pylint: disable=undefined-variable
-            # pylint: disable=undefined-variable
-            threshold = Threshold(registrationName=f"{registration_name}-threshold", Input=parent)
-            threshold.ThresholdMethod = "Between"
-            threshold.LowerThreshold = thresholds[0]
-            threshold.UpperThreshold = thresholds[1]
-            threshold.Scalars = ["CELLS", "GeometryIds"]
-            # pylint: disable=undefined-variable
-            threshold_display = Show(threshold, render_view, "UnstructuredGridRepresentation")
-            threshold_display.Representation = "Surface"
-            threshold_display.SetScalarBarVisibility(render_view, True)
+    if not thresholds:
+        return
 
-            if i + 1 < len(registration_names):
-                Hide(threshold, render_view)  # pylint: disable=undefined-variable
+    for i, data_file in enumerate(data_files):
+        registration_name = Path(data_file).name
+        parent = pv.FindSource(registration_name)
+        threshold = pv.Threshold(registrationName=f"{registration_name}-threshold", Input=parent)
+        threshold.ThresholdMethod = "Between"
+        threshold.LowerThreshold = thresholds[0]
+        threshold.UpperThreshold = thresholds[1]
+        threshold.Scalars = ["CELLS", "GeometryIds"]
+        threshold_display = pv.Show(threshold, render_view, "UnstructuredGridRepresentation")
+        threshold_display.Representation = "Surface"
+        if vtu_pvtu == "vtu":
+            pv.ColorBy(threshold_display, ("POINTS", "potential"))
+        threshold_display.SetScalarBarVisibility(render_view, True)
+
+        if i + 1 < len(data_files):
+            pv.Hide(threshold, render_view)
 
 
 def render_data(simulation_folder_path: str, simulation_name: str, cross_section: bool, render_view: object):
 
-    layout = GetLayout()  # pylint: disable=undefined-variable
+    layout = pv.GetLayout()
     layout.SetSize(720, 650)
 
     new_box = []
@@ -104,7 +109,7 @@ def render_data(simulation_folder_path: str, simulation_name: str, cross_section
             path_to_simulation_json = f"{simulation_folder_path}/{simulation_name}.json"
             with open(path_to_simulation_json, "r", encoding="utf-8") as f:
                 data = json.load(f)
-            current_box = GetActiveSource().GetDataInformation().GetBounds()  # pylint: disable=undefined-variable
+            current_box = pv.GetActiveSource().GetDataInformation().GetBounds()
             try:
                 new_box = {
                     "x_min": data["box"]["p1"]["x"] / 1e6,
@@ -150,24 +155,21 @@ def render_data(simulation_folder_path: str, simulation_name: str, cross_section
 def run_macro(data_files: list[str], sif_files: list[str], cross_section: bool):
     """Calls other functions to run applicable parts of a ParaView visualisation."""
 
-    paraview.simple._DisableFirstRenderCameraReset()  # pylint: disable=undefined-variable
-    render_view = GetActiveViewOrCreate("RenderView")  # pylint: disable=undefined-variable
-
-    simulation_folder_path = str(Path.cwd())
-    registration_names = []
-    simulation_name, vtu_pvtu = None, None
-    if data_files:
-        simulation_name = Path(data_files[0]).parent
-        registration_names = [Path(f).name for f in data_files]
-        vtu_pvtu = "pvtu" if ".pvtu" in data_files[0] else "vtu"
-        format_data(registration_names, vtu_pvtu, cross_section, render_view)
-    else:
+    if not data_files:
         raise FileNotFoundError("Error with ParaView automation. No data files passed to macro.")
 
-    if data_files:
-        if not cross_section:
-            thresholds = get_thresholds(sif_files)
-            apply_thresholds(registration_names, vtu_pvtu, cross_section, thresholds, render_view)
-        render_data(simulation_folder_path, simulation_name, cross_section, render_view)
+    pv._DisableFirstRenderCameraReset()
+    render_view = pv.GetActiveViewOrCreate("RenderView")
 
-    Render()  # pylint: disable=undefined-variable
+    simulation_folder_path = str(Path.cwd())
+    simulation_name = Path(data_files[0]).parent
+    vtu_pvtu = "pvtu" if ".pvtu" in data_files[0] else "vtu"
+    format_data(data_files, vtu_pvtu, cross_section, render_view)
+
+    if not cross_section:
+        thresholds = get_thresholds(sif_files)
+        apply_thresholds(data_files, vtu_pvtu, thresholds, render_view)
+    render_data(simulation_folder_path, simulation_name, cross_section, render_view)
+
+    pv.Render()
+    pv.SaveScreenshot(f"{simulation_name}_potential.png", render_view, ImageResolution=[2560, 2560])
