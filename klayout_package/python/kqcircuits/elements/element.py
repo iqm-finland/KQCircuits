@@ -45,6 +45,18 @@ def get_refpoints(layer, cell, cell_transf=pya.DTrans(), rec_levels=None):
 
 
 def get_all_ports(layout, cell, rec_levels=0, port_layer_list=None):
+    """Returns all text elements defined in port_layer_list. If port_layer_list is None then use default_port_layers
+
+    Args:
+        layout: The layout that contains the layers in port_layer_list
+        cell: cell containing the text elements
+        rec_levels: recursion level when looking for text elements from subcells. Set to 0 to disable recursion.
+        port_layer_list: list of the layers to search in
+
+    Returns:
+        Dictionary of all text elements defined in port_layer_list, their position and properties
+
+    """
     all_ports = {}
     if port_layer_list is None:
         port_layer_dict = {layer_name: default_layers[layer_name] for layer_name in default_port_layers}
@@ -333,7 +345,7 @@ class Element(pya.PCellDeclarationHelper):
     @property
     def stack(self) -> StackInfo:
         if self.stack_name not in stacks:
-            raise ValueError(f"A nice informative message that no {self.stack_name} stack was defined")
+            raise ValueError(f"No stack named {self.stack_name} was found")
         return stacks[self.stack_name]
 
     def add_element(self, cls, **parameters):

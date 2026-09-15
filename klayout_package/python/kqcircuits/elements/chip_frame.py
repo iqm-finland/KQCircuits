@@ -61,7 +61,6 @@ class ChipFrame(Element):
         1500,
         docstring="Distance of markers from closest edges of the chip face",
     )
-    diagonal_squares = Param(pdt.TypeInt, "Number of diagonal squares for the markers", 10)
     marker_types = Param(
         pdt.TypeList,
         "Marker type for each chip corner, clockwise starting from lower left",

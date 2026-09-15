@@ -32,6 +32,7 @@ from kqcircuits.util.parameters import Param, pdt, add_parameters_from
 
 
 @add_parameters_from(Qubit, "junction_type", "fluxline_type")
+@add_parameters_from(Chip, frame_set_name="single_face_set")
 class XMonsDirectCoupling(Chip):
     """The PCell declaration for an XMonsDirectCoupling chip."""
 

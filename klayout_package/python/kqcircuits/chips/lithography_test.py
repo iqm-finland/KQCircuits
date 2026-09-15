@@ -24,9 +24,10 @@ from kqcircuits.chips.chip import Chip
 from kqcircuits.test_structures.stripes_test import StripesTest
 from kqcircuits.test_structures.stripes_test_increasing_width import StripesTestIncreasingWidth
 from kqcircuits.test_structures.cross_test import CrossTest
-from kqcircuits.util.parameters import Param, pdt
+from kqcircuits.util.parameters import Param, pdt, add_parameters_from
 
 
+@add_parameters_from(Chip, frame_set_name="single_face_set")
 class LithographyTest(Chip):
     """Optical lithography test chip.
 

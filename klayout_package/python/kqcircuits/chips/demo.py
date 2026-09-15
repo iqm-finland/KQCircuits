@@ -34,7 +34,7 @@ from kqcircuits.test_structures.junction_test_pads.junction_test_pads import Jun
 from kqcircuits.util.geometry_helper import point_shift_along_vector
 
 
-@add_parameters_from(Chip, name_chip="Demo")
+@add_parameters_from(Chip, name_chip="Demo", frame_set_name="single_face_set")
 class Demo(Chip):
     """Demonstration chip with a four qubits, four readout resonators, two probe lines, charge- and fluxlines."""
 

@@ -28,8 +28,6 @@ class Marker(Element):
     """Base Class for Markers."""
 
     default_type = default_marker_type
-
-    diagonal_squares = Param(pdt.TypeInt, "Number of diagonal squares in the marker", 10)
     window = Param(pdt.TypeBoolean, "Window in airbridge flyover layer", False)
 
     @classmethod
@@ -99,21 +97,6 @@ class Marker(Element):
         if self.window:
             for alpha in [0, 1, 2, 3]:
                 self.cell.shapes(layer_flyover).insert(pya.DTrans(alpha) * aflw)
-
-        # marker diagonal
-        sqr = pya.DBox(
-            pya.DPoint(10, 10),
-            pya.DPoint(2, 2),
-        )
-        self.diagonals = pya.Region()
-        for i in range(5, 5 + self.diagonal_squares):
-            ds = pya.DCplxTrans(3, 0, False, pya.DVector(50 * i - 3 * 6, 50 * i - 3 * 6)) * sqr
-            insert_to_main_layers(ds)
-            self.cell.shapes(layer_pads).insert(ds)
-            self.diagonals += ds.to_itype(self.layout.dbu)
-            self.cell.shapes(layer_protection).insert(
-                pya.DCplxTrans(20, 0, False, pya.DVector(50 * i - 20 * 6, 50 * i - 20 * 6)) * sqr
-            )
 
     @classmethod
     def get_marker_locations(cls, cell_marker, **kwargs):

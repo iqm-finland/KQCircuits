@@ -17,7 +17,6 @@
 # and organizations (meetiqm.com/iqm-organization-contributor-license-agreement).
 
 from kqcircuits.util.parameters import Param, pdt, add_parameters_from
-from kqcircuits.elements.chip_frame import ChipFrame
 from kqcircuits.chips.chip import Chip
 from kqcircuits.pya_resolver import pya
 from kqcircuits.test_structures.junction_test_pads.junction_test_pads import JunctionTestPads
@@ -26,7 +25,7 @@ from kqcircuits.junctions.junction import Junction
 
 @add_parameters_from(JunctionTestPads, "*", "loop_area", "junction_width", pad_spacing=200)
 @add_parameters_from(Junction, "junction_type")
-@add_parameters_from(ChipFrame, "marker_types")
+@add_parameters_from(Chip, frame_set_name="single_face_set")
 class JunctionTest2(Chip):
     """The PCell declaration for a JunctionTest2 chip."""
 

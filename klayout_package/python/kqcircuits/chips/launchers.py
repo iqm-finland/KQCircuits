@@ -19,11 +19,12 @@
 
 from kqcircuits.chips.chip import Chip
 from kqcircuits.defaults import default_sampleholders
-from kqcircuits.util.parameters import Param, pdt
+from kqcircuits.util.parameters import Param, pdt, add_parameters_from
 
 sampleholder_type_choices = list(default_sampleholders.keys())
 
 
+@add_parameters_from(Chip, frame_set_name="single_face_set")
 class Launchers(Chip):
     """The PCell declaration for a chip with predefined launchers."""
 

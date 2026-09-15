@@ -20,11 +20,12 @@
 import numpy
 
 from kqcircuits.pya_resolver import pya
-from kqcircuits.util.parameters import Param, pdt
+from kqcircuits.util.parameters import Param, pdt, add_parameters_from
 
 from kqcircuits.chips.chip import Chip
 
 
+@add_parameters_from(Chip, frame_set_name="single_face_set")
 class Stripes(Chip):
     """The PCell declaration for a Stripes chip."""
 
@@ -48,7 +49,7 @@ class Stripes(Chip):
 
         width = right - left
         height = top - bottom
-        dice_width = float(self.frames_dice_width[0])
+        dice_width = self.frame_set["1t1"].dice_width
 
         # create the test area polygon
         poly = pya.DPolygon(

@@ -20,10 +20,9 @@ from kqcircuits.chips.chip import Chip
 from kqcircuits.elements.waveguide_composite import WaveguideComposite
 from kqcircuits.util.node import Node
 from kqcircuits.pya_resolver import pya
-from kqcircuits.util.parameters import Param, pdt, add_parameters_from
+from kqcircuits.util.parameters import Param, pdt
 
 
-@add_parameters_from(Chip, frames_enabled=[0, 1])
 class CrossingTwoface(Chip):
     """The PCell declaration for a CrossingTwoFace chip.
 

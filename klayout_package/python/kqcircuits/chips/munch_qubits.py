@@ -31,7 +31,7 @@ from kqcircuits.util.coupler_lib import cap_params
 from kqcircuits.util.parameters import Param, pdt, add_parameters_from
 
 
-@add_parameters_from(Chip, name_chip="EM1")
+@add_parameters_from(Chip, name_chip="EM1", frame_set_name="single_face_set")
 @add_parameters_from(
     DoublePads,
     coupler_extent=[150, 20],

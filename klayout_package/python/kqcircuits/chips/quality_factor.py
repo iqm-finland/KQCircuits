@@ -18,7 +18,7 @@
 
 
 from kqcircuits.pya_resolver import pya
-from kqcircuits.util.parameters import Param, pdt
+from kqcircuits.util.parameters import Param, pdt, add_parameters_from
 
 from kqcircuits.chips.chip import Chip
 from kqcircuits.defaults import default_airbridge_type, default_sampleholders
@@ -26,6 +26,7 @@ from kqcircuits.elements.waveguide_coplanar import WaveguideCoplanar
 from kqcircuits.elements.quarter_wave_cpw_resonator import QuarterWaveCpwResonator
 
 
+@add_parameters_from(Chip, frame_set_name="single_face_set")
 class QualityFactor(Chip):
     """The PCell declaration for a QualityFactor chip."""
 

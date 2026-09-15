@@ -25,10 +25,10 @@ import numpy
 from kqcircuits.defaults import (
     default_junction_type,
     default_sampleholders,
-    default_mask_parameters,
     default_bump_parameters,
     default_marker_type,
     default_tsv_type,
+    frame_sets,
 )
 from kqcircuits.elements.chip_frame import ChipFrame
 from kqcircuits.elements.element import Element
@@ -41,12 +41,11 @@ from kqcircuits.test_structures.junction_test_pads.junction_test_pads import Jun
 from kqcircuits.util.chip_helpers import produce_instance_name_labels
 from kqcircuits.util.groundgrid import insert_ground_grid
 from kqcircuits.util.merge import merge_layout_layers_on_face
-from kqcircuits.util.parameters import Param, pdt, add_parameters_from, add_parameter
+from kqcircuits.util.parameters import Param, pdt, add_parameters_from
 
 
 @add_parameters_from(Tsv, "tsv_type")
 @add_parameters_from(FlipChipConnector, "bump_type")
-@add_parameter(ChipFrame, "box", hidden=True)
 @add_parameters_from(
     ChipFrame,
     "name_mask",
@@ -118,21 +117,51 @@ class Chip(Element):
         unit="μm",
     )
 
-    frames_enabled = Param(pdt.TypeList, "List of face ids (integers) for which a ChipFrame is drawn", [0])
-    frames_marker_dist = Param(pdt.TypeList, "Marker distance from edge for each chip frame", [1500, 1000], unit="[μm]")
-    frames_diagonal_squares = Param(pdt.TypeList, "Number of diagonal marker squares for each chip frame", [10, 2])
-    frames_mirrored = Param(
-        pdt.TypeList, "List of booleans specifying if the frame is mirrored for each chip frame", [False, True]
-    )
-    frames_dice_width = Param(pdt.TypeList, "Dicing street width for each chip frame", [200, 140], unit="[μm]")
-    frames_dice_grid_margin = Param(pdt.TypeList, "Dicing street margin for each chip frame", [100, 100], unit="[μm]")
+    frame_set_name = Param(pdt.TypeString, "Name of the frame defined in stack_info.py", "default_frame_set")
 
-    face_boxes = Param(
-        pdt.TypeShape,
-        "List of chip frame sizes (type DBox) for each face. None uses the chips box parameter.",
-        default=[None, pya.DBox(pya.DPoint(1500, 1500), pya.DPoint(8500, 8500))],
-        hidden=True,
-    )
+    @property
+    def frame_set(self):
+        if self.frame_set_name not in frame_sets:
+            raise ValueError(f"Frame set '{self.frame_set_name}' not found")
+        return frame_sets[self.frame_set_name]
+
+    @property
+    def frames_enabled(self):
+        """Acts as a getter of deprecated parameter. Can be removed when not needed anymore."""
+        return [self.face_ids.index(f) for f in self.frame_set]
+
+    @property
+    def frames_marker_dist(self):
+        """Acts as a getter of deprecated parameter. Can be removed when not needed anymore."""
+        return [f.marker_dist for f in self.frame_set.values()]
+
+    @property
+    def frames_mirrored(self):
+        """Acts as a getter of deprecated parameter. Can be removed when not needed anymore."""
+        return [f.mirrored for f in self.frame_set.values()]
+
+    @property
+    def frames_dice_width(self):
+        """Acts as a getter of deprecated parameter. Can be removed when not needed anymore."""
+        return [f.dice_width for f in self.frame_set.values()]
+
+    @property
+    def frames_dice_grid_margin(self):
+        """Acts as a getter of deprecated parameter. Can be removed when not needed anymore."""
+        return [f.dice_grid_margin for f in self.frame_set.values()]
+
+    @property
+    def face_boxes(self):
+        """Acts as a getter of deprecated parameter. Can be removed when not needed anymore."""
+        return [self.frame_set[f].frame_box if f in self.frame_set else None for f in self.face_ids]
+
+    @property
+    def box(self):
+        """Acts as a getter of deprecated parameter. Can be removed when not needed anymore."""
+        box = pya.DBox()
+        for f in self.frame_set.values():
+            box += f.frame_box
+        return box
 
     def display_text_impl(self):
         # Provide a descriptive text for the cell
@@ -142,7 +171,8 @@ class Chip(Element):
         return self.shape.is_box()
 
     def parameters_from_shape_impl(self):
-        self.box = pya.DBox(0, 0, self.shape.box_dwidth, self.shape.box_dheight)
+        if pya.DBox(0, 0, self.shape.box_dwidth, self.shape.box_dheight) != self.box:
+            raise ValueError("self.shape box dimensions and self.box do not match.")
 
     def transformation_from_shape_impl(self):
         return pya.Trans(self.shape.box_p1)
@@ -260,24 +290,26 @@ class Chip(Element):
 
         This method is called in post_build(). Override this method to produce a different set of chip frames.
         """
-
-        for i, face in enumerate(self.frames_enabled):
-            face = int(face)
-            frame_box = self.get_box(face)
+        for face_id, frame_for_face in self.frame_set.items():
+            if not frame_for_face.frame_enabled:
+                continue
             frame_parameters = self.pcell_params_by_name(
                 ChipFrame,
-                box=frame_box,
-                active_face=face,
-                dice_width=float(self.frames_dice_width[i]),
-                text_margin=default_mask_parameters[self.face_ids[face]]["text_margin"],
-                marker_dist=float(self.frames_marker_dist[i]),
-                diagonal_squares=int(self.frames_diagonal_squares[i]),
-                marker_types=self.marker_types[i * 4 : (i + 1) * 4],
-                dice_grid_margin=float(self.frames_dice_grid_margin[i]),
+                active_face=self.face_ids.index(face_id),
+                box=frame_for_face.frame_box,
+                dice_width=float(frame_for_face.dice_width),
+                text_margin=frame_for_face.text_margin,
+                marker_dist=float(frame_for_face.marker_dist),
+                marker_types=frame_for_face.marker_types,
+                dice_grid_margin=float(frame_for_face.dice_grid_margin),
             )
 
-            if str(self.frames_mirrored[i]).lower() == "true":  # Accept both boolean and string representation
-                frame_trans = pya.DTrans(frame_box.center()) * pya.DTrans.M90 * pya.DTrans(-frame_box.center())
+            if str(frame_for_face.mirrored).lower() == "true":  # Accept both boolean and string representation
+                frame_trans = (
+                    pya.DTrans(frame_for_face.frame_box.center())
+                    * pya.DTrans.M90
+                    * pya.DTrans(-frame_for_face.frame_box.center())
+                )
             else:
                 frame_trans = pya.DTrans(0, 0)
             self.produce_frame(frame_parameters, frame_trans)
@@ -291,8 +323,8 @@ class Chip(Element):
 
         Returns: pya.DBox box for the specified face
         """
-        box = self.face_boxes[face]
-        return box if box is not None else self.box
+        face_id = self.face_ids[face]
+        return self.frame_set[face_id].frame_box if face_id in self.frame_set else self.box
 
     def get_filter_regions(self, filter_layer_list):
         """Transforms the filter_layer_list into filter_regions dictionary.
@@ -397,7 +429,8 @@ class Chip(Element):
             + extra_filter_regions
         )
         if not bump_box:
-            bump_box = self.get_box(faces[1]).enlarged(pya.DVector(-self.edge_from_bump, -self.edge_from_bump))
+            box_intersection = self.get_box(faces[0]) & self.get_box(faces[1])
+            bump_box = box_intersection.enlarged(pya.DVector(-self.edge_from_bump, -self.edge_from_bump))
         locations = self.get_ground_bump_locations(bump_box)
 
         # Produce bump grid
@@ -510,8 +543,8 @@ class Chip(Element):
         if launcher_frame_gap is None:
             launcher_frame_gap = launcher_gap
 
-        if chip_box is not None:
-            self.box = chip_box
+        if chip_box is not None and chip_box != self.box:
+            raise ValueError("chip_box and self.box do not match.")
 
         if active_face is None:
             active_face = self.active_face

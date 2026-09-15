@@ -26,6 +26,7 @@ from kqcircuits.elements.tsvs.tsv_ellipse import TsvEllipse
 
 
 @add_parameters_from(TsvEllipse, "*", tsv_diameter=10, tsv_elliptical_width=10)
+@add_parameters_from(Chip, frame_set_name="single_face_set")
 class TsvTest(Chip):
     """Through silicon via test chip.
 

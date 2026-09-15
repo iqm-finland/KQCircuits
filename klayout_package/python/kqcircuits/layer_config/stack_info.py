@@ -18,6 +18,8 @@
 
 import re
 
+from kqcircuits.pya_resolver import pya
+
 
 class FaceInfo:
     """FaceInfo class contains parameters specific to a particular face"""
@@ -34,6 +36,33 @@ class FaceInfo:
         return (
             f"FaceInfo({repr(self.face_id)}, {repr(self.face_id_across_vacuum)}, {repr(self.face_id_across_substrate)})"
         )
+
+
+class FrameInfo:
+    """FrameInfo class contains parameters specific to frames"""
+
+    def __init__(
+        self,
+        frame_enabled=True,
+        frame_box=pya.DBox(0, 0, 10000, 10000),
+        dice_width=200,
+        text_margin=100,
+        marker_dist=1200,
+        mirrored=False,
+        marker_types=("",) * 4,
+        dice_grid_margin=100,
+        **frame_info_params,
+    ):
+        self.frame_enabled = frame_enabled
+        self.frame_box = frame_box
+        self.text_margin = text_margin
+        self.dice_grid_margin = dice_grid_margin
+        self.dice_width = dice_width
+        self.marker_dist = marker_dist
+        self.mirrored = mirrored
+        self.marker_types = marker_types
+        for k, v in frame_info_params.items():
+            setattr(self, k, v)
 
 
 class StackInfo:

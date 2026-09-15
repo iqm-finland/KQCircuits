@@ -20,7 +20,7 @@
 from kqcircuits.pya_resolver import pya
 
 from kqcircuits.chips.chip import Chip
-from kqcircuits.util.parameters import Param, pdt
+from kqcircuits.util.parameters import Param, pdt, add_parameters_from
 from kqcircuits.elements.meander import Meander
 from kqcircuits.junctions.squid import Squid
 from kqcircuits.qubits.swissmon import Swissmon
@@ -29,6 +29,7 @@ from kqcircuits.elements.waveguide_coplanar_splitter import WaveguideCoplanarSpl
 from kqcircuits.util.coupler_lib import cap_params
 
 
+@add_parameters_from(Chip, frame_set_name="single_face_set")
 class Shaping(Chip):
     """The PCell declaration for a Shaping chip."""
 

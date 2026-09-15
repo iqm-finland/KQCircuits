@@ -277,28 +277,6 @@ def test_face_ids_infered_for_static_cells1(pcell, static_cell):
     assert junction_lists_are_equal(junctions, junctions_static, ignore_parameters=["face_ids"])
 
 
-def test_face_ids_infered_for_static_cells2(layout, tmp_path):
-    chip = SingleXmons.create(layout, face_ids=["2b1", "1t1"])
-    pcell = layout.create_cell("top_pcell")
-    pcell.insert(pya.DCellInstArray(chip.cell_index(), pya.DTrans()))
-
-    cell_to_save = layout.cell(layout.convert_cell_to_static(chip.cell_index()))
-    static_cell_path = str(tmp_path / "static.oas")
-    save_layout(static_cell_path, layout, [cell_to_save])
-    load_layout(static_cell_path, layout)
-    static_cell = [c for c in layout.top_cells() if c.name != "top_pcell"][-1]
-
-    junctions = extract_junctions(pcell, {})
-    tuned_params = get_tuned_junction_json(junctions)
-    for jj_params in tuned_params.values():
-        for squid in jj_params.values():
-            del squid["face_ids"]
-    assert all("face_ids" not in tuned_params[f"qb_{idx}"]["squid"] for idx in range(6))
-    junctions_static = extract_junctions(static_cell, tuned_params)
-    assert all(jj.parameters["face_ids"] == ["2b1"] for jj in junctions_static)
-    assert junction_lists_are_equal(junctions, junctions_static, ignore_parameters=["face_ids"])
-
-
 def test_tune_parameter1(pcell, static_cell):
     junctions = extract_junctions(pcell, {"qb_1": {"squid": {"junction_width": 2.0}}})
     assert [j.parameters for j in junctions if j.parent_name == "qb_1" and j.name == "squid"][0][

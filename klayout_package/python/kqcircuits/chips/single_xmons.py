@@ -37,6 +37,7 @@ def _get_num_meanders(meander_length, turn_radius, meander_min_width):
 
 
 @add_parameters_from(Junction, "junction_type")
+@add_parameters_from(Chip, frame_set_name="single_face_set")
 class SingleXmons(Chip):
     """The PCell declaration for a SingleXmons chip.
 

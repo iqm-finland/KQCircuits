@@ -32,7 +32,7 @@ from kqcircuits.util.parameters import Param, pdt, add_parameters_from
 from kqcircuits.chips.demo import Demo
 
 
-@add_parameters_from(Demo, "readout_res_lengths", "include_couplers", frames_enabled=[0, 1])
+@add_parameters_from(Demo, "readout_res_lengths", "include_couplers")
 @add_parameters_from(Junction, "junction_type")
 class DemoTwoface(Chip):
     """Demonstration chip for 3D-integration (multi-face) features."""

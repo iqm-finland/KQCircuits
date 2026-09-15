@@ -22,7 +22,7 @@ import logging
 import os.path
 from os import cpu_count
 
-from kqcircuits.defaults import default_layers, default_netlist_breakdown, default_faces
+from kqcircuits.defaults import default_layers, default_netlist_breakdown, default_faces, frame_sets
 from kqcircuits.elements.element import get_all_ports
 from kqcircuits.pya_resolver import pya
 from kqcircuits.util.geometry_helper import get_cell_path_length
@@ -310,11 +310,12 @@ def _export_netlist(
     if pcell.pcell_declaration() is not None:
         chip_params = pcell.pcell_parameters_by_name()
         chip_for_export["face_ids"] = chip_params.get("face_ids", [])
-        if {"face_boxes", "face_ids", "box"} <= set(chip_params.keys()):
-            for face_id, face_box in zip(chip_params["face_ids"], chip_params["face_boxes"]):
-                if face_box is None:
-                    face_box = chip_params["box"]
-                chip_for_export[f"{face_id}_face_dimensions"] = face_box
+        if {"frame_set_name", "face_ids"} <= set(chip_params.keys()):
+            frame_set = frame_sets[chip_params["frame_set_name"]]
+            for face_id in chip_params["face_ids"]:
+                if face_id in frame_set:
+                    face_box = frame_set[face_id].frame_box
+                    chip_for_export[f"{face_id}_face_dimensions"] = face_box
 
     with open(str(filename), "w", encoding="utf-8") as fp:
         json.dump(

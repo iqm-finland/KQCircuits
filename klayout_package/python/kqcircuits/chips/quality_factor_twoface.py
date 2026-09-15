@@ -38,7 +38,6 @@ from kqcircuits.chips.quality_factor import QualityFactor
     res_a=[10, 10, 10, 20, 10, 5],
     res_b=[6, 6, 6, 12, 6, 3],
 )
-@add_parameters_from(Chip, frames_enabled=[0, 1])
 @add_parameters_from(SpiralResonatorPolygon, "bridge_spacing")
 class QualityFactorTwoface(Chip):
     """The PCell declaration for a QualityFactorTwoFace chip.

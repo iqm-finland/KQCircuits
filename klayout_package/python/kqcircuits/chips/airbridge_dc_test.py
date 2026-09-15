@@ -19,10 +19,11 @@
 
 from kqcircuits.chips.chip import Chip
 from kqcircuits.pya_resolver import pya
-from kqcircuits.util.parameters import Param, pdt
+from kqcircuits.util.parameters import Param, pdt, add_parameters_from
 from kqcircuits.test_structures.airbridge_dc import AirbridgeDC
 
 
+@add_parameters_from(Chip, frame_set_name="single_face_set")
 class AirbridgeDcTest(Chip):
     """Chip full of airbridge 4-point dc tests."""
 
@@ -31,7 +32,7 @@ class AirbridgeDcTest(Chip):
 
     def build(self):
 
-        d1 = float(self.frames_dice_width[0]) + self.dice_grid_margin  # smaller distance of test area from chip edge
+        d1 = self.frame_set["1t1"].dice_width + self.dice_grid_margin  # smaller distance of test area from chip edge
         d2 = 2000  # larger distance of test area from chip edge
         chip_size = self.box.width()
 

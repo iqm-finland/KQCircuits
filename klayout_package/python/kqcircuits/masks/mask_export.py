@@ -29,6 +29,7 @@ from kqcircuits.defaults import (
     chip_export_layer_clusters,
     default_layers,
     default_mask_parameters,
+    frame_sets,
 )
 from kqcircuits.elements.flip_chip_connectors.flip_chip_connector_dc import FlipChipConnectorDc
 from kqcircuits.klayout_view import resolve_default_layer_info
@@ -81,8 +82,11 @@ def export_chip(
     if is_pcell:
         chip_class = type(chip_cell.pcell_declaration())
         chip_params = chip_cell.pcell_parameters_by_name()
+        frame_params = frame_sets.get(chip_params.get("frame_set_name"))
+        if frame_params:
+            frame_params = {k: v.__dict__ for k, v in frame_params.items()}
     else:
-        chip_class, chip_params = None, None
+        chip_class, chip_params, frame_params = None, None, None
 
     # export .oas file with pcells (requires exporting a cell one hierarchy level above chip pcell)
     dummy_cell = layout.create_cell(chip_name)
@@ -153,6 +157,7 @@ def export_chip(
         "Chip class module": chip_class.__module__ if is_pcell else None,
         "Chip class name": chip_class.__name__ if is_pcell else None,
         "Chip parameters": chip_params if is_pcell else None,
+        "Frame parameters": frame_params if is_pcell else None,
         "Bump count": bump_count,
         "Layer areas and densities": layer_areas_and_densities,
     }

@@ -51,7 +51,7 @@ from pathlib import Path
 
 from kqcircuits.pya_resolver import pya
 from kqcircuits.layer_cluster import LayerCluster
-from kqcircuits.layer_config.stack_info import StackInfo, FaceInfo
+from kqcircuits.layer_config.stack_info import StackInfo, FaceInfo, FrameInfo
 
 # These layers are present in all faces. Layer id will have +128 for top face and data type +1 between chips
 _common_layers = {
@@ -308,6 +308,27 @@ stacks = {
         physical_order_face_ids=["1t1"],
         face_infos=[FaceInfo(face_id="1t1", face_id_across_vacuum=None, face_id_across_substrate=None)],
     ),
+}
+
+
+frame_sets = {
+    "default_frame_set": {
+        "1t1": FrameInfo(
+            marker_types=["Marker Standard"] * 4,
+        ),
+        "2b1": FrameInfo(
+            frame_box=pya.DBox(1500.0, 1500.0, 8500.0, 8500.0),
+            dice_width=140,
+            marker_dist=1000,
+            mirrored=True,
+            marker_types=["Marker Standard"] * 4,
+        ),
+    },
+    "single_face_set": {
+        "1t1": FrameInfo(
+            marker_types=["Marker Standard"] * 4,
+        ),
+    },
 }
 
 

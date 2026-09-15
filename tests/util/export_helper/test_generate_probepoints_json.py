@@ -46,12 +46,13 @@ def empty_cell(layout):
     """Adds two substrate flipchip
 
     with dimensions (0, 0, 10000, 1000) and (1500, 1500, 8500, 8500)
-    with bottom chip markers at (1500, 1500, 8500, 8500)
+    with bottom chip markers at (1200, 1200, 8800, 8800)
     and top markers at (7500, 7500, 7500, 7500) relative to bottom chip origin,
     or (1000, 1000, 6000, 6000) relative to top chip origin and oritentation
     """
     cell = layout.create_cell("test")
-    insert_cell_into(cell, Chip, frames_enabled=[0, 1])
+    # "default_frame_set" is a frame set for a flipchip
+    insert_cell_into(cell, Chip, frame_set_name="default_frame_set")
     return cell
 
 
@@ -86,7 +87,7 @@ def legacy_cell(dummy_cell):
 def test_finds_bottom_face_marker(dummy_cell, caplog):
     probepoints = generate_probepoints_json(dummy_cell)
     assert not caplog.records, f"Didn't expect warnings but got following: {[x.message for x in caplog.records]}"
-    assert probepoints["alignment"] == {"x": 1.5, "y": 8.5}, "Expected 1t1 face NW marker at 1.5,8.5"
+    assert probepoints["alignment"] == {"x": 1.2, "y": 8.8}, "Expected 1t1 face NW marker at 1.2,8.8"
 
 
 def test_finds_top_face_marker(dummy_cell, caplog):
@@ -132,7 +133,7 @@ def test_warn_if_geometry_missing1(dummy_cell, caplog):
 
 def test_warn_if_geometry_missing2(layout, caplog):
     cell = layout.create_cell("test")
-    insert_cell_into(cell, Chip)
+    insert_cell_into(cell, Chip, frame_set_name="single_face_set")
     add_refpoint(cell, "2b1_marker_nw", 7500, 7500)
     generate_probepoints_json(cell, face="2b1")
     log_messages = [x.message for x in caplog.records]
@@ -159,7 +160,7 @@ def test_warn_if_missing_marker_refpoint_and_give_default1(layout, caplog):
         "The marker or at least its refpoint 1t1_marker_nw is missing in the cell test!" in log_messages[0]
     ), f"Unexpected warning message: {log_messages[0]}"
     assert (
-        "Setting marker 1t1_marker_nw to DPoint(1500, 8500)" in log_messages[1]
+        "Setting marker 1t1_marker_nw to DPoint(1200, 8800)" in log_messages[1]
     ), f"Unexpected warning message: {log_messages[1]}"
     site_is_at(probepoints, "testarray_1_probe_0", 4.0, 8.6, 4.4, 8.6)
 
@@ -175,7 +176,7 @@ def test_warn_if_missing_marker_refpoint_and_give_default2(dummy_cell, caplog):
         "The marker or at least its refpoint 1x1_marker_nw is missing in the cell test!" in log_messages[0]
     ), f"Unexpected warning message: {log_messages[0]}"
     assert (
-        "Setting marker 1x1_marker_nw to DPoint(1500, 8500)" in log_messages[1]
+        "Setting marker 1x1_marker_nw to DPoint(1200, 8800)" in log_messages[1]
     ), f"Unexpected warning message: {log_messages[1]}"
     site_is_at(probepoints, "testarray_1_probe_0", 4.0, 8.6, 4.4, 8.6)
 
@@ -188,7 +189,7 @@ def test_warn_if_missing_marker_refpoint_and_give_default3(dummy_cell, caplog):
         "The marker or at least its refpoint 1t1_marker_xw is missing in the cell test!" in log_messages[0]
     ), f"Unexpected warning message: {log_messages[0]}"
     assert (
-        "Setting marker 1t1_marker_xw to DPoint(1500, 8500)" in log_messages[1]
+        "Setting marker 1t1_marker_xw to DPoint(1200, 8800)" in log_messages[1]
     ), f"Unexpected warning message: {log_messages[1]}"
     site_is_at(probepoints, "testarray_1_probe_0", 4.0, 8.6, 4.4, 8.6)
 
@@ -427,8 +428,8 @@ def test_probepoints_with_multiple_references1(empty_cell):
     assert pp_nw, "No probepoint group extracted with id 'NW'"
     assert pp_se, "No probepoint group extracted with id 'SE'"
     pp_nw, pp_se = pp_nw[0], pp_se[0]
-    assert pp_nw["alignment"] == {"x": 1.5, "y": 8.5}, "Expected NW marker at 1.5,8.5"
-    assert pp_se["alignment"] == {"x": 8.5, "y": 1.5}, "Expected SE marker at 8.5,1.5"
+    assert pp_nw["alignment"] == {"x": 1.2, "y": 8.8}, "Expected NW marker at 1.2,8.8"
+    assert pp_se["alignment"] == {"x": 8.8, "y": 1.2}, "Expected SE marker at 8.8,1.2"
     assert len(pp_nw["sites"]) == 2, f"Expected to have exactly two 'NW' sites, got {pp_nw['sites']}"
     assert len(pp_se["sites"]) == 2, f"Expected to have exactly two 'SE' sites, got {pp_se['sites']}"
     site_is_at(pp_nw, "QB1_probe", 2.0, 5.0, 2.4, 5.0)
@@ -459,10 +460,10 @@ def test_probepoints_with_multiple_references2(empty_cell):
     assert pp_sw, "No probepoint group extracted with id 'SW'"
     assert pp_se, "No probepoint group extracted with id 'SE'"
     pp_nw, pp_ne, pp_sw, pp_se = pp_nw[0], pp_ne[0], pp_sw[0], pp_se[0]
-    assert pp_nw["alignment"] == {"x": 1.5, "y": 8.5}, "Expected NW marker at 1.5,8.5"
-    assert pp_ne["alignment"] == {"x": 8.5, "y": 8.5}, "Expected NE marker at 8.5,8.5"
-    assert pp_sw["alignment"] == {"x": 1.5, "y": 1.5}, "Expected SW marker at 1.5,1.5"
-    assert pp_se["alignment"] == {"x": 8.5, "y": 1.5}, "Expected SE marker at 8.5,1.5"
+    assert pp_nw["alignment"] == {"x": 1.2, "y": 8.8}, "Expected NW marker at 1.2,8.8"
+    assert pp_ne["alignment"] == {"x": 8.8, "y": 8.8}, "Expected NE marker at 8.8,8.8"
+    assert pp_sw["alignment"] == {"x": 1.2, "y": 1.2}, "Expected SW marker at 1.2,1.2"
+    assert pp_se["alignment"] == {"x": 8.8, "y": 1.2}, "Expected SE marker at 8.8,1.2"
     assert len(pp_nw["sites"]) == 1, f"Expected to have exactly two 'NW' sites, got {pp_nw['sites']}"
     assert len(pp_ne["sites"]) == 1, f"Expected to have exactly two 'NE' sites, got {pp_ne['sites']}"
     assert len(pp_sw["sites"]) == 1, f"Expected to have exactly two 'SW' sites, got {pp_sw['sites']}"

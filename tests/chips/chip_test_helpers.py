@@ -18,6 +18,7 @@
 
 
 from kqcircuits.pya_resolver import pya
+from kqcircuits.defaults import frame_sets, default_faces
 
 """
     Module containing base unit tests to be used by all chips.
@@ -32,9 +33,10 @@ from kqcircuits.pya_resolver import pya
 
         def test_errors(capfd):
             errors_test(capfd, SingleXmons)
-
+            
         def test_box_existence():
             box_existence_test(SingleXmons)
+
 
 """
 
@@ -57,4 +59,8 @@ def box_existence_test(cls):
     layout = pya.Layout()
     cell = cls.create(layout)
     parameters = cell.pcell_parameters_by_name()
-    assert type(parameters["box"]) is pya.DBox
+    for face, face_info in frame_sets[parameters["frame_set_name"]].items():
+        if face_info.frame_enabled:
+            assert not cell.dbbox(
+                layout.layer(default_faces[face]["base_metal_gap_wo_grid"])
+            ).empty(), f"Chip cell empty at face {face}"

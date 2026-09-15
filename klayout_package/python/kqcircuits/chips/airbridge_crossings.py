@@ -18,7 +18,7 @@
 
 
 from kqcircuits.pya_resolver import pya
-from kqcircuits.util.parameters import Param, pdt
+from kqcircuits.util.parameters import Param, pdt, add_parameters_from
 
 from kqcircuits.chips.chip import Chip
 from kqcircuits.elements.waveguide_coplanar import WaveguideCoplanar
@@ -28,6 +28,7 @@ from kqcircuits.elements.waveguide_composite import WaveguideComposite
 from kqcircuits.util.node import Node
 
 
+@add_parameters_from(Chip, frame_set_name="single_face_set")
 class AirbridgeCrossings(Chip):
     """The PCell declaration for an AirbridgeCrossings chip.
 
