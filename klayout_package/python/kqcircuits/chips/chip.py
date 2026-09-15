@@ -708,8 +708,10 @@ class Chip(Element):
             )
         existing_tsv_count = existing_tsv_region.merged().count()
         # Specify tsv element, filter regions, and locations
-        tsv_type = kwargs.pop("tsv_type", default_tsv_type)
-        tsv = self.add_element(Tsv, active_face=active_face, tsv_type=tsv_type)
+        default_tsv_type_ = kwargs.pop("tsv_type", default_tsv_type)
+        tsv = self.add_element(
+            Tsv, active_face=active_face, tsv_type=self.tsv_type if self.tsv_type is not None else default_tsv_type_
+        )
         shape_layers = [("through_silicon_via", face_id) for face_id in face_ids]
         filter_regions = self.get_filter_regions(
             [("ground_grid_avoidance", face_id, 0) for face_id in face_ids]
