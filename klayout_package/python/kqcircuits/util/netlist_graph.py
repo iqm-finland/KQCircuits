@@ -81,10 +81,11 @@ def network_as_graph(network):
         for key, value in subcircuit.items():
             graph.nodes[subcircuit_id][key] = value
         graph.nodes[subcircuit_id]["cell_type"] = subcircuit["cell_name"].split("$")[0].replace("*", " ")
-        graph.nodes[subcircuit_id]["location"] = [
-            subcircuit["subcircuit_location"]["x"],
-            subcircuit["subcircuit_location"]["y"],
-        ]
+        if "subcircuit_location" in subcircuit:
+            graph.nodes[subcircuit_id]["location"] = [
+                subcircuit["subcircuit_location"]["x"],
+                subcircuit["subcircuit_location"]["y"],
+            ]
         if "instance_name" in subcircuit and subcircuit["instance_name"] is not None:
             instance_name = subcircuit["instance_name"]
         else:

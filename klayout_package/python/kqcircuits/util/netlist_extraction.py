@@ -83,7 +83,9 @@ def export_cell_netlist(cell, filename, pcell=None, alt_netlists=None):
             _export_cell_netlist_breakdown(cell, fnt, pcell, **alt_netlist)
 
 
-def _export_cell_netlist_breakdown(cell, filename, pcell, breakdown_list, inherit_id_on_circuit_flatten=False):
+def _export_cell_netlist_breakdown(
+    cell, filename, pcell, breakdown_list, inherit_id_on_circuit_flatten=False, include_floating_subcircuits=False
+):
     """A helper function of ``export_cell_netlist``, processes a single breakdown list."""
 
     # get LayoutToNetlist object
@@ -92,6 +94,7 @@ def _export_cell_netlist_breakdown(cell, filename, pcell, breakdown_list, inheri
     port_layers = [layout.layer(default_layers[f"{face_id}_ports"]) for face_id in faces_with_ports]
     shapes_iter = pya.RecursiveShapeIterator(layout, cell, port_layers)
     ltn = pya.LayoutToNetlist(shapes_iter)
+    ltn.include_floating_subcircuits = include_floating_subcircuits
     # text_enlargement>0 converts the texts into boxes so that their overlaps are detected as connections
     ltn.dss().text_enlargement = 1
     # parallel processing
@@ -101,6 +104,7 @@ def _export_cell_netlist_breakdown(cell, filename, pcell, breakdown_list, inheri
         connector_region = ltn.make_layer(layout.layer(default_layers[f"{face_id}_ports"]), f"connector_{face_id}")
         ltn.connect(connector_region)
     # extract netlist for the cell
+
     ltn.extract_netlist()
     # extract cell to circuit map for finding the netlist of interest
     cm = ltn.const_cell_mapping_into(layout, cell)
