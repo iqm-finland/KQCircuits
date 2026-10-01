@@ -1605,7 +1605,7 @@ class Simulation:  # pylint: disable=too-many-public-methods
         return (
             compared_parameters,
             self.get_refpoints(self.cell),
-            tuple(getattr(self, "ports", [])),
+            json.dumps(self.get_port_data()) if hasattr(self, "get_port_data") else None,
             layer_data,
         )
 
