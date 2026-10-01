@@ -292,19 +292,15 @@ def _allowed_simulations():
     tmpdir = str(TMP_PATH)
 
     if "KQCircuits" not in tmpdir:
-        logging.error(
-            "Non-default tmp path. \
-                      Check that the KQC_ROOT_PATH environment variable is properly set"
-        )
+        logging.error("Non-default tmp path. \
+                      Check that the KQC_ROOT_PATH environment variable is properly set")
         sys.exit()
 
     simdir = str(SCRIPTS_PATH / "simulations")
 
     if "KQCircuits" not in simdir:
-        logging.error(
-            "Non-default simulations path. \
-                      Check that the KQC_ROOT_PATH environment variable is properly set"
-        )
+        logging.error("Non-default simulations path. \
+                      Check that the KQC_ROOT_PATH environment variable is properly set")
         sys.exit()
 
     allowed_simulations = ["cpw_fem_xsection.py"]

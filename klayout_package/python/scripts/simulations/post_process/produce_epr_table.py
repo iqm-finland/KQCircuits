@@ -28,6 +28,7 @@ Args:
         partition region names. By default the EPR correction is computed from energies from layers ending with "mer".
         This can be changed by appending a string of the format "@layer_suffix" to the correction simulation name.
 """
+
 import os
 import sys
 from post_process_helpers import find_varied_parameters, tabulate_into_csv, load_json

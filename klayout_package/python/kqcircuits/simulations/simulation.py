@@ -44,7 +44,6 @@ from kqcircuits.junctions.sim import Sim
 from kqcircuits.util.library_helper import load_libraries
 from kqcircuits.util.geometry_json_encoder import GeometryJsonEncoder
 
-
 simulation_layer_dict = {}
 
 load_libraries()  # allows parameter overrides from defaults.py

@@ -23,7 +23,6 @@ from kqcircuits.pya_resolver import pya
 from kqcircuits.util.parameters import Param, pdt, add_parameters_from, add_parameter
 from kqcircuits.elements.element import Element
 
-
 log = logging.getLogger(__name__)
 
 # define test classes

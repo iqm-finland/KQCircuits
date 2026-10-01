@@ -26,7 +26,6 @@ from multiprocessing import Pool
 from kqcircuits.util.library_helper import _get_all_pcell_classes
 from kqcircuits.defaults import STARTUPINFO
 
-
 DIR = "pcell_images"
 
 

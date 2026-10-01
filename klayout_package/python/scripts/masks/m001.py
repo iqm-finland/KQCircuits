@@ -21,6 +21,7 @@
 Q and AB tests. Showcases box maps and how to load cells from files to a mask.
 
 """
+
 from kqcircuits.chips.airbridge_crossings import AirbridgeCrossings
 from kqcircuits.chips.quality_factor import QualityFactor
 from kqcircuits.defaults import TMP_PATH, default_airbridge_type

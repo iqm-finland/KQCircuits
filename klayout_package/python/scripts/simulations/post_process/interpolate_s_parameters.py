@@ -30,6 +30,7 @@ for each input snp found.
 
 The result file will be named similarly to the input snp, but with an added `_interpolated` suffix (before extension)
 """
+
 import json
 import os
 import sys

@@ -22,7 +22,6 @@ from kqcircuits.chips.chip import Chip
 from kqcircuits.chips.demo import Demo
 from kqcircuits.masks.mask_set import MaskSet
 
-
 qdemo = MaskSet(name="Quick", version=1, with_grid=False)
 
 layers_to_mask = {"base_metal_gap": "1", "underbump_metallization": "2", "indium_bump": "3"}

@@ -176,13 +176,13 @@ class XMonsDirectCouplingFullChipSim(Simulation):
             **qubit_props_common,
         )
 
-        (pos_qb1_dr, pos_qb1_fl, pos_qb1_rr, port_qubit1_squid_a, port_qubit1_squid_b) = self.produce_qubit(
+        pos_qb1_dr, pos_qb1_fl, pos_qb1_rr, port_qubit1_squid_a, port_qubit1_squid_b = self.produce_qubit(
             finnmon_a, 5e3 - 330 - self.qubit_spacing, name="qb_1"
         )
-        (pos_qb2_dr, pos_qb2_fl, pos_qb2_rr, port_qubit2_squid_a, port_qubit2_squid_b) = self.produce_qubit(
+        pos_qb2_dr, pos_qb2_fl, pos_qb2_rr, port_qubit2_squid_a, port_qubit2_squid_b = self.produce_qubit(
             finnmon_b, 5e3, name="qb_`2"
         )
-        (pos_qb3_dr, pos_qb3_fl, pos_qb3_rr, port_qubit3_squid_a, port_qubit3_squid_b) = self.produce_qubit(
+        pos_qb3_dr, pos_qb3_fl, pos_qb3_rr, port_qubit3_squid_a, port_qubit3_squid_b = self.produce_qubit(
             finnmon_a, 5e3 + 330 + self.qubit_spacing, name="qb_3"
         )
 

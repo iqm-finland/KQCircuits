@@ -32,7 +32,6 @@ from kqcircuits.util.export_helper import (
     open_with_klayout_or_default_application,
 )
 
-
 # This testcase is the first proof of concept for Gmsh.
 # There are equal length parallel waveguides with open termination build with KQC.
 # There is also a possibility to produce wave guides with so called wave ports

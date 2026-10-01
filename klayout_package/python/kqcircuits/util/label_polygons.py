@@ -21,7 +21,6 @@ from functools import lru_cache
 from pathlib import Path
 from kqcircuits.pya_resolver import pya
 
-
 # Expected properties of the text geometry as loaded from the ``font_polygons.oas`` file
 
 # File path to the ``font_polygons.oas`` file

@@ -32,7 +32,6 @@ Files only present in one directory will be reported to the user. Files present 
 are compared and reported if different.
 """
 
-
 import os
 import subprocess
 from pathlib import Path

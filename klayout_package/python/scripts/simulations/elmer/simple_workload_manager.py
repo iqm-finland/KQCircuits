@@ -20,7 +20,6 @@ import os
 import argparse
 from run_helpers import pool_run_cmds
 
-
 _description = """
 Run Elmer simulations with first-level parallelisation.
 This means that N workers are created to run the given simulations, which themselves may be parallelised.

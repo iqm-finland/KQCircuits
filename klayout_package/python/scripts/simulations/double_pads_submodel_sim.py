@@ -36,7 +36,6 @@ from kqcircuits.simulations.export.elmer.mesh_size_helpers import refine_metal_e
 from kqcircuits.qubits.double_pads import DoublePads
 from kqcircuits.util.refpoints import RefpointToInternalPort, WaveguideToSimPort
 
-
 dir_path = create_or_empty_tmp_directory(Path(__file__).stem + "_output")
 
 parallel_elmer = False

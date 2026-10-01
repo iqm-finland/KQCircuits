@@ -22,7 +22,6 @@ from kqcircuits.elements.finger_capacitor_square import eval_a2, eval_b2
 from kqcircuits.simulations.epr.util import in_gui, EPRTarget, get_mer_z, create_bulk_and_mer_partition_regions
 from kqcircuits.simulations.partition_region import PartitionRegion
 
-
 # Partition region and correction cuts definitions for Swissmon qubit
 vertical_dimension = 1.0
 metal_edge_dimension = 2.0

@@ -23,7 +23,6 @@ from kqcircuits.simulations.simulation import Simulation
 from kqcircuits.simulations.partition_region import PartitionRegion
 from kqcircuits.pya_resolver import pya
 
-
 EPRTarget = Simulation | Element
 
 

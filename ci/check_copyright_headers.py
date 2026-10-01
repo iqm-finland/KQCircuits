@@ -38,7 +38,6 @@ from pathlib import Path
 from sys import exit
 from string import Template
 
-
 if __name__ == "__main__":
     cwd = Path.cwd()
 

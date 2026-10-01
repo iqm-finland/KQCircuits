@@ -18,6 +18,5 @@
 
 from kqcircuits.util.dependencies import install_kqc_gui_dependencies
 
-
 # Check for needed dependencies and install if missing.
 install_kqc_gui_dependencies()

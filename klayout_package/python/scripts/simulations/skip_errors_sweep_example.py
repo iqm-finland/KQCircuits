@@ -33,7 +33,6 @@ from kqcircuits.util.export_helper import (
     open_with_klayout_or_default_application,
 )
 
-
 # Simulation parameters
 SimClass = get_single_element_sim_class(Swissmon)
 sim_parameters = {

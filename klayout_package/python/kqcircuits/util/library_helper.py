@@ -38,7 +38,6 @@ import logging
 from kqcircuits.defaults import SRC_PATHS, kqc_library_names, excluded_module_names
 from kqcircuits.pya_resolver import pya
 
-
 _kqc_libraries = {}  # dictionary {library name: (library, library path relative to kqcircuits)}
 
 # Source directories not to be included in the library

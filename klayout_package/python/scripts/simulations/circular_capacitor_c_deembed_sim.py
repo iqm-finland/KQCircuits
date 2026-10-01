@@ -38,7 +38,6 @@ from kqcircuits.simulations.export.cross_section.cross_section_export import (
 )
 from kqcircuits.simulations.export.elmer.elmer_solution import ElmerCapacitanceSolution, ElmerCrossSectionSolution
 
-
 SimClass = get_single_element_sim_class(
     CircularCapacitor,
     # Mapping from port refpoint names to the cross-section simulation names (suffixes) used to deembed the waveguides

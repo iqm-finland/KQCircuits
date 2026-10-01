@@ -55,7 +55,7 @@ def find_edge_from_point_in_polygons(polygons: List[pya.Polygon], point: pya.DPo
         for (i, polygon) in enumerate(polygons)
         for (j, edge) in enumerate(polygon.each_edge())
     ]
-    (distance, i, j, nearest_edge) = sorted([(_dist(edge, point), i, j, edge) for (i, j, edge) in edges])[0]
+    distance, i, j, nearest_edge = sorted([(_dist(edge, point), i, j, edge) for (i, j, edge) in edges])[0]
     if distance < tolerance:
         return i, j, nearest_edge
     else:

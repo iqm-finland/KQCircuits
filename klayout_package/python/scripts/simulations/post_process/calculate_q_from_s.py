@@ -20,6 +20,7 @@ Calculates Q-factors from S-parameter results.
 For each port creates network where all other ports are terminated by resistor.
 The Q-factor of the port is the calculated from y-parameters by imag(y) / real(y),
 """
+
 import json
 import os
 import skrf

@@ -35,7 +35,6 @@ from kqcircuits.util.export_helper import (
     open_with_klayout_or_default_application,
 )
 
-
 # Prepare output directory
 dir_path = create_or_empty_tmp_directory(Path(__file__).stem + "_output")
 

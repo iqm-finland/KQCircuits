@@ -24,7 +24,6 @@ from kqcircuits.elements.meander import Meander
 from kqcircuits.elements.waveguide_coplanar import WaveguideCoplanar
 from kqcircuits.defaults import default_layers, default_airbridge_type
 
-
 relative_length_tolerance = 1e-3
 continuity_tolerance = 0.0015
 

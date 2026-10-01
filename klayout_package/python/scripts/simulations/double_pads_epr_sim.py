@@ -39,7 +39,6 @@ from kqcircuits.simulations.export.elmer.elmer_solution import ElmerEPR3DSolutio
 from kqcircuits.simulations.export.elmer.mesh_size_helpers import refine_metal_edges
 from kqcircuits.qubits.double_pads import DoublePads
 
-
 use_ansys = False
 
 # Correct the EPR of junction region using a 3D submodel instead of a 2D cross-section simulation

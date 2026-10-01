@@ -20,7 +20,6 @@ from kqcircuits.defaults import node_editor_valid_elements
 from kqcircuits.pya_resolver import pya, is_standalone_session
 from kqcircuits.util.gui_helper import node_from_text, get_nodes_near_position, replace_node, node_to_text
 
-
 if is_standalone_session():
     # Can't define plugins in standalone KLayout library. Just define stubs
     class EditNodePlugin:

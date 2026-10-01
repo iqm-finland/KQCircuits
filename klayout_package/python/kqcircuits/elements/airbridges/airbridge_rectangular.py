@@ -38,7 +38,7 @@ class AirbridgeRectangular(Airbridge):
 
     def build(self):
         # shorthand
-        (w, h, l, e) = (self.bridge_width, self.pad_length, self.bridge_length, self.pad_extra)
+        w, h, l, e = (self.bridge_width, self.pad_length, self.bridge_length, self.pad_extra)
 
         pts = [
             pya.DPoint(-w / 2 - e, l / 2),

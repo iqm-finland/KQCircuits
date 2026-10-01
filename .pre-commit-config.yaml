@@ -8,7 +8,7 @@ repos:
 
 repos:
   - repo: https://github.com/ambv/black
-    rev: 24.2.0
+    rev: 26.3.1
     hooks:
     - id: black
       args: ['--check', '-l', '120', '-t', 'py38', '-t', 'py39', '-t', 'py310', '-t', 'py311']

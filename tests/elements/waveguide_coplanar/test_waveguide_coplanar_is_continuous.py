@@ -22,7 +22,6 @@ from kqcircuits.pya_resolver import pya
 from kqcircuits.elements.waveguide_coplanar import WaveguideCoplanar
 from kqcircuits.defaults import default_layers
 
-
 # maximum allowed distance between connected waveguide segments for them to be considered continuous
 tolerance = 0.0015
 

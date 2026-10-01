@@ -31,7 +31,6 @@ from kqcircuits.chips.stripes import Stripes
 from kqcircuits.chips.demo_twoface import DemoTwoface
 from kqcircuits.masks.mask_set import MaskSet
 
-
 mdemo = MaskSet(
     name="Demo",
     version=1,

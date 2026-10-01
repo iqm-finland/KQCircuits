@@ -377,7 +377,7 @@ def export_elmer_script(
         indep_mesh_scripts = []
         for i, json_filename in enumerate(json_filenames):
 
-            (simulation_name, mesh_name) = _get_from_json(json_filename, ["name", "mesh_name"])
+            simulation_name, mesh_name = _get_from_json(json_filename, ["name", "mesh_name"])
             python_run_cmd = f'{python_executable} -u "{execution_script}" "{Path(json_filename).relative_to(path)}"'
 
             def get_log_cmd(logfile_suffix, filename=simulation_name):
@@ -500,7 +500,7 @@ def export_elmer_script(
 
         full_sims, dependent_sims = [], []
         for i, json_filename in enumerate(json_filenames):
-            (simulation_name, mesh_name) = _get_from_json(json_filename, ["name", "mesh_name"])
+            simulation_name, mesh_name = _get_from_json(json_filename, ["name", "mesh_name"])
             python_run_cmd = f'{python_executable} "{execution_script}" "{Path(json_filename).relative_to(path)}"'
 
             def get_log_cmd(logfile_suffix, filename=simulation_name):

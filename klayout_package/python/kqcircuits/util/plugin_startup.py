@@ -19,7 +19,6 @@
 
 from kqcircuits.util.edit_node_plugin import EditNodePluginFactory
 
-
 _plugins_registered = False
 
 

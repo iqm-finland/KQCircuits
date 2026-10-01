@@ -21,6 +21,7 @@
 
 Defines values for things such as default layers, paths, and default sub-element types.
 """
+
 import os
 import subprocess
 from pathlib import Path
@@ -28,7 +29,6 @@ from pathlib import Path
 from kqcircuits.pya_resolver import pya
 from kqcircuits.util.defaults_helper import find_ansys_executable
 from kqcircuits.util.import_helper import module_from_file
-
 
 _kqcircuits_path = Path(os.path.dirname(os.path.realpath(__file__)))
 # workaround for Windows because os.path.realpath doesn't work there before Python 3.8

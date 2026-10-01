@@ -35,7 +35,6 @@ Usage:
     variable needs to point to it.
 """
 
-
 import os
 import argparse
 import site
@@ -43,7 +42,6 @@ import sys
 from io import IOBase
 from sys import executable, platform
 from setup_helper import setup_symlinks, klayout_configdir, get_klayout_python_info
-
 
 if __name__ == "__main__":
     # KQCircuits source path

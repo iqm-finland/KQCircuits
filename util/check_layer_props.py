@@ -31,7 +31,6 @@ import sys
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
-
 _layer_template = """
    <group-members>
    <frame-color>#FFFFFF</frame-color>

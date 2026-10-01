@@ -28,7 +28,6 @@ from kqcircuits.simulations.export.elmer.elmer_solution import ElmerVectorHelmho
 from kqcircuits.simulations.export.ansys.ansys_solution import AnsysHfssSolution
 from kqcircuits.util.export_helper import create_or_empty_tmp_directory, open_with_klayout_or_default_application
 
-
 use_elmer = True
 use_sbatch = False
 
