@@ -129,7 +129,7 @@ def add_instances(item, cell, inst_path=None, trans=None):
             item.insertChild(None, child_item)    
         else:
             for inst, inst_name in cell_insts:
-                child_item = pya.QTreeWidgetItem([inst.cell.name, "" if inst_name is None else inst_name])
+                child_item = pya.QTreeWidgetItem([inst.cell.name, "" if inst_name is None else str(inst_name)])
                 child_item._inst = inst
                 child_item._inst_path = inst_path + [inst]
                 child_item._inst_trans = trans * inst.dcplx_trans
