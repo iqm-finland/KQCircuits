@@ -221,6 +221,36 @@ def produce_cross_section_sif_files(json_data: dict[str, Any], folder_path: Path
     return sif_files
 
 
+def partial_to_maxwell_capacitance(partial_matrix):
+    """
+    Convert a partial-capacitance matrix into a Maxwell
+    capacitance coefficient matrix.
+
+    Assumes:
+      - Diagonal entries are capacitances to the reference.
+      - Off-diagonal entries are positive mutual partial capacitances.
+      - All entries are capacitances per unit length.
+    """
+    partial_matrix = np.asarray(partial_matrix, dtype=float)
+
+    if partial_matrix.ndim != 2 or (partial_matrix.shape[0] != partial_matrix.shape[1]):
+        raise ValueError("Partial capacitance matrix must be square.")
+
+    if not np.allclose(partial_matrix, partial_matrix.T):
+        raise ValueError("Partial capacitance matrix must be symmetric.")
+
+    if np.any(partial_matrix < 0):
+        raise ValueError("Expected non-negative partial capacitances.")
+
+    maxwell_matrix = -partial_matrix.copy()
+    np.fill_diagonal(
+        maxwell_matrix,
+        np.diag(partial_matrix) + np.sum(partial_matrix, axis=1) - np.diag(partial_matrix),
+    )
+
+    return maxwell_matrix
+
+
 def get_cross_section_capacitance_and_inductance(
     json_data: dict[str, Any], folder_path: Path
 ) -> dict[str, list[list[float]] | None]:
@@ -234,33 +264,49 @@ def get_cross_section_capacitance_and_inductance(
     Returns:
         Cs and Ls matrices
     """
+
     try:
-        c_matrix_file = Path(folder_path).joinpath("capacitance.dat")
-        c_matrix = pd.read_csv(c_matrix_file, sep=r"\s+", header=None).values
+        c_matrix_file = Path(folder_path) / "capacitance.dat"
+        c_partial = pd.read_csv(c_matrix_file, sep=r"\s+", header=None).values
+
+        c_matrix = partial_to_maxwell_capacitance(c_partial)
+
     except FileNotFoundError:
         return {"Cs": None, "Ls": None}
 
     try:
         if use_london_equations(json_data):
             l_matrix_file_name = "inductance.dat"
-            l_matrix_file = Path(folder_path).joinpath(l_matrix_file_name)
+            l_matrix_file = Path(folder_path) / l_matrix_file_name
+
             if not l_matrix_file.is_file():
-                l_matrix_file = Path(folder_path).joinpath(f"{l_matrix_file_name}.0")
+                l_matrix_file = Path(folder_path) / f"{l_matrix_file_name}.0"
+
             data = pd.read_csv(l_matrix_file, sep=r"\s+", header=None)
-            l_matrix_file = Path(folder_path).joinpath(l_matrix_file_name)
-            with open(f"{l_matrix_file}.names", encoding="utf-8") as names:
-                data.columns = [
-                    line.split("res: ")[1].replace("\n", "") for line in names.readlines() if "res:" in line
-                ]
+
+            # Use the matching names file for the selected data file.
+            names_file = Path(f"{l_matrix_file}.names")
+            with open(names_file, encoding="utf-8") as names:
+                data.columns = [line.split("res: ")[1].strip() for line in names if "res:" in line]
+
             voltage = data["v_component(1) re"] + 1.0j * data["v_component(1) im"]
             current = data["i_component(1) re"] + 1.0j * data["i_component(1) im"]
+
             impedance = voltage / current
             l_matrix = np.array([np.imag(impedance) / angular_frequency])
+
         else:
-            c0_matrix_file = Path(folder_path).joinpath("capacitance0.dat")
-            c0_matrix = pd.read_csv(c0_matrix_file, sep=r"\s+", header=None).values
+            c0_matrix_file = Path(folder_path) / "capacitance0.dat"
+            c0_partial = pd.read_csv(c0_matrix_file, sep=r"\s+", header=None).values
+
+            c0_matrix = partial_to_maxwell_capacitance(c0_partial)
+
             l_matrix = mu_0 * epsilon_0 * np.linalg.inv(c0_matrix)
+
     except FileNotFoundError:
         return {"Cs": c_matrix.tolist(), "Ls": None}
 
-    return {"Cs": c_matrix.tolist(), "Ls": l_matrix.tolist()}
+    return {
+        "Cs": c_matrix.tolist(),
+        "Ls": l_matrix.tolist(),
+    }
