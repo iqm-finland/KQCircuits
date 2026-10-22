@@ -46,6 +46,7 @@ class DoublePads(Qubit):
     coupler_extent = Param(pdt.TypeList, "Width, height of the coupler (µm, µm)", [150, 20])
     coupler_r = Param(pdt.TypeDouble, "Coupler rounding radius", 10, unit="μm")
     coupler_a = Param(pdt.TypeDouble, "Width of the coupler waveguide center conductor", Element.a, unit="μm")
+    coupler_b = Param(pdt.TypeDouble, "Width of the coupler waveguide center conductor", Element.b, unit="μm")
     coupler_offset = Param(pdt.TypeDouble, "Distance from first qubit island to coupler", 20, unit="μm")
     squid_offset = Param(pdt.TypeDouble, "Offset between SQUID center and qubit center", 0, unit="μm")
     island1_extent = Param(pdt.TypeList, "Width, height of the first qubit island (µm, µm)", [500, 100])
@@ -130,7 +131,7 @@ class DoublePads(Qubit):
             pya.DPoint(0, float(self.ground_gap[1]) / 2),
             direction=pya.DVector(pya.DPoint(0, float(self.ground_gap[1]))),
             a=self.coupler_a,
-            b=self.b,
+            b=self.coupler_b,
         )
 
         # Drive port
@@ -229,5 +230,5 @@ class DoublePads(Qubit):
         return island2_region + island2_taper
 
     @classmethod
-    def get_sim_ports(cls, simulation):  # pylint: disable=unused-argument
-        return [JunctionSimPort(floating=True)] + super().get_sim_ports(simulation)
+    def get_sim_ports(cls, simulation, rec_levels=1):  # pylint: disable=unused-argument
+        return super().get_sim_ports(simulation, rec_levels) + [JunctionSimPort(floating=True)]
