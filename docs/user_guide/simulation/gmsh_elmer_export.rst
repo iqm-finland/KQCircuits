@@ -94,7 +94,7 @@ of the numbers are set to ``-1``, then as many processes/threads are used as ava
 dependent processes automatically chosen. If there are 10 threads available on the computer then ``elmer_n_processes`` will be set
 automatically to ``floor( 10 / n_workers)`` = 5.
 
-.. code-block::
+.. code-block:: python
 
     workflow = {
         'run_gmsh_gui': True,    # <-------- For GMSH: if true, the mesh is shown after it is done, for large
@@ -130,7 +130,7 @@ When using Slurm the simulation is run in 2 parts as Gmsh benefits from using mu
 
 Instead of forwarding the settings directly to ``sbatch`` command from ``workflow[sbatch_parameters]``, the following custom options are used:
 
-.. code-block::
+.. code-block:: python
 
     workflow['sbatch_parameters'] = {
         'n_workers': 2,             # <-- Number of parallel simulations, the total amount of resources requested
@@ -147,12 +147,12 @@ Instead of forwarding the settings directly to ``sbatch`` command from ``workflo
         'gmsh_time':'00:10:00',     # <-- Maximum time per simulation
 
         'env_setup_cmds': ["module load elmer"] # <- Optional commands which can be used to setup the environment on the remote platform.
-                                                     An alternative is to add the commands to the remote profile file (e.g. `~/.bashrc`)
+                                                #     An alternative is to add the commands to the remote profile file (e.g. `~/.bashrc`)
     }
 
 Additionally the account and partition info must be given:
 
-.. code-block::
+.. code-block:: python
 
     workflow['sbatch_parameters'] = {
         '--account':'project_0',    # <-- Remote account for billing
@@ -173,7 +173,7 @@ and Slurm approach for more complicated resource allocations (for example multip
 
 Gmsh can also be parallelized using OpenMP:
 
-.. code-block::
+.. code-block:: python
 
     workflow = {
         'gmsh_n_threads': -1,  # <---------- This defines the number of processes in the

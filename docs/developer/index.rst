@@ -13,5 +13,6 @@ is hosted here: https://github.com/iqm-finland/KQCircuits.
     architecture
     testing
     coding_style
+    precommit
     documentation
     ../contributing

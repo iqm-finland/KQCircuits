@@ -33,7 +33,7 @@ from kqcircuits.defaults import frame_sets, default_faces
 
         def test_errors(capfd):
             errors_test(capfd, SingleXmons)
-            
+
         def test_box_existence():
             box_existence_test(SingleXmons)
 
