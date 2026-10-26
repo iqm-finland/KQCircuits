@@ -155,7 +155,6 @@ class RefpointToEdgePort(RefpointToSimPort):
         capacitance=0,
         face=0,
         deembed_len=None,
-        junction=False,
         size=None,
         deembed_cross_section=None,
     ):
@@ -166,7 +165,6 @@ class RefpointToEdgePort(RefpointToSimPort):
             self.inductance,
             self.capacitance,
             self.deembed_len,
-            self.junction,
             self.size,
             self.deembed_cross_section,
         ) = (
@@ -175,7 +173,6 @@ class RefpointToEdgePort(RefpointToSimPort):
             inductance,
             capacitance,
             deembed_len,
-            junction,
             size,
             deembed_cross_section,
         )

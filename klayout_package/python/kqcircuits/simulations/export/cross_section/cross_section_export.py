@@ -19,11 +19,11 @@
 
 from kqcircuits.pya_resolver import pya
 from kqcircuits.simulations.export.cross_section.cut_simulation import CutSimulation
-from kqcircuits.simulations.simulation import Simulation
+from kqcircuits.simulations.layered_simulation import LayeredSimulation
 
 
 def create_cross_sections_from_simulations(
-    simulations: list[Simulation],
+    simulations: list[LayeredSimulation],
     cuts: tuple[pya.DPoint, pya.DPoint] | list[tuple[pya.DPoint, pya.DPoint]],
     ma_permittivity: float = 0,
     ms_permittivity: float = 0,
@@ -111,7 +111,7 @@ def create_cross_sections_from_simulations(
 
 
 def visualise_cross_section_cut_on_original_layout(
-    simulations: list[Simulation],
+    simulations: list[LayeredSimulation],
     cuts: tuple[pya.DPoint, pya.DPoint] | list[tuple[pya.DPoint, pya.DPoint]],
     cut_label: str = "cut",
     width_ratio: float = 0.0,

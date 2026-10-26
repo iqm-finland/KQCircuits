@@ -86,7 +86,6 @@ def _get_build_function(
                         capacitance=port.capacitance,
                         deembed_len=port.deembed_len,
                         face=port.face,
-                        junction=port.junction,
                         size=port.size,
                         deembed_cross_section=port.deembed_cross_section,
                     )

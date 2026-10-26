@@ -22,13 +22,14 @@ from typing import Any
 
 from klayout import pya
 from kqcircuits.simulations.cross_section_simulation import CrossSectionSimulation
+from kqcircuits.simulations.layered_simulation import LayeredSimulation
 from kqcircuits.simulations.simulation import Simulation
 from kqcircuits.util.parameters import Param, pdt, add_parameters_from
 
 
 @add_parameters_from(Simulation, "tls_layer_thickness", "tls_layer_material")
 class CutSimulation(CrossSectionSimulation):
-    """Class for cross-section simulations with geometry generated from a 3D Simulation.
+    """Class for cross-section simulations with geometry generated from a LayeredSimulation.
 
     By default, renames the layers such that partition regions of source simulation are basically ignored.
     The ``region_map`` can be used to define new partition regions or copy partition regions from source simulation.
@@ -36,7 +37,7 @@ class CutSimulation(CrossSectionSimulation):
     Adds interface layers 'ma', 'ms', and 'sa' if ``tls_layer_thickness`` and ``tls_layer_material`` are set properly.
     """
 
-    source_sim = Param(pdt.TypeNone, "Instance of Simulation subclass from which the cross section is generated", None)
+    source_sim = Param(pdt.TypeNone, "Instance of LayeredSimulation subclass where the cross section is taken", None)
     cut_start = Param(pdt.TypeShape, "Start point of the cut segment", pya.DPoint(0, 0))
     cut_end = Param(pdt.TypeShape, "End point of the cut segment", pya.DPoint(100, 0))
     cut_bottom = Param(pdt.TypeDouble, "Bottom of the cross section", -1e30, unit="µm")
@@ -96,7 +97,7 @@ class CutSimulation(CrossSectionSimulation):
         regions = {}
         sheet_metals = {}
         skew_edge_intersections = {}
-        for name, data in self.source_sim.layers.items():
+        for name, data in self.get_source_layers().items():
             if "layer" not in data:
                 segments = [(0.0, cut_length)]
             else:
@@ -156,6 +157,11 @@ class CutSimulation(CrossSectionSimulation):
 
         self.insert_sheet_metals(sheet_metals)
 
+    def get_source_layers(self):
+        if not isinstance(self.source_sim, LayeredSimulation):
+            raise TypeError("Source simulation is not a LayeredSimulation.")
+        return self.source_sim._data["layers"]
+
     def insert_sheet_metals(self, sheet_metals: dict[str, dict[str, Any]]):
         """Inserts sheet metal layers thickened by ``self.metal_height`` on vacuum side."""
         if self.metal_height <= 0.0:
@@ -169,7 +175,7 @@ class CutSimulation(CrossSectionSimulation):
                 region += extended_region & vacuum_region
                 vacuum_region -= extended_region
 
-            data = self.source_sim.layers[name]
+            data = self.get_source_layers()[name]
             self.insert_layer(name, region, **{k: v for k, v in data.items() if k != "edges"})
 
     def get_partition_regions(self) -> dict[str, pya.Region]:

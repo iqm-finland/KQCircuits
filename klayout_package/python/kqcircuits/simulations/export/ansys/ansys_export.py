@@ -34,12 +34,11 @@ from kqcircuits.simulations.export.simulation_validate import validate_simulatio
 from kqcircuits.util.export_helper import write_commit_reference_file
 from kqcircuits.util.load_save_layout import save_layout
 from kqcircuits.defaults import ANSYS_EXECUTABLE, ANSYS_SCRIPT_PATHS
-from kqcircuits.simulations.simulation import Simulation
-from kqcircuits.simulations.cross_section_simulation import CrossSectionSimulation
+from kqcircuits.simulations.abstract_simulation import AbstractSimulation
 from kqcircuits.simulations.post_process import PostProcess
 
 
-def export_ansys_json(simulation: Union[Simulation, CrossSectionSimulation], solution: AnsysSolution, path: Path):
+def export_ansys_json(simulation: AbstractSimulation, solution: AnsysSolution, path: Path):
     """
     Export Ansys simulation into json and gds files.
 
@@ -51,7 +50,7 @@ def export_ansys_json(simulation: Union[Simulation, CrossSectionSimulation], sol
     Returns:
          Path to exported json file.
     """
-    if simulation is None or not isinstance(simulation, (Simulation, CrossSectionSimulation)):
+    if simulation is None or not isinstance(simulation, AbstractSimulation):
         raise ValueError("Cannot export without simulation")
 
     # write .gds file
@@ -144,7 +143,7 @@ def export_ansys_bat(
 
 
 def export_ansys(
-    simulations: Sequence[Union[Simulation, Tuple[Simulation, AnsysSolution]]],
+    simulations: Sequence[Union[AbstractSimulation, Tuple[AbstractSimulation, AnsysSolution]]],
     path: Path,
     script_folder: str = "scripts",
     file_prefix: str = "simulation",

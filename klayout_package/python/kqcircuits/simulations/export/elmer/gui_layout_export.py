@@ -35,7 +35,7 @@ from kqcircuits.elements.element import get_refpoints
 from kqcircuits.elements.launcher import Launcher
 from kqcircuits.qubits.qubit import Qubit
 from kqcircuits.simulations.port import EdgePort, InternalPort
-from kqcircuits.simulations.simulation import Simulation
+from kqcircuits.simulations.simulation_from_cell import simulation_from_cell
 from kqcircuits.simulations.export.elmer.elmer_solution import ElmerVectorHelmholtzSolution
 from kqcircuits.simulations.export.elmer.elmer_export import export_elmer
 from kqcircuits.simulations.export.elmer.mesh_size_helpers import refine_metal_edges
@@ -334,7 +334,7 @@ def export_open_layout_to_elmer(
         raise FileExistsError(f"Simulation folder already exists: {path}. Remove it or choose another path.")
     path.mkdir(parents=True)
     box = simulation_box(top_cell, ports, edge_directions, edge_footprints, margin)
-    simulation = Simulation.from_cell(top_cell, name=name, box=box, ports=ports)
+    simulation = simulation_from_cell(top_cell, name=name, box=box, ports=ports)
     if solution is None:
         solution = default_wave_equation_solution(target_frequency, mesh_size)
     return export_elmer([(simulation, solution)], path, workflow=default_workflow() if workflow is None else workflow)

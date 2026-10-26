@@ -17,10 +17,10 @@
 # and organizations (meetiqm.com/iqm-organization-contributor-license-agreement).
 
 import pytest
-from kqcircuits.simulations.empty_simulation import EmptySimulation
+from kqcircuits.simulations.simulation import Simulation
 
 
 @pytest.fixture
 def empty_simulation(get_simulation):
-    """Return an instance of EmptySimulation"""
-    return get_simulation(EmptySimulation)
+    """Return an instance of Simulation"""
+    return get_simulation(Simulation)

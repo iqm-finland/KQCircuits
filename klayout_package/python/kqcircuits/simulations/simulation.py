@@ -17,57 +17,19 @@
 # and organizations (meetiqm.com/iqm-organization-contributor-license-agreement).
 
 
-import abc
-import ast
-from math import inf
 import logging
-import json
 
 from kqcircuits.defaults import default_faces
 from kqcircuits.elements.airbridges.airbridge import Airbridge
 from kqcircuits.elements.element import Element, resolve_face
 from kqcircuits.elements.waveguide_composite import WaveguideComposite
+from kqcircuits.simulations.layered_simulation import LayeredSimulation
 from kqcircuits.util.node import Node
 from kqcircuits.pya_resolver import pya
-from kqcircuits.simulations.partition_region import PartitionRegion
-from kqcircuits.simulations.port import Port, InternalPort, EdgePort
-from kqcircuits.util.geometry_helper import (
-    region_with_merged_polygons,
-    region_with_merged_points,
-    merge_points_and_match_on_edges,
-)
+from kqcircuits.simulations.port import InternalPort, EdgePort
 from kqcircuits.util.parameters import Param, pdt, add_parameters_from
-from kqcircuits.simulations.export.util import find_edge_from_point_in_polygons
 from kqcircuits.util.groundgrid import make_ground_grid_region
 from kqcircuits.junctions.sim import Sim
-from kqcircuits.util.library_helper import load_libraries
-from kqcircuits.util.geometry_json_encoder import GeometryJsonEncoder
-
-simulation_layer_dict = {}
-
-load_libraries()  # allows parameter overrides from defaults.py
-
-
-def get_simulation_layer_by_name(layer_name):
-    """Returns layer info of given name. If layer doesn't exist, a new layer is created.
-    New layers are created with data type = 0 and layer numbering starts from 1000."""
-    if layer_name not in simulation_layer_dict:
-        simulation_layer_dict[layer_name] = pya.LayerInfo(len(simulation_layer_dict) + 1000, 0, layer_name)
-    return simulation_layer_dict[layer_name]
-
-
-def to_1d_list(data):
-    """Helper function to cast a scalar or a nested list into a one dimensional list"""
-
-    def _scalar_to_list(data):
-        return data if isinstance(data, list) else [data]
-
-    data = _scalar_to_list(data)
-
-    while any(isinstance(d, list) for d in data):
-        data = [y for x in data for y in _scalar_to_list(x)]
-
-    return data
 
 
 @add_parameters_from(Element)
@@ -80,14 +42,11 @@ def to_1d_list(data):
     "junction_lower_pad_length",
     "include_background_gap",
 )
-class Simulation:  # pylint: disable=too-many-public-methods
+class Simulation(LayeredSimulation):  # pylint: disable=too-many-public-methods
     """Base class for simulation geometries.
 
     Generally, this class is intended to be subclassed by a specific simulation implementation; the
     implementation defines the simulation geometry and ports in `build`.
-
-    A convenience class method `Simulation.from_cell` is provided to create a Simulation from an
-    existing cell. In this case no ports will be added.
 
     Basically, 3D layout is built of substrates, which are separated from each other by vacuum boxes, however, this rule
     is modifiable by setting substrate and vacuum thicknesses to zero. In principle, one can stack faces on any of the
@@ -132,27 +91,12 @@ class Simulation:  # pylint: disable=too-many-public-methods
     # |/////////////////////////|     |/////////////////////////|     |                         |
     # |-------------------------|     |-------------------------|     |-------------------------|
 
-    LIBRARY_NAME = None  # This is needed by some methods inherited from Element.
-
-    # Metadata associated with simulation
-    ports: list[Port]
-
     # Parameters
     box = Param(pdt.TypeShape, "Boundary box", pya.DBox(pya.DPoint(0, 0), pya.DPoint(10000, 10000)))
     ground_grid_box = Param(pdt.TypeShape, "Border", pya.DBox(pya.DPoint(0, 0), pya.DPoint(10000, 10000)))
     with_grid = Param(pdt.TypeBoolean, "Make ground plane grid", False)
-    name = Param(pdt.TypeString, "Name of the simulation", "Simulation")
 
-    use_ports = Param(pdt.TypeBoolean, "Turn off to disable all ports (for debugging)", True)
     use_internal_ports = Param(pdt.TypeBoolean, "Use internal (lumped) ports. The alternative is wave ports.", True)
-    port_size = Param(
-        pdt.TypeDouble,
-        "Width and height of wave ports",
-        400.0,
-        unit="µm",
-        docstring="The port size can also be set as a list specifying the extensions from the center of "
-        "the port to left, right, down and up, respectively.",
-    )
 
     upper_box_height = Param(pdt.TypeDouble, "Height of vacuum above top substrate", 1000.0, unit="µm")
     lower_box_height = Param(
@@ -193,17 +137,6 @@ class Simulation:  # pylint: disable=too-many-public-methods
         docstring="Value can be string or list of strings. Use only keywords introduced in "
         "material_dict. Set as list to use individual materials from bottom to top.",
     )
-    material_dict = Param(
-        pdt.TypeString,
-        "Dictionary of dielectric materials",
-        "{'silicon': {'permittivity': 11.45}}",
-        docstring="Contains the material names as keys and material properties as values. If the material property has "
-        "positive value for keyword 'conductivity', the material is considered as metal. Otherwise, the material is "
-        "considered as dielectric. The material names 'vacuum' and 'pec' (perfect electric conductor) are excluded and "
-        "they can be used without defining them explicitly. The property keyword 'permittivity' is fully supported and "
-        "keywords 'conductivity', 'dielectric_loss_tangent', 'permeability', 'magnetic_loss_tangent', and "
-        "'london_penetration_depth' are partly supported depending on the solver.",
-    )
     chip_distance = Param(
         pdt.TypeList,
         "Height of vacuum between two chips",
@@ -236,13 +169,6 @@ class Simulation:  # pylint: disable=too-many-public-methods
     vertical_over_etching = Param(pdt.TypeDouble, "Vertical over-etching into substrates at gaps.", 0, unit="μm")
     hollow_tsv = Param(pdt.TypeDouble, "Thickness of the TSV metal boundary or 0 for solid metal.", 0, unit="μm")
 
-    partition_regions = Param(
-        pdt.TypeString,
-        "Parameters of partition regions as list of dictionaries",
-        [],
-        docstring="See constructor of the PartitionRegion class for parameter definitions.",
-    )
-
     tls_layer_thickness = Param(
         pdt.TypeList, "Thickness of TLS interface layers (MA, MS, and SA, respectively)", [0.0], unit="µm"
     )
@@ -261,125 +187,9 @@ class Simulation:  # pylint: disable=too-many-public-methods
         "Setting to False when using `ElmerEPR3DSolution` significantly improves simulation performance",
     )
 
-    minimum_point_spacing = Param(pdt.TypeDouble, "Tolerance for merging adjacent points in polygon", 0.01, unit="µm")
-    polygon_tolerance = Param(pdt.TypeDouble, "Tolerance for merging adjacent polygons in a layer", 0.004, unit="µm")
-
-    small_shape_area = Param(pdt.TypeDouble, "Area below which shapes will trigger a warning.", 1.0, unit="µm²")
-
     base_metal_addition_layers = Param(pdt.TypeList, "Layers to be added to base metal", ["base_metal_addition"])
-    parent_simulation = Param(pdt.TypeNone, "Instance of Simulation subclass to determine excitations", None)
 
-    extra_json_data = Param(
-        pdt.TypeNone,
-        "Extra data in dict form to store in resulting JSON",
-        None,
-        docstring="This field may be used to store 'virtual' parameters useful for your simulations",
-    )
-
-    def __init__(self, layout, ports=None, **kwargs):
-        """Initialize a Simulation.
-
-        The initializer parses parameters, creates a top cell, and then calls `self.build` to create
-        the simulation geometry, followed by `self.create_simulation_layers` to process the geometry
-        so it is ready for exporting.
-
-        Args:
-            layout: the layout on which to create the simulation
-            ports: optional list of `Port` to assign to the simulation. This is meant for simulations
-                created with an existing cell where `build` does not add ports itself, such as
-                `Simulation.from_cell`. When given, the list replaces `self.ports` after `build` has
-                run and before the simulation layers are created. Leave as None for subclasses that
-                populate `self.ports` inside `build`.
-
-        Keyword arguments:
-            `**kwargs`:
-                Any parameter can be passed as a keyword argument.
-
-                In addition, `cell` can be passed as keyword argument. If `cell` is supplied, it will be
-                used as the top cell for the simulation. Otherwise, a new cell will be created. See
-                `Simulation.from_cell` for creating simulations from existing cells.
-        """
-        self.refpoints = {}
-        if layout is None or not isinstance(layout, pya.Layout):
-            error_text = "Cannot create simulation with invalid or nil layout."
-            error = ValueError(error_text)
-            logging.error(error_text)
-            raise error
-
-        self.layout = layout
-        schema = type(self).get_schema()
-
-        # Apply kwargs or default value
-        # TODO: Validation? Could reuse the validation for Element
-        for parameter, item in schema.items():
-            if parameter in kwargs:
-                setattr(self, parameter, kwargs[parameter])
-            else:
-                setattr(self, parameter, item.default)
-
-        self.name = self.name.replace(" ", "").replace(",", "__")  # no spaces or commas in filenames
-
-        unused_kwargs = set(kwargs.keys()) - set(schema.keys())
-        if unused_kwargs:
-            logging.warning(f"Trying to set parameters which do not exist: {unused_kwargs} for {self.name}")
-
-        self.ports = []
-        if "cell" in kwargs:
-            self.cell = kwargs["cell"]
-        else:
-            self.cell = layout.create_cell(self.name)
-
-        self.layers = {}
-        self.build()
-        if ports is not None:
-            self.ports = ports
-        self.create_simulation_layers()
-        self.warn_of_small_shapes()
-
-        self._geometry_key = self._compute_geometry_key()
-        self._geometry_hash = hash(self._geometry_key)
-
-    @classmethod
-    def from_cell(cls, cell, margin=300, grid_size=1, ports=None, **kwargs):
-        """Create a Simulation from an existing cell.
-
-        Arguments:
-            cell: existing top cell for the Simulation
-            margin: distance (μm) to expand the simulation box (ground plane) around the bounding
-                box of the cell If the `box` keyword argument is given, margin is ignored.
-            grid_size: size of the simulation box will be rounded to this resolution
-                If the `box` keyword argument is given, grid_size is ignored.
-            ports: optional list of `Port` to assign to the simulation. Pass this when the ports are
-                determined from the existing geometry, since the default `build` does not add ports.
-            `**kwargs`: any simulation parameters passed
-
-        Returns:
-            Simulation instance
-        """
-        extra_kwargs = {}
-
-        if "box" not in kwargs:
-            box = cell.dbbox().enlarge(margin, margin)
-            if grid_size > 0:
-                box.left = round(box.left / grid_size) * grid_size
-                box.right = round(box.right / grid_size) * grid_size
-                box.bottom = round(box.bottom / grid_size) * grid_size
-                box.top = round(box.top / grid_size) * grid_size
-            extra_kwargs["box"] = box
-
-        return cls(cell.layout(), cell=cell, ports=ports, **kwargs, **extra_kwargs)
-
-    @abc.abstractmethod
-    def build(self):
-        """Build simulation geometry.
-
-        This method is to be overridden, and the overriding method should create the geometry to be
-        simulated and add any ports to `self.ports`.
-        """
-        return
-
-    # Inherit specific methods from Element
-    get_schema = classmethod(Element.get_schema.__func__)
+    # Inherit specific methods
     face = Element.face
     insert_cell = Element.insert_cell
     get_refpoints = Element.get_refpoints
@@ -387,6 +197,43 @@ class Simulation:  # pylint: disable=too-many-public-methods
     get_layer = Element.get_layer
     pcell_params_by_name = Element.pcell_params_by_name
     stack = Element.stack
+    face_id_across_vac = Element.face_id_across_vac
+    face_across_vac = Element.face_across_vac
+    face_id_across_sub = Element.face_id_across_sub
+    face_across_sub = Element.face_across_sub
+
+    def __init__(self, layout, cell=None, **kwargs):
+        """Constructor for the Simulation class.
+
+        Any parameter can be passed as a keyword argument.
+
+        Args:
+            layout: the layout on which to create the simulation
+            cell: top cell for the simulation. If not given, a new cell will be created.
+        """
+        self.refpoints = {}
+        super().__init__(layout, cell, **kwargs)
+
+    def build(self):
+        """Builds the simulation geometry.
+
+        This method is to be overridden, and the overriding method should create the source layers from which the
+        simulation layers are generated and add any ports to `self.ports`.
+        """
+
+    def create_geometry(self):
+        """Creates the simulation geometry."""
+        self.build()
+        self._create_simulation_layers()
+
+    def _process_ports(self):
+        """Processes the unset terms of self.ports, especially, the altitude port.z is processed."""
+        z = {}
+        for port in self.ports:
+            if port.z is None:
+                if not z:
+                    z = self.face_z_levels()
+                port.z = z[resolve_face(port.face, self.face_ids)][0]
 
     def face_stack_list_of_lists(self):
         """Return self.face_stack forced to be list of lists"""
@@ -462,83 +309,6 @@ class Simulation:  # pylint: disable=too-many-public-methods
             return pya.Region(self.cell.begin_shapes_rec(self.layout.layer(face_layers[layer_name])))
         return pya.Region()
 
-    def simplified_region(self, region, expansion=0.0):
-        """Returns a region that is simplified by functions region_with_merged_polygons and region_with_merged_points.
-        More precisely:
-        - Merges polygons ignoring gaps that are smaller than self.polygon_tolerance
-        - Expands/shrinks region by amount given by 'expansion'
-        - In each polygon of the region, removes points that are closer to other points than self.minimum_point_spacing
-        """
-        return region_with_merged_points(
-            region_with_merged_polygons(
-                region, tolerance=self.polygon_tolerance / self.layout.dbu, expansion=expansion / self.layout.dbu
-            ),
-            tolerance=self.minimum_point_spacing / self.layout.dbu,
-        )
-
-    def insert_layer(self, layer_name, region, z0, z1, **params):
-        """Adds layer parameters into 'self.layers' if region is non-empty."""
-        if not region.is_empty():
-            self.layers[layer_name] = {
-                "region": region.dup(),
-                "bottom": round(min(z0, z1), 12),
-                "top": round(max(z0, z1), 12),
-                **params,
-            }
-
-    def insert_stacked_up_layers(self, stack, z0):
-        """Produces the layer stack-up and adds the layers into 'self.layers'.
-        Each layer is split into sub-layers by their z-level.
-
-        Args:
-            stack: list of layers in form of tuples containing (region, layer name, thickness, material)
-            z0: the base z-level for the layer stack-up
-        """
-        levels = {}  # existing z-levels based on layers underneath (z-level as key and region as value)
-        for region, layer_name, thickness, material in stack:
-            if region.is_empty():
-                continue
-
-            # Split the layer into z-levels
-            region_levels = {}  # the layer region divided into z-levels
-            non_region_levels = {}  # the z-levels outside the layer region
-            sum_reg = pya.Region()
-            for z, reg in levels.items():
-                intersection = reg & region
-                if not intersection.is_empty():
-                    region_levels[z] = intersection
-                subtraction = reg - region
-                if not subtraction.is_empty():
-                    non_region_levels[z] = subtraction
-                sum_reg += reg
-            on_base_level = region - sum_reg
-            if not on_base_level.is_empty():
-                region_levels[round(z0, 12)] = on_base_level
-
-            # Create collective layer for klayout visualization if the layer is split
-            if len(region_levels) > 1:
-                self.cell.shapes(self.layout.layer(get_simulation_layer_by_name(layer_name))).insert(region)
-
-            # Apply parts of divided layers into self.layers
-            for i, (z, reg) in enumerate(sorted(region_levels.items())):
-                self.insert_layer(
-                    f"{layer_name}_{i}" if len(region_levels) > 1 else layer_name,
-                    reg,
-                    z,
-                    z + thickness,
-                    material=material,
-                )
-
-            # Update existing z-levels dictionary
-            if thickness != 0.0:
-                levels = non_region_levels
-                for z, reg in region_levels.items():
-                    top_z = round(z + thickness, 12)
-                    if top_z in levels:
-                        levels[top_z] += reg
-                    else:
-                        levels[top_z] = reg
-
     def insert_layers_between_faces(self, i, opp_i, layer_name, **params):
         """Helper function to be used to produce indium bumps and TSVs"""
         z = self.face_z_levels()
@@ -581,172 +351,12 @@ class Simulation:  # pylint: disable=too-many-public-methods
                 )
         return sum_region
 
-    def is_metal(self, material):
-        """Return True if material is metal and False otherwise"""
-        if material == "pec":
-            return True
-        material_definition = self.get_material_dict().get(material, {})
-        return material_definition.get("conductivity", 0) > 0 or "london_penetration_depth" in material_definition
-
-    def split_metal_layers_by_excitation(self):
-        """Split metal layers in self.layers such that ground and signal metals are separated.
-
-        Adds 'excitation' keyword to metal layers. Excitation 0 means ground and other excitations are signals.
-
-        The signal numbers start from 1, and they are ordered such that first comes metals connected to ports (ordered
-        by port number). The floating metals (that are not connected to any port) are also assigned as signals and their
-        numbering is quite arbitrary after the port metals. Note that the excitation number does not necessarily match
-        with port numbers.
-
-        This function should be called before `produce_layers`.
-        """
-
-        def are_connected(part1, part2):
-            """Return True only if part1 and part2 are connected."""
-            for n1, r1 in part1.items():
-                l1 = self.layers[n1]
-                for n2, r2 in part2.items():
-                    if n1 == n2:
-                        continue
-                    l2 = self.layers[n2]
-                    if l1["bottom"] <= l2["top"] and l2["bottom"] <= l1["top"] and not r1.interacting(r2).is_empty():
-                        return True
-            return False
-
-        def merge_parts(part1, part2):
-            """Merge part1 into part2 and clear part1."""
-            for n, r in part1.items():
-                if n in part2:
-                    part2[n].insert(r)
-                else:
-                    part2[n] = r
-            part1.clear()
-
-        def get_connected_part(pos, height):
-            """Return the first part from parts that covers the point of pos and height. Return empty dictionary if
-            such part does not exist.
-            """
-            for p in parts:
-                for n, r in p.items():
-                    layer = self.layers[n]
-                    if layer["bottom"] <= height <= layer["top"] and not r.interacting(pya.Edge(pos, pos)).is_empty():
-                        return p
-            return {}
-
-        # create individual part for each metal polygon
-        metal_names = [n for n, l in self.layers.items() if self.is_metal(l.get("material"))]
-        parts = [{n: pya.Region(p)} for n in metal_names for p in self.layers[n]["region"].each()]
-
-        # combine connected parts
-        for i in range(1, len(parts)):
-            for j in range(i):
-                if are_connected(parts[i], parts[j]):
-                    merge_parts(parts[j], parts[i])
-        parts = [p for p in parts if p]
-
-        # assign excitation to parts
-        if self.parent_simulation is not None:
-            # assign excitation based on parent_simulation
-            excitation_dict = {}
-            for layer_name, parent_layer in self.parent_simulation.layers.items():
-                if "excitation" not in parent_layer:
-                    continue
-                excitation = parent_layer["excitation"]
-                if excitation not in excitation_dict:
-                    excitation_dict[excitation] = {}
-                bottom, top = parent_layer["z"], parent_layer["z"] + parent_layer["thickness"]
-                sim_layer = get_simulation_layer_by_name(layer_name)
-                region = pya.Region(self.parent_simulation.cell.shapes(self.parent_simulation.layout.layer(sim_layer)))
-                for p in parts:
-                    for n, r in p.items():
-                        layer = self.layers[n]
-                        if layer["top"] >= bottom and layer["bottom"] <= top and not r.interacting(region).is_empty():
-                            merge_parts(p, excitation_dict[excitation])
-                            break
-            excitations = [excitation_dict.get(i, {}) for i in range(max(excitation_dict.keys()) + 1)]
-        else:
-            # assign excitation based on ports
-            ports = sorted(self.ports, key=lambda p: p.number) if self.use_ports else []
-            excitations = [{}]
-            z = self.face_z_levels()
-            for port in ports:
-                signal_z = round(z[resolve_face(port.face, self.face_ids)][0], 12)
-                if hasattr(port, "ground_location"):
-                    v_mps = port.signal_location - port.ground_location
-                    v_mps = self.minimum_point_spacing * v_mps / v_mps.abs()
-                    signal_loc = (port.signal_location + v_mps).to_itype(self.layout.dbu)
-                    if not port.floating:
-                        ground_loc = (port.ground_location - v_mps).to_itype(self.layout.dbu)
-                        merge_parts(get_connected_part(ground_loc, signal_z), excitations[0])  # ground excitation
-                else:
-                    signal_loc = port.signal_location.to_itype(self.layout.dbu)
-
-                # append port excitation to excitations if it exists
-                port_excitation = {}
-                merge_parts(get_connected_part(signal_loc, signal_z), port_excitation)
-                if port_excitation:
-                    excitations.append(port_excitation)
-
-            # assign remaining parts as ground if they touch edge, bottom, or top of the simulation box
-            ground_edges = pya.Region(self.box.to_itype(self.layout.dbu)).edges()
-            for part in parts:
-                if any(
-                    self.layers[n]["bottom"] <= round(z[0], 12)
-                    or round(z[-1], 12) <= self.layers[n]["top"]
-                    or not r.interacting(ground_edges).is_empty()
-                    for n, r in part.items()
-                ):
-                    merge_parts(part, excitations[0])  # ground excitation
-
-        # assign remaining parts as floating
-        for part in parts:
-            floating_excitation = {}
-            merge_parts(part, floating_excitation)
-            if floating_excitation:
-                excitations.append(floating_excitation)
-
-        # split metals by excitations
-        for name in metal_names:
-            if name.endswith("_metal"):  # split base metal layers
-                for key, part in enumerate(excitations):
-                    if name in part.keys():
-                        n = name.replace("_metal", "_ground" if key == 0 else f"_signal_{key}")
-                        self.layers[n] = {**self.layers[name], "region": part[name], "excitation": key}
-                del self.layers[name]
-            else:  # split metals with multiple excitations in general
-                layer_excitations = []
-                for key, part in enumerate(excitations):
-                    if name in part.keys():
-                        layer_excitations.append(key)
-
-                if len(layer_excitations) > 1:
-                    for i, key in enumerate(layer_excitations):
-                        self.layers[f"{name}_{key}"] = {
-                            **self.layers[name],
-                            "region": excitations[key][name],
-                            "excitation": key,
-                        }
-                    del self.layers[name]
-                else:
-                    self.layers[name]["excitation"] = layer_excitations[0]
-
-    def create_simulation_layers(self):
-        """Create the layers used for simulation export.
-
-        Based on any geometry defined on the relevant lithography layers.
+    def _create_simulation_layers(self):
+        """Create the simulation layers (self.layers) based on the geometry defined on the relevant lithography layers.
 
         This method is called from `__init__` after `build`, and should not be called directly.
-
-        Geometry is added to layers created specifically for simulation purposes. The layer numbers, z-levels,
-        thicknesses, materials, and other properties are stored in 'self.layers' parameter.
-
-        In the simulation-specific layers, all geometry has been merged and converted to simple polygons, that is,
-        polygons without holes.
         """
         z = self.face_z_levels()
-        parts = self.get_partition_regions()
-        for part in parts:
-            part.limit_box(z[0], z[-1], self.box, self.layout.dbu)
         face_stack = self.face_stack_list_of_lists()
         for i, face_ids in enumerate(face_stack):
             sign = (-1) ** (i + int(self.lower_box_height > 0))
@@ -786,7 +396,7 @@ class Simulation:  # pylint: disable=too-many-public-methods
                 etch_region = face_box_region - metal_region  # including ground grid
                 metal_region -= tsv_region
                 dielectric_region -= tsv_region
-                for part in parts:
+                for part in self._parts:
                     if part.face is not None and resolve_face(part.face, self.face_ids) == face_id:
                         part.limit_face(z[face_id][0], sign, metal_region, etch_region, self.layout.dbu)
 
@@ -851,7 +461,7 @@ class Simulation:  # pylint: disable=too-many-public-methods
                 )
                 self.insert_layer(face_id + "_airbridge_pads", ab_pads_region, z[face_id][1], bridge_z, material="pec")
 
-            self.insert_stacked_up_layers(stack, z[i + 1])
+            self.insert_drop_down_layers(stack, z[i + 1])
 
             # Rest of the features are not available with multilayer stack-up
             if len(face_ids) != 1:
@@ -932,239 +542,6 @@ class Simulation:  # pylint: disable=too-many-public-methods
             z[-1],
             material="vacuum",
         )
-
-        self.split_metal_layers_by_excitation()
-        self.produce_layers(parts)
-
-        for part in parts:
-            # Warn of empty partition regions
-            if not any(name.endswith(part.name) for name in self.layers):
-                logging.warning(f'Partition region "{part.name}" is empty!')
-            # Visualise partition regions
-            if part.visualise:
-                self.visualise_region(part.region, part.name, f"part_reg_{part.name}")
-
-        # Finally, visualise all ports
-        self.visualise_ports()
-
-    def produce_layers(self, parts):
-        """Finalizes and partitions self.layers.
-
-        Metals and non-model objects are left without partitioning. We assume that these do not overlap.
-
-        Vacuum or dielectric objects are partitioned if parts is not empty. If these objects overlap, the smaller is
-        subtracted from larger.
-
-        Non-model objects are subtracted from vacuum or dielectric objects only if non-model object is mentioned in
-        subtract_keys of vacuum or dielectric object.
-        """
-        layers = []
-
-        def can_modify(obj):
-            return obj.get("material") is not None and not self.is_metal(obj["material"])
-
-        def are_separate(obj, tool):
-            """Returns True if obj and tool do not overlap"""
-            if obj["bottom"] == obj["top"] and tool["bottom"] == tool["top"]:
-                if obj["bottom"] != tool["bottom"]:
-                    return True
-            elif obj["top"] <= tool["bottom"] or tool["top"] <= obj["bottom"]:
-                return True
-            return tool["region"].overlapping(obj["region"].sized(-1)).is_empty()
-
-        def subtract(obj, lay):
-            """Subtracts layers[lay] from obj."""
-            if lay in obj.get("subtract", set()):
-                return  # already subtracted
-            tool = layers[lay]
-            if tool.get("material", None) is None and all(n not in tool["name"] for n in obj.get("subtract_keys", [])):
-                return  # non-material tools are subtracted only if specified in subtract keys
-            if obj["bottom"] != obj["top"] and tool["bottom"] == tool["top"]:
-                return  # do not subtract sheet from solid
-            if are_separate(obj, tool):
-                return  # ignore separate objects
-            obj["subtract"] = obj.get("subtract", set()) | {lay}
-
-        def subtract_avoid_hole_grid(obj_region, tool_region):
-            """Subtracts the tool region from the object region unless the subtraction creates lots of holes. Avoiding
-            subtraction with plenty of holes is important for the performance for example in case of lots of vias.
-            """
-            if tool_region.inside(obj_region).count() <= 10 * obj_region.count():
-                obj_region -= tool_region
-
-        def sub_layers(obj, bottom=-inf, top=inf):
-            """Returns object divided into sub-layers such that the subtractions in obj['subtract'] are applied.
-            The return format for sub-layers is a list of tuples containing bottom height, top height, and region.
-            Only non-empty regions are returned.
-            """
-            # Determine z-intersection between given bottom and top and the object
-            bottom, top = max(bottom, obj["bottom"]), min(top, obj["top"])
-            if bottom > top:
-                return []
-
-            # Get sub-layer divisions for all subtracted objects
-            subtracts_layers = [sub_layers(layers[s], bottom, top) for s in obj.get("subtract", set())]
-
-            # Special case for sheet object
-            if obj["bottom"] == obj["top"]:
-                z = obj["bottom"]
-                below_region = obj["region"].dup()
-                above_region = obj["region"].dup()
-                for subtract_layers in subtracts_layers:
-                    for b, t, r in subtract_layers:
-                        if b == z == t or b <= z < t:
-                            subtract_avoid_hole_grid(above_region, r)
-                        if b == z == t or b < z <= t:
-                            subtract_avoid_hole_grid(below_region, r)
-                region = below_region + above_region
-                return [] if region.sized(-1).is_empty() else [(z, z, region)]
-
-            # For solid objects only, define z-intervals for the sub-layers
-            subtract_zs = {z for subtract_layers in subtracts_layers for b, t, _ in subtract_layers for z in (b, t)}
-            if bottom == top:  # if sheet projection is requested, defines z-intervals above and below
-                bottom = max([obj["bottom"]] + [z for z in subtract_zs if z < bottom])
-                top = min([obj["top"]] + [z for z in subtract_zs if top < z])
-            zs = sorted({bottom, top} | {z for z in subtract_zs if bottom < z < top})
-
-            # Return sub-layers for determined z-intervals
-            _layers = []
-            for _bottom, _top in zip(zs[:-1], zs[1:]):
-                region = obj["region"].dup()
-                for subtract_layers in subtracts_layers:
-                    for b, t, r in subtract_layers:
-                        if b <= _bottom and _top <= t:
-                            subtract_avoid_hole_grid(region, r)
-                if not region.sized(-1).is_empty():
-                    _layers.append((_bottom, _top, region))
-            return _layers
-
-        def exists(obj):
-            """Hardens subtractions and returns True if geometry exists."""
-            if "subtract" in obj:
-                _layers = sub_layers(obj)
-                obj["region"] = pya.Region()
-                if _layers:
-                    obj["bottom"] = _layers[0][0]
-                    obj["top"] = _layers[-1][1]
-                    for _, _, r in _layers:
-                        obj["region"] += r
-                    obj["region"].merge()
-                    obj["subtract"] = {s for s in obj["subtract"] if not are_separate(obj, layers[s])}
-            return not obj["region"].is_empty()
-
-        def covering_regions(obj, tool):
-            """Returns tuple of regions where tool covers obj from above and below, respectively."""
-            if obj["top"] < tool["bottom"] or tool["top"] < obj["bottom"]:
-                return pya.Region(), pya.Region()
-            region = obj["region"] & tool["region"]
-            if region.is_empty():
-                return pya.Region(), pya.Region()
-            above = region.dup() if obj["top"] < tool["top"] else pya.Region()
-            below = region.dup() if tool["bottom"] < obj["bottom"] else pya.Region()
-            for s in tool.get("subtract", set()):
-                s_above, s_below = covering_regions(obj, layers[s])
-                above -= s_above
-                below -= s_below
-            return above, below
-
-        layer_list = [{"name": name, **dict(layer.items())} for name, layer in self.layers.items()]
-        part_list = [
-            {
-                "name": part.name,
-                "bottom": round(part.z[0], 12),
-                "top": round(part.z[1], 12),
-                "region": part.region.dup(),
-            }
-            for part in parts
-            if part.face is None
-        ]
-        # subtract the previous partition region from the latter if covering the z-range
-        for i, part1 in enumerate(part_list):
-            for part2 in part_list[i + 1 :]:
-                if part1["bottom"] <= part2["bottom"] and part2["top"] <= part1["top"]:
-                    part2["region"] -= part1["region"]
-        merge_points_and_match_on_edges([part["region"] for part in part_list])
-
-        for layer in sorted(layer_list, key=lambda x: (can_modify(x), x["top"] - x["bottom"], x["region"].area())):
-            if can_modify(layer):
-                # subtract layers that are added to layer_list
-                for i in range(len(layers)):
-                    subtract(layer, i)
-
-                # partition the layer into sub-layers
-                for part in part_list:
-                    if are_separate(layer, part):
-                        continue  # ignore separate objects
-                    intersection = {
-                        "bottom": max(layer["bottom"], part["bottom"]),
-                        "top": min(layer["top"], part["top"]),
-                        "region": layer["region"] & part["region"],
-                        "material": layer.get("material", None),
-                        "subtract_keys": layer.get("subtract_keys", []),
-                    }
-                    for s in layer.get("subtract", set()):
-                        subtract(intersection, s)
-                    if exists(intersection):
-                        layers.append(intersection)
-                        subtract(part, len(layers) - 1)
-                        subtract(layer, len(layers) - 1)
-                        intersection["name"] = (layer["name"] if "used" in part or exists(part) else "") + part["name"]
-                        part["used"] = True
-
-            # add non-partitioned parts of the layer
-            if exists(layer):
-                layers.append(layer)
-
-        merge_points_and_match_on_edges([layer["region"] for layer in layers])
-
-        # Indicate background layer for each sheet
-        for layer in layers:
-            if can_modify(layer) and layer["bottom"] == layer["top"]:
-                max_overlap = 0
-                for solid in layers:
-                    if solid.get("material", None) == layer["material"] and solid["bottom"] < solid["top"]:
-                        overlap = max(r.area() for r in covering_regions(layer, solid))
-                        if overlap > max_overlap:
-                            layer["background"] = solid["name"]
-                            max_overlap = overlap
-
-        # produce self.layers from layers
-        self.layers = {}
-        for layer in layers:
-            if layer["region"].is_empty():
-                continue  # ignore layers with empty region
-            sim_layer = get_simulation_layer_by_name(layer["name"])
-            self.cell.shapes(self.layout.layer(sim_layer)).insert(layer["region"])
-            limit_region = pya.Region(self.box.to_itype(self.layout.dbu)).inside(layer["region"]).is_empty()
-            subtract = [
-                layers[n]["name"]
-                for n in sorted(layer.get("subtract", set()), reverse=True)
-                if layers[n]["name"] in self.layers
-            ]
-            other_keys = {"material", "background", "excitation"}
-            self.layers[layer["name"]] = {
-                "z": round(layer["bottom"], 12),
-                "thickness": round(layer["top"] - layer["bottom"], 12),
-                **({"layer": sim_layer.layer} if limit_region else {}),
-                **{k: v for k, v in layer.items() if k in other_keys and v is not None},
-                **({"subtract": subtract} if subtract else {}),
-            }
-
-    def warn_of_small_shapes(self):
-        """Warns of small shapes in simulation layers."""
-        if self.small_shape_area <= 0.0:
-            return
-        for name, layer in self.layers.items():
-            if "layer" not in layer:
-                continue
-            shapes = self.cell.shapes(self.layout.layer(layer["layer"], 0))
-            for shape in shapes.each():
-                area = shape.darea()  # area in µm²
-                if area < self.small_shape_area:
-                    logging.warning(
-                        f"Layer '{name}' of simulation '{self.name}' contains a small shape of {round(area, 3)} µm² "
-                        f"with bounding box {shape.dbbox()}."
-                    )
 
     def ground_grid_region(self, face_id):
         """Returns region of ground grid for the given face id."""
@@ -1306,13 +683,6 @@ class Simulation:  # pylint: disable=too-many-public-methods
 
         self.ports.append(port)
 
-    def get_parameters(self):
-        """Return dictionary with all parameters and their values."""
-        params = {param: getattr(self, param) for param in type(self).get_schema()}
-        if "parent_simulation" in params:
-            params["parent_simulation"] = self.parent_simulation.name if self.parent_simulation is not None else ""
-        return params
-
     def etched_line(self, p1: pya.DPoint, p2: pya.DPoint):
         """
         Return the end points of line segment after extending it at both ends by amount of over_etching.
@@ -1327,178 +697,6 @@ class Simulation:  # pylint: disable=too-many-public-methods
         """
         d = (self.over_etching / p1.distance(p2)) * (p2 - p1)
         return [p1 - d, p2 + d]
-
-    def get_port_data(self):
-        """Return the port data in dictionary form and add the information of port polygon. Includes following:
-
-        * Items from `Port` instance
-        * polygon: point coordinates of the port polygon
-        * signal_edge: point coordinates of the signal edge
-        * ground_edge: point coordinates of the ground edge
-        """
-        z = self.face_z_levels()
-        dbu = self.layout.dbu
-        # gather port data
-        port_data = []
-        if self.use_ports:
-            for port in self.ports:
-                # Basic data from Port
-                p_data = {**port.as_dict()}  # Shallow copy to not modify the ports
-
-                face_id = resolve_face(port.face, self.face_ids)
-
-                # Define a 3D polygon for each port
-                if isinstance(port, EdgePort):
-
-                    port_size = self.port_size if port.size is None else port.size
-                    ps = port_size if isinstance(port_size, list) else [port_size / 2] * 4
-
-                    port_z0 = max(z[face_id][0] - ps[2], z[0])
-                    port_z1 = min(z[face_id][0] + ps[3], z[-1])
-
-                    # Determine which edge this port is on
-                    port_x0 = port_x1 = port.signal_location.x
-                    port_y0 = port_y1 = port.signal_location.y
-                    if abs(port.signal_location.x - self.box.left) < dbu:
-                        port_y0 = max(port.signal_location.y - ps[1], self.box.bottom)
-                        port_y1 = min(port.signal_location.y + ps[0], self.box.top)
-                    elif abs(port.signal_location.x - self.box.right) < dbu:
-                        port_y0 = max(port.signal_location.y - ps[0], self.box.bottom)
-                        port_y1 = min(port.signal_location.y + ps[1], self.box.top)
-                    elif abs(port.signal_location.y - self.box.bottom) < dbu:
-                        port_x0 = max(port.signal_location.x - ps[0], self.box.left)
-                        port_x1 = min(port.signal_location.x + ps[1], self.box.right)
-                    elif abs(port.signal_location.y - self.box.top) < dbu:
-                        port_x0 = max(port.signal_location.x - ps[1], self.box.left)
-                        port_x1 = min(port.signal_location.x + ps[0], self.box.right)
-                    else:
-                        raise ValueError(f"Port {port.number} is an EdgePort but not on the edge of the simulation box")
-
-                    # trim out shielded parts of port polygon
-                    for layer in self.layers.values():
-                        if "excitation" not in layer:
-                            continue  # the layer is not metal
-
-                        if port_z0 < layer["z"] + layer["thickness"] < z[face_id][0]:
-                            new_z0, new_z1 = layer["z"] + layer["thickness"], port_z1
-                        elif z[face_id][0] < layer["z"] < port_z1:
-                            new_z0, new_z1 = port_z0, layer["z"]
-                        else:
-                            continue  # the metal layer is vertically too far (or on the same face as the port)
-
-                        if "layer" in layer:
-                            port_box = pya.DBox(port_x0 - dbu, port_y0 - dbu, port_x1 + dbu, port_y1 + dbu) & self.box
-                            layer_region = pya.Region(self.cell.begin_shapes_rec(self.layout.layer(layer["layer"], 0)))
-                            if not (pya.Region(port_box.to_itype(dbu)) - layer_region).is_empty():
-                                continue  # the metal layer is not perfectly shielding
-
-                        port_z0, port_z1 = new_z0, new_z1
-
-                    p_data["polygon"] = [
-                        [port_x0, port_y0, port_z0],
-                        [port_x1, port_y1, port_z0],
-                        [port_x1, port_y1, port_z1],
-                        [port_x0, port_y0, port_z1],
-                    ]
-
-                elif isinstance(port, InternalPort):
-                    if hasattr(port, "ground_location"):
-                        try:
-                            # find list of base metal polygons on port face_id
-                            region = pya.Region()
-                            for n, lay in self.layers.items():
-                                if (n == f"{face_id}_ground" or n.startswith(f"{face_id}_signal_")) and "layer" in lay:
-                                    region.insert(self.cell.begin_shapes_rec(self.layout.layer(lay["layer"], 0)))
-                            base_metal = list(region.each())
-
-                            # find signal and ground edges from the base metal polygons
-                            _, _, signal_edge = find_edge_from_point_in_polygons(base_metal, port.signal_location, dbu)
-                            _, _, ground_edge = find_edge_from_point_in_polygons(base_metal, port.ground_location, dbu)
-                            if (
-                                signal_edge.side_of(ground_edge.p1) < 1
-                                or signal_edge.side_of(ground_edge.p2) < 1
-                                or ground_edge.side_of(signal_edge.p1) < 1
-                                or ground_edge.side_of(signal_edge.p2) < 1
-                            ):
-                                logging.warning(f"The port {port.number} is not correctly placed between metals")
-
-                            port_z = z[face_id][0]
-                            p_data["polygon"] = [
-                                [signal_edge.x1, signal_edge.y1, port_z],
-                                [signal_edge.x2, signal_edge.y2, port_z],
-                                [ground_edge.x1, ground_edge.y1, port_z],
-                                [ground_edge.x2, ground_edge.y2, port_z],
-                            ]
-                            p_data["signal_edge"] = (
-                                (signal_edge.x1, signal_edge.y1, port_z),
-                                (signal_edge.x2, signal_edge.y2, port_z),
-                            )
-                            p_data["ground_edge"] = (
-                                (ground_edge.x1, ground_edge.y1, port_z),
-                                (ground_edge.x2, ground_edge.y2, port_z),
-                            )
-                        except ValueError as e:
-                            logging.warning(
-                                "Unable to create polygon for port %s, because either signal or ground "
-                                "edge is not found.",
-                                port.number,
-                            )
-                            logging.debug(e)
-                else:
-                    raise ValueError(f"Port {port.number} has unsupported port class {type(port).__name__}")
-
-                # Change signal and ground location from DVector to list and add z-component as third term
-                for location in ["signal_location", "ground_location"]:
-                    if location in p_data:
-                        p_data[location] = [p_data[location].x, p_data[location].y, z[face_id][0]]
-
-                port_data.append(p_data)
-
-        return port_data
-
-    def get_material_dict(self):
-        """Return material_dict as dictionary."""
-        return ast.literal_eval(self.material_dict) if isinstance(self.material_dict, str) else self.material_dict
-
-    def check_material_dict(self):
-        """Check that used materials are defined in material_dict and return material_dict as dictionary."""
-        materials = {layer["material"] for layer in self.layers.values() if "material" in layer}
-        mater_dict = self.get_material_dict()
-        for name in materials:
-            if name not in mater_dict and name not in ["pec", "vacuum", None]:
-                raise ValueError(f"Material '{name}' used but not defined in {self.__class__.__name__}.material_dict")
-        return mater_dict
-
-    def get_simulation_data(self):
-        """Return the simulation data in dictionary form. Contains following:
-
-        * units: length unit in simulations, 'um',
-        * layers: geometry data,
-        * material_dict: Dictionary of dielectric materials,
-        * box: Boundary box,
-        * ports: Port data in dictionary form, see self.get_port_data(),
-        """
-        return {
-            "simulation_name": self.name,
-            "parent_simulation": self.parent_simulation.name if self.parent_simulation is not None else "",
-            "units": "um",  # hardcoded assumption in multiple places
-            "layers": self.layers,
-            "material_dict": self.check_material_dict(),
-            "box": self.box,
-            "ports": self.get_port_data(),
-        }
-
-    def get_layers(self):
-        """Returns simulation layer numbers in list. Only return layers that are in use."""
-        return [pya.LayerInfo(d["layer"], 0) for d in self.layers.values() if "layer" in d]
-
-    def get_partition_regions(self):
-        """Returns partition regions for the simulation instance.
-
-        If member function not overriden, will simply return whatever was passed as ``partition_regions``, if any.
-        Can be overriden, for example, to use partition regions defined in kqcircuits.simulations.epr.
-        """
-        return [PartitionRegion(**(ast.literal_eval(r) if isinstance(r, str) else r)) for r in self.partition_regions]
 
     @staticmethod
     def delete_instances(cell, name, index=(0,)):
@@ -1515,109 +713,3 @@ class Simulation:  # pylint: disable=too-many-public-methods
                     cell_to_be_deleted.delete()
                 except RuntimeError as e:
                     logging.warning(f"Attempt to delete cell {name}{index_name} caused following error: {e}")
-
-    def visualise_region(
-        self,
-        region: pya.Region,
-        label: str,
-        layer: str = "visualisation",
-        points: list[pya.DPoint] | pya.DPoint | None = None,
-    ) -> None:
-        """Visualises given region in a dedicated layer in the preview geometry file.
-
-        Arguments:
-            region: pya.Region to visualise
-            label: Label of the region, rendered using pya.DText objects
-            layer: Name of the KLayout layer to place the visualised region
-            points: pya.DPoint or list of DPoints to place as labels to the region.
-                By default places one point at the middle of the region's boundary box.
-        """
-        # Not using get_sim_layer since this geometry is not part of any simulation
-        visualisation_layer = self.layout.layer(layer)
-        self.cell.shapes(visualisation_layer).insert(region)
-        if points is None:
-            points = [region.bbox().to_dtype(self.layout.dbu).center()]
-        elif isinstance(points, pya.DPoint):
-            points = [points]
-        if len(points) <= 1:
-            self.cell.shapes(visualisation_layer).insert(pya.DText(label, points[0].x, points[0].y))
-        else:
-            for i, p in enumerate(points):
-                self.cell.shapes(visualisation_layer).insert(pya.DText(f"{label}_{i+1}", p.x, p.y))
-
-    def visualise_ports(self):
-        """Visualise all ports in a dedicated 'simulation_ports' layer using get_port_data()."""
-        for port_data in self.get_port_data():
-            # Label based on port type
-            type_label = {"EdgePort": "edge_port", "InternalPort": "internal_port"}
-            label = f"{type_label.get(port_data['type'], 'unknown_port')}_{port_data['number']}"
-            label_location = pya.DPoint(*port_data["signal_location"][:2])
-
-            # Construct 2D projection from port_data["polygon"] (ignoring z coordinate)
-            points_2d = [pya.DPoint(*p[:2]) for p in port_data.get("polygon", [])]
-
-            # Expand polygon projection outwards from the simulation box in case of EdgePort
-            if port_data["type"] == "EdgePort":
-                port_height = max(p[2] for p in port_data["polygon"]) - min(p[2] for p in port_data["polygon"])
-                point_pairs = [((a - b).length(), a, b) for i, a in enumerate(points_2d) for b in points_2d[i + 1 :]]
-                distance, p0, p1 = sorted(point_pairs, key=lambda x: x[0])[-1]  # select the points furthest apart
-                normal_vector = pya.DVector(p1.y - p0.y, p0.x - p1.x) / distance
-                outward_vector = port_height * normal_vector.sprod_sign(p0 - self.box.center()) * normal_vector
-                points_2d = [p0, p1, p1 + outward_vector, p0 + outward_vector]
-
-            # Visualize region
-            region = pya.Region(pya.DPolygon(points_2d).to_itype(self.layout.dbu))
-            self.visualise_region(region, label, "simulation_ports", label_location)
-
-    def face_id_across_vac(self, face=None):
-        if face is None:
-            face = self.active_face
-        return self.stack.get_face_info(self.face_ids[face]).face_id_across_vacuum
-
-    def face_across_vac(self, face=None):
-        face_id = self.face_id_across_vac(face)
-        if face_id is None:
-            return None
-        return self.face_ids.index(face_id)
-
-    def face_id_across_sub(self, face=None):
-        if face is None:
-            face = self.active_face
-        return self.stack.get_face_info(self.face_ids[face]).face_id_across_substrate
-
-    def face_across_sub(self, face=None):
-        face_id = self.face_id_across_sub(face)
-        if face_id is None:
-            return None
-        return self.face_ids.index(face_id)
-
-    def _compute_geometry_key(self) -> tuple:
-        """Compute unique hashable object from Simulation parameters and geometry"""
-        included_parameters = {"box"}  # Only include parameters explicitly used in creating the mesh
-        p_dict = {p: getattr(self, p, None) for p in included_parameters}
-        compared_parameters = json.dumps(p_dict, cls=GeometryJsonEncoder)
-
-        layer_data = []
-        for name, data in self.layers.items():
-            layer_info = get_simulation_layer_by_name(name)
-            layer_index = self.layout.layer(layer_info)
-            shapes_data = tuple(l.shape().to_s() for l in self.cell.begin_shapes_rec(layer_index))
-            layer_data.append((layer_info.to_s(), shapes_data, tuple(data.items())))
-        layer_data = json.dumps(layer_data)
-
-        return (
-            compared_parameters,
-            self.get_refpoints(self.cell),
-            json.dumps(self.get_port_data()) if hasattr(self, "get_port_data") else None,
-            layer_data,
-        )
-
-    def geometry_equals_to(self, other) -> bool:
-        """Compare Simulation geometry to another Simulation.
-
-        For Simulations to be considered equal, all data used in `_compute_geometry_key` should match.
-        Notable exception of parameter which is not compared is self.name
-        """
-        if self._geometry_hash != other._geometry_hash:
-            return False
-        return self._geometry_key == other._geometry_key

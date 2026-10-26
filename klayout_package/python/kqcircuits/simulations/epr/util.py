@@ -68,9 +68,9 @@ def extract_child_simulation(
     """Given a simulation object that builds multiple elements within it,
     extracts a "child simulation" which is a stub object that only contains
     minimal set of refpoints and parameters from which element specific
-    parition regions and correction cuts can be derived.
+    partition regions and correction cuts can be derived.
 
-    When defining parition regions and correction cuts for an element
+    When defining partition regions and correction cuts for an element
     under ``kqcircuits.simulations.epr``, it is recommended to create
     a function that takes arguments ``(simulation, refpoint_prefix, parameter_remap_function)``
     that passes the arguments to ``extract_child_simulation`` and explicitly
@@ -89,11 +89,11 @@ def extract_child_simulation(
             ``qubit_a`` parameter. ``parameter_remap_function`` should be such that
             ``parameter_remap_function(simulation, "a") = simulation.qubit_a``.
         needed_parameters: List of all parameters that are needed to derive
-            parition regions and correction cuts for needed child simulation.
+            partition regions and correction cuts for needed child simulation.
 
     Returns:
         A "simulation object" that only contains minimal set of refpoints and parameters
-        from which element specific parition regions and correction cuts can be derived.
+        from which element specific partition regions and correction cuts can be derived.
         The result is a stub simulation object, so it doesn't have well defined
         build function or any features that would be useful to export a simulation by itself.
     """

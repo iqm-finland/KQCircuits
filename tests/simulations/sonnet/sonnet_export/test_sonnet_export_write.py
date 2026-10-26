@@ -17,8 +17,8 @@
 # and organizations (meetiqm.com/iqm-organization-contributor-license-agreement).
 
 
-from kqcircuits.simulations.empty_simulation import EmptySimulation
+from kqcircuits.simulations.simulation import Simulation
 
 
 def test_export_produces_output_files(perform_test_sonnet_export_produces_output_files):
-    perform_test_sonnet_export_produces_output_files(EmptySimulation)
+    perform_test_sonnet_export_produces_output_files(Simulation)

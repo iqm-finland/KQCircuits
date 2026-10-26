@@ -22,11 +22,6 @@ The :class:`.Simulation` class works very similar with typical KQCircuits elemen
 by inserting other elements into the model.
 See also the :py:meth:`~kqcircuits.elements.element.Element.build` method of class :class:`.Element`.
 
-Convenience class method :py:meth:`~kqcircuits.simulations.simulation.Simulation.from_cell` is provided to create a
-simulation object from an existing cell.
-In this case, the :class:`.Simulation` class doesn't have to be subclassed and no ports will be added.
-See :ref:`Geometry from KLayout GUI` for more information.
-
 Box
 """
 

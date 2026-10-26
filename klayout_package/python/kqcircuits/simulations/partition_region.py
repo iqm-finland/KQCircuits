@@ -43,7 +43,7 @@ class PartitionRegion:
         Args:
             name: Suffix of the partition layers.
             region: Area to which the partition region is limited. Can be given as pya.DBox, pya.DPolygon, or a list of
-                those. Accepts also pya.Region if called from a custom Simulation.get_partition_regions function.
+                those. Accepts also pya.Region if called from a custom LayeredSimulation.get_partition_regions function.
                 Use None to cover the full domain.
             z: Lower and upper bound for the partition region as scalar or list. Use None to cover the full height.
             face: The face name to which the partition region is applied. If this is used, the vertical_dimensions
@@ -61,7 +61,7 @@ class PartitionRegion:
             raise ValueError("PartitionRegion name must not be an empty string.")
         self.name = name
         self.region = region
-        self.z = z
+        self.z = get_list_of_two(z)
         self.face = face
         self.vertical_dimensions = vertical_dimensions
         self.metal_edge_dimensions = metal_edge_dimensions
@@ -77,30 +77,16 @@ class PartitionRegion:
             dbu: layout database unit
         """
         # update self.z using bottom and top
-        self.z = get_list_of_two(self.z)
         if self.z[0] is None or self.z[0] < bottom:
             self.z[0] = bottom
         if self.z[1] is None or top < self.z[1]:
             self.z[1] = top
 
         # update self.region using box
-        box_region = pya.Region(box.to_itype(dbu))
-        if self.region is None:
-            self.region = box_region
-        elif isinstance(self.region, pya.Region):
-            self.region = self.region & box_region
-        elif isinstance(self.region, list):
-            merged_region = pya.Region()
-            for r in self.region:
-                merged_region += pya.Region(r.to_itype(dbu))
-            self.region = merged_region & box_region
-        elif isinstance(self.region, (pya.DBox, pya.DPolygon)):
-            self.region = pya.Region(self.region.to_itype(dbu)) & box_region
-        else:
-            raise ValueError(f"Invalid region type: {type(self.region)}")
+        self._intersect_region(pya.Region(box.to_itype(dbu)), dbu)
 
     def limit_face(self, z: float, sign: int, metal_region: pya.Region, etch_region: pya.Region, dbu: float):
-        """Limits the region and z-levels on the face. Function limit_box should be called once before this.
+        """Limits the region and z-levels on the face. Sets self.face to None after execution.
 
         Args:
             z: z-level of the face
@@ -109,19 +95,40 @@ class PartitionRegion:
             etch_region: area where metal is etched away as pya.Region
             dbu: layout database unit
         """
-        # Reset face to indicate that the face limitation is applied
-        self.face = None
-
         # update self.z using self.vertical_dimensions
         vd = get_list_of_two(self.vertical_dimensions)
-        if vd[sign < 0] is not None and self.z[0] < z - vd[sign < 0]:
+        if vd[sign < 0] is not None and (self.z[0] is None or self.z[0] < z - vd[sign < 0]):
             self.z[0] = z - vd[sign < 0]
-        if vd[sign > 0] is not None and z + vd[sign > 0] < self.z[1]:
+        if vd[sign > 0] is not None and (self.z[1] is None or z + vd[sign > 0] < self.z[1]):
             self.z[1] = z + vd[sign > 0]
 
         # update self.region using self.metal_edge_dimensions
         ed = get_list_of_two(self.metal_edge_dimensions)
         if ed[0] is not None:
-            self.region &= metal_region.sized(ed[0] / dbu)
+            self._intersect_region(metal_region.sized(ed[0] / dbu), dbu)
         if ed[1] is not None:
-            self.region &= etch_region.sized(ed[1] / dbu)
+            self._intersect_region(etch_region.sized(ed[1] / dbu), dbu)
+
+        # Reset face to indicate that the face limitation is applied
+        self.face = None
+
+    def _intersect_region(self, region: pya.Region, dbu: float):
+        """Processes self.region by intersection it with given 'region'. Type of self.region becomes pya.Region
+
+        Args:
+            region: Region to intersect with
+            dbu: layout database unit
+        """
+        if self.region is None:
+            self.region = region
+        elif isinstance(self.region, pya.Region):
+            self.region = self.region & region
+        elif isinstance(self.region, list):
+            merged_region = pya.Region()
+            for r in self.region:
+                merged_region += pya.Region(r.to_itype(dbu))
+            self.region = merged_region & region
+        elif isinstance(self.region, (pya.DBox, pya.DPolygon)):
+            self.region = pya.Region(self.region.to_itype(dbu)) & region
+        else:
+            raise ValueError(f"Invalid region type: {type(self.region)}")

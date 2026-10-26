@@ -34,7 +34,7 @@
 
 
 from kqcircuits.klayout_view import KLayoutView
-from kqcircuits.simulations.simulation import Simulation
+from kqcircuits.simulations.simulation_from_cell import simulation_from_cell
 from kqcircuits.simulations.export.ansys.ansys_export import export_ansys_json
 from kqcircuits.defaults import TMP_PATH
 
@@ -45,7 +45,7 @@ name = "Dev"  # makes filename Dev.json and Dev.gds
 
 top_cell = KLayoutView(current=True).active_cell
 
-simulation = Simulation.from_cell(top_cell, margin=100, name=name)
+simulation = simulation_from_cell(top_cell, margin=100, name=name)
 
 json = export_ansys_json(simulation, path, ansys_tool='hfss')  # Alternatively choose ansys_tool='q3d' for Q3D export
 print(f"Exported simulation to {path}")</text>

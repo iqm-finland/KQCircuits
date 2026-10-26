@@ -39,14 +39,14 @@ from kqcircuits.simulations.export.simulation_validate import validate_simulatio
 from kqcircuits.util.load_save_layout import save_layout
 from kqcircuits.util.export_helper import write_commit_reference_file
 from kqcircuits.defaults import ELMER_SCRIPT_PATHS, KQC_REMOTE_ACCOUNT, SIM_SCRIPT_PATH
-from kqcircuits.simulations.simulation import Simulation
+from kqcircuits.simulations.abstract_simulation import AbstractSimulation
 from kqcircuits.simulations.cross_section_simulation import CrossSectionSimulation
 from kqcircuits.simulations.export.elmer.elmer_solution import ElmerEPR3DSolution, ElmerSolution, get_elmer_solution
 from kqcircuits.simulations.post_process import PostProcess
 
 
 def export_elmer_json(
-    simulation: Union[Simulation, CrossSectionSimulation],
+    simulation: AbstractSimulation,
     solution: ElmerSolution,
     path: Path,
     workflow: dict,
@@ -67,7 +67,7 @@ def export_elmer_json(
     """
     is_cross_section = isinstance(simulation, CrossSectionSimulation)
 
-    if simulation is None or not isinstance(simulation, (Simulation, CrossSectionSimulation)):
+    if simulation is None or not isinstance(simulation, AbstractSimulation):
         raise ValueError("Cannot export without simulation")
 
     # write .gds file
@@ -563,10 +563,8 @@ def export_elmer_script(
 def export_elmer(
     simulations: Sequence[
         Union[
-            Simulation,
-            Tuple[Simulation, ElmerSolution],
-            CrossSectionSimulation,
-            Tuple[CrossSectionSimulation, ElmerSolution],
+            AbstractSimulation,
+            Tuple[AbstractSimulation, ElmerSolution],
         ]
     ],
     path: Path,

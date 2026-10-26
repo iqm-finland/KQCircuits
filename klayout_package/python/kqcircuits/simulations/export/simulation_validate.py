@@ -18,6 +18,7 @@
 import logging
 
 from kqcircuits.simulations.simulation import Simulation
+from kqcircuits.simulations.layered_simulation import LayeredSimulation
 from kqcircuits.simulations.cross_section_simulation import CrossSectionSimulation
 from kqcircuits.simulations.export.ansys.ansys_solution import (
     AnsysEigenmodeSolution,
@@ -51,10 +52,11 @@ def validate_simulation(simulation, solution):
     check_elmer_solver_options(solution)
 
     # Run these checks only for 3D simulations
-    if isinstance(simulation, Simulation):
+    if isinstance(simulation, LayeredSimulation):
         has_no_ports_when_required(simulation, solution)
         has_edgeport_when_forbidden(simulation, solution)
         check_partition_region_naming(simulation, solution)
+    if isinstance(simulation, Simulation):
         check_tls_sheet_generation(simulation)
         check_tls_sheets_by_solution(simulation, solution)
 
@@ -84,16 +86,15 @@ def has_no_ports_when_required(simulation, solution):
     Raises:
         Errors when validation criteria are not met.
     """
-    port_names = get_port_names(simulation)
+    port_types = get_port_types(simulation)
     sim_name = simulation.name
-    if not port_names and isinstance(
+    if not port_types and isinstance(
         solution,
         (
             AnsysHfssSolution,
             AnsysVoltageSolution,
             AnsysCurrentSolution,
             ElmerVectorHelmholtzSolution,
-            ElmerCapacitanceSolution,
         ),
     ):
         raise ValidateSimError(
@@ -110,9 +111,9 @@ def has_edgeport_when_forbidden(simulation, solution):
     Raises:
         Errors when validation criteria are not met.
     """
-    port_names = get_port_names(simulation)
+    port_types = get_port_types(simulation)
     sim_name = simulation.name
-    if "EdgePort" in port_names and isinstance(
+    if "EdgePort" in port_types and isinstance(
         solution,
         (
             AnsysEigenmodeSolution,
@@ -160,7 +161,7 @@ def flux_integration_layer_exists_if_needed(simulation, solution):
 
     # Ensures that a non-metal layer with thickness == 0 exists in the setup when "integrate_magnetic_flux" is True.
     if integrate_flux:
-        layers = simulation.layers
+        layers = simulation.get_simulation_data()["layers"]
         has_flux_integration_layer = False
         for layer in layers.values():
             if layer.get("thickness") == 0 and not simulation.is_metal(layer.get("material")):
@@ -284,18 +285,15 @@ def recursive_all(l, condition):
         return all((recursive_all(e, condition) for e in l))
 
 
-def get_port_names(simulation):
-    """Helper function that returns a list of port names in a Simulation object.
+def get_port_types(simulation):
+    """Helper function that returns a list of port types in a Simulation object.
     Args:
         simulation: A Simulation object.
     Returns:
-        port_names: A list of names related to the ports present in simulation.
+        port_names: A list of types related to the ports present in simulation.
     """
-    port_list = simulation.ports if isinstance(simulation, Simulation) else []
-    port_names = []
-    for port in port_list:
-        port_names.append(type(port).__name__)
-    return port_names
+    port_list = simulation.get_simulation_data().get("ports", [])
+    return [p["type"] for p in port_list]
 
 
 class ValidateSimError(Exception):

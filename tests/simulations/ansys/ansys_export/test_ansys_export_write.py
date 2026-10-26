@@ -17,9 +17,9 @@
 # and organizations (meetiqm.com/iqm-organization-contributor-license-agreement).
 
 
-from kqcircuits.simulations.empty_simulation import EmptySimulation
+from kqcircuits.simulations.simulation import Simulation
 from kqcircuits.simulations.export.ansys.ansys_solution import AnsysSolution
 
 
 def test_export_produces_output_files(perform_test_ansys_export_produces_output_files):
-    perform_test_ansys_export_produces_output_files(EmptySimulation, ansys_solution=AnsysSolution())
+    perform_test_ansys_export_produces_output_files(Simulation, ansys_solution=AnsysSolution())

@@ -16,7 +16,7 @@
 # Please see our contribution agreements for individuals (meetiqm.com/iqm-individual-contributor-license-agreement)
 # and organizations (meetiqm.com/iqm-organization-contributor-license-agreement).
 
-from kqcircuits.simulations.empty_simulation import EmptySimulation
+from kqcircuits.simulations.simulation import Simulation
 from kqcircuits.pya_resolver import pya
 
 
@@ -29,7 +29,7 @@ def test_simulation_has_name(empty_simulation):
 
 
 def test_can_create_with_parameter_argument(layout):
-    simulation = EmptySimulation(layout, name="TEST")
+    simulation = Simulation(layout, name="TEST")
     assert simulation.name == "TEST"
 
 
