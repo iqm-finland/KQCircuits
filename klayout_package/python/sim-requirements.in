@@ -1,4 +1,4 @@
 gmsh
 pandas
-scikit-rf==0.32.0
+scikit-rf
 qutip

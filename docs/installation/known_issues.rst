@@ -23,23 +23,10 @@ Standalone KLayout python library
 GUI KLayout application
 =======================
 
-* Standard KLayout installation package for MacOS (``ST-klayout-*``)
-  is compiled to use the system Python dynamic library, which for
-  Sonoma version still has Python version 3.9. We officially only support
-  python versions starting from 3.11. We recommend using heavyweight KLayout
-  package (``HW-klayout-*``) of more recent KLayout versions that uses compatible Python.
+* See notes and workarounds on MacOS installation in section :ref:`klayout`.
 * Since non-HW KLayout installation package for MacOS and linux KLayout
   packages link to system Python, to install KQCircuits the package ``python3-pip``
   needs to be installed in the system.
-* For some macOS BigSur KLayout builds (at least for KLayout v0.27.x), KQC
-  might not work due to a problem with the KLayout included ``setuptools``
-  package. The KQC libraries will not be visible and one might see the error
-  message ``"No module named '_distutils_hack'"`` when trying to run macros.
-  This can be fixed by installing manually the ``setuptools`` package into
-  KLayout (at least ``setuptools`` v52.0.0 and v57.4.0 should work, probably
-  also some other versions). See
-  :ref:`manual_installation_of_klayout_packages` for instructions on how to
-  install a specific package version to KLayout.
 
 .. _manual_installation_of_klayout_packages:
 
@@ -64,8 +51,7 @@ However, if you installed a ``x86_64 10.10-15.7`` Mac distribution of KLayout, i
 Hence some dependencies
 like ``numpy`` and ``scipy`` need to be compiled for platform ``macosx_10_9_x86_64``,
 even when ``pip`` will by default fetch distributions compiled for ``macosx_10_9_arm64``.
-If you installed a ``arm64 26.1+`` Mac distribution, you don't need to worry about the ``--platform`` argument,
-which is also the recommended version of KLayout.
+If you installed a ``arm64 26.1+`` Mac distribution, you don't need to worry about the ``--platform`` argument.
 
 Notice that this only affects the GUI installation of KQCircuits.
 The standalone, GUI-less KQCircuits installation will use whatever Python environment

@@ -7,19 +7,22 @@ default:
     paths:
       - .pip-cache
   before_script:
-    - ci/init_kqc.sh
+    # Install dependencies for tox
+    - source /usr/local/ci-env/bin/activate
+    - python -m pip install --cache-dir=.pip-cache -r ci/requirements/pip-requirements.txt
+    - python -m pip install --cache-dir=.pip-cache -r ci/requirements/tox-requirements.txt
   tags:
     - docker
 
-# See comment in ci/init_kqc.sh on why we use --break-system-packages option
+# We prepare tox requirements in ci-env. Then run jobs that use python/pip using tox
 test:
   stage: test
   parallel:
     matrix:
       - KLAYOUT_VERSION: [klayout28, klayout29, latest]
   script:
-    - if [ $KLAYOUT_VERSION != "latest" ]; then pip install --force-reinstall --break-system-packages -r "ci/requirements/${KLAYOUT_VERSION}-requirements.txt"; fi
-    - tox -e matrix
+    - export KLAYOUT_VERSION=$KLAYOUT_VERSION
+    - if [ $KLAYOUT_VERSION != "latest" ]; then tox -e matrix; else tox -e latest_klayout; fi
   artifacts:
     reports:
       junit: test_report.xml
@@ -33,7 +36,6 @@ test:
 static_analysis:
   stage: test
   script:
-    - pip install --break-system-packages -r ci/requirements/pylint-gitlab-requirements.txt
     - export CODEQUALITY_JSON=codeclimate.json
     - >
       tox -e static_analysis --
@@ -66,7 +68,7 @@ shell_check:
 layer_properties:
   stage: test
   script:
-    - python util/check_layer_props.py
+    - tox -e layer_properties
   only:
     - master
     - merge_requests
@@ -77,8 +79,7 @@ layer_properties:
 verify_documentation:
   stage: test
   script:
-    - cd docs
-    - make html SPHINXOPTS="-W --keep-going"
+    - tox -e docs
   after_script:
     - echo "See documentation at $KQC_GITLAB_PAGES/-/jobs/$CI_JOB_ID/artifacts/docs/_build/html/index.html"
   artifacts:
@@ -96,10 +97,7 @@ verify_documentation:
 check_package_building:
   stage: test
   script:
-    - python -m pip install --break-system-packages -r ci/requirements/twine-requirements.txt
-    - cd klayout_package/python
-    - python -m build
-    - python -m twine check dist/*
+    - tox -e check_build
   only:
     - merge_requests
   except:
@@ -126,8 +124,7 @@ check_confidential_strings:
 check_copyright_headers:
   stage: test
   script:
-    - >
-      python ci/check_copyright_headers.py --exclude-paths
+    - tox -e copyright_headers
   only:
     refs:
       - merge_requests
@@ -152,8 +149,7 @@ pages:
   stage: deploy
   script:
     - Xvfb :99 -screen 0 640x480x24 -nolisten tcp &
-    - cd docs
-    - make html SPHINXOPTS="-W --keep-going"
+    - tox -e docs
     - find _build/html -name "*.html" -exec sed -i "s#github.com/iqm-finland/KQCircuits#$KQC_REPOSITORY_STRING#g" {} +
     - mv _build/html ../public
   artifacts:
@@ -166,11 +162,10 @@ pages:
 
 .kaniko:
   image:
-    name: gcr.io/kaniko-project/executor:debug
+    name: ghcr.io/osscontainertools/kaniko:debug@sha256:ebc38a988e5aa1aaea99240e931aeeeff9d8e6bb5a0bd0e00eaf79973bf0a773
     entrypoint: [""]
   before_script:
-    - mkdir -p /kaniko/.docker
-    - echo "{\"auths\":{\"$CI_REGISTRY\":{\"username\":\"$CI_REGISTRY_USER\",\"password\":\"$CI_REGISTRY_PASSWORD\"}}}" > /kaniko/.docker/config.json
+    - printf '%s' "$CI_REGISTRY_PASSWORD" | /kaniko/executor login "$CI_REGISTRY" -u "$CI_REGISTRY_USER" --password-stdin
 
 deploy_image:
   extends: .kaniko
@@ -218,17 +213,18 @@ test_image:
   except:
     - schedules
 
-copy_github_issues:
-  stage: test
-  before_script:
-    - pip install --break-system-packages -r ci/requirements/requests-requirements.txt
-  script:
-    - python ci/copy_github_issues.py $ACCESS_TOKEN ${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/issues $LABELS
-  only:
-    - schedules
-  except:
-    - tags
-    - merge_requests
+# TODO: move to tox when we get this fixed
+#copy_github_issues:
+#  stage: test
+#  before_script:
+#    - pip install --break-system-packages -r ci/requirements/requests-requirements.txt
+#  script:
+#    - python ci/copy_github_issues.py $ACCESS_TOKEN ${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/issues $LABELS
+#  only:
+#    - schedules
+#  except:
+#    - tags
+#    - merge_requests
 
 get_internal_jobs:
   stage: build

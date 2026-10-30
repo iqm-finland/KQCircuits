@@ -1,9 +1,10 @@
 pytest
 pytest-cov
 pytest-xdist
-tox
 pylint
 black
 pytest-mock
 sphinx
 sphinx-rtd-theme
+sphinx-copybutton
+sphinx-toolbox

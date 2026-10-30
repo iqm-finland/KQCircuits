@@ -107,6 +107,8 @@ extensions = [
     "sphinx.ext.viewcode",
     "sphinx.ext.graphviz",
     "kqc_elem_params",
+    "sphinx_toolbox.collapse",
+    "sphinx_copybutton",
     "sphinx.ext.extlinks",
 ]
 
