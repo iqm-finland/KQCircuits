@@ -35,7 +35,7 @@ from kqcircuits.util.export_helper import (
 # This script is to demonstrate a full flip-chip simulation export.
 # First, we introduce the simulation class that is inherited from Simulation.
 # Second, we process the export script.
-@add_parameters_from(Simulation, face_stack=["1t1", "2b1", []], substrate_box=DemoTwoface.face_boxes)
+@add_parameters_from(Simulation, face_stack=["1t1", "2b1", []], substrate_box=DemoTwoface().face_boxes)
 class DemoTwofaceSim(Simulation):
 
     def build(self):
