@@ -38,7 +38,6 @@ from kqcircuits.util.geometry_helper import (
 )
 from kqcircuits.util.parameters import Param, pdt, add_parameters_from
 from kqcircuits.simulations.export.util import find_edge_from_point_in_polygons
-from kqcircuits.simulations.export.util import get_enclosing_polygon
 from kqcircuits.util.groundgrid import make_ground_grid_region
 from kqcircuits.junctions.sim import Sim
 from kqcircuits.util.library_helper import load_libraries
@@ -1415,16 +1414,21 @@ class Simulation:  # pylint: disable=too-many-public-methods
                             # find signal and ground edges from the base metal polygons
                             _, _, signal_edge = find_edge_from_point_in_polygons(base_metal, port.signal_location, dbu)
                             _, _, ground_edge = find_edge_from_point_in_polygons(base_metal, port.ground_location, dbu)
+                            if (
+                                signal_edge.side_of(ground_edge.p1) < 1
+                                or signal_edge.side_of(ground_edge.p2) < 1
+                                or ground_edge.side_of(signal_edge.p1) < 1
+                                or ground_edge.side_of(signal_edge.p2) < 1
+                            ):
+                                logging.warning(f"The port {port.number} is not correctly placed between metals")
 
                             port_z = z[face_id][0]
-                            p_data["polygon"] = get_enclosing_polygon(
-                                [
-                                    [signal_edge.x1, signal_edge.y1, port_z],
-                                    [signal_edge.x2, signal_edge.y2, port_z],
-                                    [ground_edge.x1, ground_edge.y1, port_z],
-                                    [ground_edge.x2, ground_edge.y2, port_z],
-                                ]
-                            )
+                            p_data["polygon"] = [
+                                [signal_edge.x1, signal_edge.y1, port_z],
+                                [signal_edge.x2, signal_edge.y2, port_z],
+                                [ground_edge.x1, ground_edge.y1, port_z],
+                                [ground_edge.x2, ground_edge.y2, port_z],
+                            ]
                             p_data["signal_edge"] = (
                                 (signal_edge.x1, signal_edge.y1, port_z),
                                 (signal_edge.x2, signal_edge.y2, port_z),
