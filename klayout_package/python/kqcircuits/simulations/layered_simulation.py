@@ -70,6 +70,7 @@ class LayeredSimulation(AbstractSimulation):
         self._data["parent_simulation"] = self.get_parameters()["parent_simulation"]
         self.layers = {}
         self.ports = []
+        self.lumped_elements = []
         self.create_geometry()
         self._process_layers()
 

@@ -47,6 +47,9 @@ from field_calculation import (  # pylint: disable=wrong-import-position
     add_energy_integral_expression,
     add_magnetic_flux_integral_expression,
 )
+from lumped_elements import (  # pylint: disable=wrong-import-position
+    create_lumped_elements,
+)
 
 # pylint: disable=consider-using-f-string
 # Set up environment
@@ -480,6 +483,10 @@ elif ansys_tool == "q3d":
         else:
             oBoundarySetup.AssignSignalNet(["NAME:Net{}".format(excitation), "Objects:=", objs])
     oBoundarySetup.AutoIdentifyNets()  # Combine Nets by conductor connections. Order: GroundNet, SignalNet, FloatingNet
+
+
+# Create lumped RLC elements (sheets with Lumped RLC boundaries, not ports)
+create_lumped_elements(oEditor, oBoundarySetup, data, oDesktop)
 
 
 # Add field calculations

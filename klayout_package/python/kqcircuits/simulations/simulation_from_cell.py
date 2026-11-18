@@ -19,7 +19,7 @@
 from kqcircuits.simulations.simulation import Simulation
 
 
-def simulation_from_cell(cell, margin=300, grid_size=1, box=None, ports=None, **kwargs):
+def simulation_from_cell(cell, margin=300, grid_size=1, box=None, ports=None, lumped_elements=None, **kwargs):
     """Returns a Simulation created from an existing cell.
 
     Arguments:
@@ -31,6 +31,8 @@ def simulation_from_cell(cell, margin=300, grid_size=1, box=None, ports=None, **
         box: the simulation box, or None to defined box from the bounding box of the cell.
         ports: optional list of `Port` to assign to the simulation. Pass this when the ports are determined from the
             existing geometry, since the default `build` does not add ports.
+        lumped_elements: optional list of `LumpedElement` to assign to the simulation, for example from
+            `lumped_elements_from_cell`.
         `**kwargs`: any simulation parameters passed
 
     Returns:
@@ -41,6 +43,8 @@ def simulation_from_cell(cell, margin=300, grid_size=1, box=None, ports=None, **
         def build(self):
             if ports is not None:
                 self.ports = ports
+            if lumped_elements is not None:
+                self.lumped_elements = lumped_elements
 
     if box is None:
         box = cell.dbbox().enlarge(margin, margin)

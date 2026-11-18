@@ -225,6 +225,8 @@ class Simulation(LayeredSimulation):  # pylint: disable=too-many-public-methods
         """Creates the simulation geometry."""
         self.build()
         self._create_simulation_layers()
+        for element in getattr(self, "lumped_elements", []):
+            element.insert_preview(self.cell)  # polygon + current-direction arrow + label on a preview layer
 
     def _process_ports(self):
         """Processes the unset terms of self.ports, especially, the altitude port.z is processed."""
@@ -380,7 +382,7 @@ class Simulation(LayeredSimulation):  # pylint: disable=too-many-public-methods
                     lithography_region = face_box_region - self.simplified_region(
                         face_box_region - (metal_gap_region - metal_add_region), -self.over_etching
                     )
-                for port in self.ports:
+                for port in self.ports + getattr(self, "lumped_elements", []):
                     if resolve_face(port.face, self.face_ids) == face_id and hasattr(port, "get_etch_polygon"):
                         lithography_region += pya.Region(port.get_etch_polygon().to_itype(self.layout.dbu))
 

@@ -35,6 +35,7 @@ from kqcircuits.util.export_helper import write_commit_reference_file
 from kqcircuits.util.load_save_layout import save_layout
 from kqcircuits.defaults import ANSYS_EXECUTABLE, ANSYS_SCRIPT_PATHS
 from kqcircuits.simulations.abstract_simulation import AbstractSimulation
+from kqcircuits.simulations.lumped_element import ANSYS_TOOLS_WITH_LUMPED_RLC, get_lumped_element_data
 from kqcircuits.simulations.post_process import PostProcess
 
 
@@ -63,6 +64,9 @@ def export_ansys_json(simulation: AbstractSimulation, solution: AnsysSolution, p
         simulation.layout.dbu *= gds_scaling
     full_name = simulation.name + solution.name
     # collect data for .json file
+    lumped_elements = get_lumped_element_data(simulation)
+    if lumped_elements and solution.ansys_tool not in ANSYS_TOOLS_WITH_LUMPED_RLC:
+        raise ValueError(f"Lumped RLC elements are not supported with ansys_tool='{solution.ansys_tool}'.")
     json_data = {
         "name": full_name,
         **solution.get_solution_data(),
@@ -70,6 +74,7 @@ def export_ansys_json(simulation: AbstractSimulation, solution: AnsysSolution, p
         "gds_file": gds_file,
         "gds_scaling": gds_scaling,  # Ansys gds import can't handle dbu changes, so gds scaling is added manually
         "parameters": get_combined_parameters(simulation, solution),
+        "lumped_elements": lumped_elements,
     }
 
     # write .json file
