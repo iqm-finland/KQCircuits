@@ -56,6 +56,7 @@ def validate_simulation(simulation, solution):
         has_no_ports_when_required(simulation, solution)
         has_edgeport_when_forbidden(simulation, solution)
         check_partition_region_naming(simulation, solution)
+        lumped_elements_with_supported_solution(simulation, solution)
     if isinstance(simulation, Simulation):
         check_tls_sheet_generation(simulation)
         check_tls_sheets_by_solution(simulation, solution)
@@ -124,6 +125,26 @@ def has_edgeport_when_forbidden(simulation, solution):
         raise ValidateSimError(
             f"Simulation '{sim_name}' has at least one 'EdgePort'. This is incompatible with {type(solution)}",
             validation_type=has_edgeport_when_forbidden.__name__,
+        )
+
+
+def lumped_elements_with_supported_solution(simulation, solution):
+    """Validation check: ensure that lumped RLC elements are used only with the Ansys tools that support them.
+    Args:
+        simulation: A Simulation object.
+        solution: A Solution object.
+    Raises:
+        Errors when validation criteria are not met.
+    """
+    supported = (AnsysHfssSolution, AnsysEigenmodeSolution, AnsysCurrentSolution, AnsysVoltageSolution)
+    if (
+        simulation.get_simulation_data().get("lumped_elements")
+        and isinstance(solution, AnsysSolution)
+        and not isinstance(solution, supported)
+    ):
+        raise ValidateSimError(
+            f"Simulation '{simulation.name}' has lumped RLC elements. This is incompatible with {type(solution)}",
+            validation_type=lumped_elements_with_supported_solution.__name__,
         )
 
 

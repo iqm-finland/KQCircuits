@@ -79,7 +79,7 @@ class LayeredSimulation(AbstractSimulation):
 
         This method is to be overridden, and the overriding method should describe self.layers and self.ports needed for
         the simulation geometry. It's recommended to use self.insert_layer, self.insert_drop_down_layers, or similar to
-        add new layers into the model.
+        add new layers into the model. Lumped elements can be added into self.lumped_elements.
         """
 
     def _process_layers(self):
@@ -93,6 +93,7 @@ class LayeredSimulation(AbstractSimulation):
         * processes layer data and partition regions into self._data["layers"]
         * warns or small shapes in self._data["layers"]
         * processes port data into self._data["ports"]
+        * processes lumped element data into self._data["lumped_elements"]
         * visualizes ports and partition regions in layout layers
         """
         self._calculate_bounding_box()
@@ -106,6 +107,7 @@ class LayeredSimulation(AbstractSimulation):
         self._produce_layer_data()
         self._warn_of_small_shapes(self.small_shape_area)
         self._produce_port_data()
+        self._produce_lumped_element_data()
 
         # Visualise partition regions and ports
         for part in self._parts:
@@ -116,12 +118,13 @@ class LayeredSimulation(AbstractSimulation):
             if part.visualise:
                 self.visualise_region(part.region, part.name, f"part_reg_{part.name}")
         self._visualise_ports()
+        self._visualise_lumped_elements()
 
     def _compute_geometry_key(self):
         """Computes a unique hashable object for the geometry. This determines whether the meshing can be reused between
         simulations."""
         return super()._compute_geometry_key(), *[
-            json.dumps(self._data[k], cls=GeometryJsonEncoder) for k in ["box", "ports"]
+            json.dumps(self._data[k], cls=GeometryJsonEncoder) for k in ["box", "ports", "lumped_elements"]
         ]
 
     def simplified_region(self, region, expansion=0.0):
@@ -669,13 +672,7 @@ class LayeredSimulation(AbstractSimulation):
             elif isinstance(port, InternalPort):
                 if hasattr(port, "ground_location"):
                     try:
-                        # find list of metal polygons at port altitude
-                        region = pya.Region()
-                        for lay in self._data["layers"].values():
-                            if "excitation" in lay and "layer" in lay:  # applies only to metal polygons
-                                if lay["z"] <= port_z <= lay["z"] + lay["thickness"]:  # z-level should match
-                                    region.insert(self.cell.begin_shapes_rec(self.layout.layer(lay["layer"], 0)))
-                        metal_polygons = list(region.each())
+                        metal_polygons = self._metal_polygons_at(port_z)
 
                         # find signal and ground edges from the base metal polygons
                         _, _, signal_edge = find_edge_from_point_in_polygons(metal_polygons, port.signal_location, dbu)
@@ -702,6 +699,11 @@ class LayeredSimulation(AbstractSimulation):
                             (ground_edge.x1, ground_edge.y1, port_z),
                             (ground_edge.x2, ground_edge.y2, port_z),
                         )
+                        # Snap the signal and ground locations onto the metal edges that span the port polygon,
+                        # so that current lines using them (e.g. the eigenmode junction Lumped RLC) lie exactly
+                        # on the port sheet boundary as Ansys requires.
+                        p_data["signal_location"] = _project_point_onto_edge(signal_edge, port.signal_location)
+                        p_data["ground_location"] = _project_point_onto_edge(ground_edge, port.ground_location)
                     except ValueError as e:
                         logging.warning(
                             "Unable to create polygon for port %s, because either signal or ground "
@@ -718,6 +720,88 @@ class LayeredSimulation(AbstractSimulation):
                     p_data[location] = [p_data[location].x, p_data[location].y, port_z]
 
             self._data["ports"].append(p_data)
+
+    def _metal_polygons_at(self, z):
+        """Returns the metal polygons (in DBU) of the simulation layers at altitude z."""
+        region = pya.Region()
+        for lay in self._data["layers"].values():
+            if "excitation" in lay and "layer" in lay:  # applies only to metal polygons
+                if lay["z"] <= z <= lay["z"] + lay["thickness"]:  # z-level should match
+                    region.insert(self.cell.begin_shapes_rec(self.layout.layer(lay["layer"], 0)))
+        return list(region.each())
+
+    def _produce_lumped_element_data(self):
+        """Produces the lumped element data in dictionary form and adds the information of the sheet geometry.
+        Stores the data into self._data["lumped_elements"]
+
+        The sheet polygon is spanned by the metal edges on which current_start and current_end lie, as for an
+        InternalPort. The lumped element data contains following:
+        * Items from `LumpedElement` instance
+        * polygon: point coordinates of the sheet polygon
+        * current_start: point coordinates of the start of the current line
+        * current_end: point coordinates of the end of the current line
+        """
+        self._data["lumped_elements"] = []
+        elements = self.lumped_elements
+        if not elements:
+            return
+
+        names = [element.name for element in elements]
+        duplicates = sorted({n for n in names if names.count(n) > 1})
+        if duplicates:
+            raise ValueError(f"Lumped element names must be unique, duplicates: {duplicates}")
+
+        dbu = self.layout.dbu
+        for element in elements:
+            z = element.z
+            if z is None:
+                raise ValueError(
+                    f"Lumped element '{element.name}' altitude is not explicitly given. Either give z directly or use "
+                    "face, so that the altitude can be determined from the face stack."
+                )
+            metal_polygons = self._metal_polygons_at(z)
+            try:
+                if not metal_polygons:
+                    raise ValueError(f"no metal at z = {z}")
+                _, _, start_edge = find_edge_from_point_in_polygons(metal_polygons, element.current_start, dbu)
+                _, _, end_edge = find_edge_from_point_in_polygons(metal_polygons, element.current_end, dbu)
+            except ValueError as e:
+                raise ValueError(
+                    f"Lumped element '{element.name}': current_start and current_end must lie on metal edges ({e})"
+                ) from e
+            if (
+                start_edge.side_of(end_edge.p1) < 1
+                or start_edge.side_of(end_edge.p2) < 1
+                or end_edge.side_of(start_edge.p1) < 1
+                or end_edge.side_of(start_edge.p2) < 1
+            ):
+                raise ValueError(
+                    f"Lumped element '{element.name}' is not correctly placed between metals: the metal edges at "
+                    "current_start and current_end must face each other."
+                )
+            points = [start_edge.p1, start_edge.p2, end_edge.p1, end_edge.p2]
+            # Snap the current line endpoints onto the metal edges that span the sheet polygon. The raw refpoints
+            # can be off the (dbu-snapped) edges by a rounding error, which makes Ansys reject the boundary with
+            # "Both endpoints of the directed line must lie on the boundary face."
+            current_start = _project_point_onto_edge(start_edge, element.current_start)
+            current_end = _project_point_onto_edge(end_edge, element.current_end)
+            if current_start == current_end:
+                raise ValueError(
+                    f"Lumped element '{element.name}': snapped current line endpoints coincide on the sheet boundary."
+                )
+            self._data["lumped_elements"].append(
+                {
+                    "name": element.name,
+                    "type": element.type,
+                    "polygon": [[p.x, p.y, z] for p in points],
+                    "current_start": [current_start.x, current_start.y, z],
+                    "current_end": [current_end.x, current_end.y, z],
+                    "rlc_type": element.rlc_type,
+                    "resistance": element.resistance,
+                    "inductance": element.inductance,
+                    "capacitance": element.capacitance,
+                }
+            )
 
     def visualise_region(
         self,
@@ -771,3 +855,49 @@ class LayeredSimulation(AbstractSimulation):
             # Visualize region
             region = pya.Region(pya.DPolygon(points_2d).to_itype(self.layout.dbu))
             self.visualise_region(region, label, "simulation_ports", label_location)
+
+    def _visualise_lumped_elements(self):
+        """Visualise all lumped elements in a dedicated 'lumped_elements' layer using the lumped element data."""
+        # Not using get_sim_layer since this geometry is not part of any simulation
+        shapes = self.cell.shapes(self.layout.layer("lumped_elements"))
+        units = (("resistance", "R", "Ohm"), ("inductance", "L", "H"), ("capacitance", "C", "F"))
+        for element_data in self._data["lumped_elements"]:
+            polygon = pya.DPolygon([pya.DPoint(*p[:2]) for p in element_data["polygon"]])
+            shapes.insert(polygon)
+            arrow_start = pya.DPoint(*element_data["current_start"][:2])
+            arrow_end = pya.DPoint(*element_data["current_end"][:2])
+            shapes.insert(_current_line_arrow(arrow_start, arrow_end))
+            values = [
+                f"{symbol}={element_data[key]:g}{unit}" for key, symbol, unit in units if element_data[key] is not None
+            ]
+            label = f"{element_data['name']} ({element_data['rlc_type']}) " + ", ".join(values)
+            center = polygon.bbox().center()
+            shapes.insert(pya.DText(label, pya.DTrans(center.x, center.y)))
+
+
+def _project_point_onto_edge(edge: pya.DEdge, point: pya.DPoint) -> pya.DPoint:
+    """Returns the point on the ``edge`` segment closest to ``point``, clamped to the segment endpoints."""
+    v = edge.p2 - edge.p1
+    t = max(0.0, min(1.0, v.sprod(point - edge.p1) / v.sprod(v)))
+    return edge.p1 + v * t
+
+
+def _current_line_arrow(start, end):
+    """Returns a flat arrow polygon from ``start`` to ``end``, used to visualise a lumped element current line."""
+    vector = end - start
+    length = vector.length()
+    u = vector * (1.0 / length)
+    n = pya.DVector(-u.y, u.x)
+    shaft, head = 0.04 * length, 0.3 * length
+    base = end - u * head
+    return pya.DPolygon(
+        [
+            start + n * shaft,
+            base + n * shaft,
+            base + n * (3 * shaft),
+            end,
+            base - n * (3 * shaft),
+            base - n * shaft,
+            start - n * shaft,
+        ]
+    )

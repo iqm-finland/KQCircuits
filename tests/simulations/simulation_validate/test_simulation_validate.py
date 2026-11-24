@@ -17,6 +17,9 @@
 # and organizations (meetiqm.com/iqm-organization-contributor-license-agreement).
 
 import pytest
+from kqcircuits.elements.waveguide_coplanar import WaveguideCoplanar
+from kqcircuits.pya_resolver import pya
+from kqcircuits.simulations.lumped_element import LumpedElement
 from kqcircuits.simulations.simulation import Simulation
 from kqcircuits.simulations.layered_simulation import LayeredSimulation
 from kqcircuits.simulations.cross_section_simulation import CrossSectionSimulation
@@ -38,6 +41,7 @@ from kqcircuits.simulations.export.simulation_validate import (
     ValidateSimError,
     has_no_ports_when_required,
     has_edgeport_when_forbidden,
+    lumped_elements_with_supported_solution,
     flux_integration_layer_exists_if_needed,
     simulation_and_solution_types_match,
 )
@@ -161,3 +165,38 @@ def test_raise_flux_integration_error_if_has_no_needed_layer(layout, solution_cl
     with pytest.raises(ValidateSimError) as expected_error:
         flux_integration_layer_exists_if_needed(Simulation(layout), solution_cls(integrate_magnetic_flux=True))
     assert expected_error.value.validation_type == "flux_integration_layer_exists_if_needed"
+
+
+class _LumpedSim(Simulation):
+    """A straight CPW with a shunt lumped element across its upper gap."""
+
+    def build(self):
+        y = self.box.center().y
+        path = pya.DPath([pya.DPoint(self.box.left, y), pya.DPoint(self.box.right, y)], 0)
+        self.insert_cell(WaveguideCoplanar, path=path, a=self.a, b=self.b)
+        start, end = pya.DPoint(300, y + self.a / 2), pya.DPoint(300, y + self.a / 2 + self.b)
+        self.lumped_elements.append(LumpedElement("Shunt", start, end, resistance=50))
+
+
+@pytest.mark.parametrize(
+    "solution",
+    [
+        AnsysHfssSolution(),
+        AnsysEigenmodeSolution(),
+        AnsysCurrentSolution(),
+        AnsysVoltageSolution(),
+        ElmerCapacitanceSolution(),
+    ],
+)
+def test_lumped_elements_with_supported_solution(layout, solution):
+    lumped_elements_with_supported_solution(_LumpedSim(layout), solution)
+
+
+def test_q3d_without_lumped_elements_passes(layout):
+    lumped_elements_with_supported_solution(WaveGuidesSim(layout, use_edge_ports=False), AnsysQ3dSolution())
+
+
+def test_raise_lumped_elements_error_with_q3d(layout):
+    with pytest.raises(ValidateSimError) as expected_error:
+        lumped_elements_with_supported_solution(_LumpedSim(layout), AnsysQ3dSolution())
+    assert expected_error.value.validation_type == "lumped_elements_with_supported_solution"

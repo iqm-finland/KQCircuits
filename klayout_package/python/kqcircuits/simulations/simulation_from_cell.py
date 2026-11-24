@@ -31,8 +31,7 @@ def simulation_from_cell(cell, margin=300, grid_size=1, box=None, ports=None, lu
         box: the simulation box, or None to defined box from the bounding box of the cell.
         ports: optional list of `Port` to assign to the simulation. Pass this when the ports are determined from the
             existing geometry, since the default `build` does not add ports.
-        lumped_elements: optional list of `LumpedElement` to assign to the simulation, for example from
-            `lumped_elements_from_cell`.
+        lumped_elements: optional list of `LumpedElement` to assign to the simulation.
         `**kwargs`: any simulation parameters passed
 
     Returns:

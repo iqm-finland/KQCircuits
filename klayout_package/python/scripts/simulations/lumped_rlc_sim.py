@@ -50,25 +50,27 @@ class LumpedRlcSim(Simulation):
         x_series = self.box.center().x - 100
         x_shunt = self.box.center().x + 100
 
-        # Series element: the box covers 4 µm of the centre conductor. etch_metal (default True) removes that piece
-        # of metal, so the sheet's left and right edges touch the two trace ends.
+        # Series element: etch_width removes a 4 um long piece of the centre conductor along the current line, so
+        # current_start and current_end lie on the two new trace ends; the sheet fills the cut.
         self.lumped_elements.append(
             LumpedElement(
                 "Rseries",
-                pya.DBox(x_series - 2, y - self.a / 2, x_series + 2, y + self.a / 2),
+                pya.DPoint(x_series - 2, y),  # +x: from the port-1 side to the port-2 side
+                pya.DPoint(x_series + 2, y),
                 resistance=10.0,
-                current_direction=0,  # +x: from the port-1 side to the port-2 side
+                etch_width=self.a,
             )
         )
-        # Shunt element: the box fills the upper gap, bottom edge on the centre conductor, top edge on ground.
+        # Shunt element: from the centre conductor's upper edge to the ground across the upper gap. The sheet spans
+        # the metal edges at these points, i.e. the gap along the whole waveguide.
         self.lumped_elements.append(
             LumpedElement(
                 "Shunt",
-                pya.DBox(x_shunt - 5, y + self.a / 2, x_shunt + 5, y + self.a / 2 + self.b),
+                pya.DPoint(x_shunt, y + self.a / 2),  # +y: from the centre conductor to ground
+                pya.DPoint(x_shunt, y + self.a / 2 + self.b),
                 resistance=1e3,
                 capacitance=100e-15,
                 rlc_type="Parallel",
-                current_direction=90,  # +y: from the centre conductor to ground
             )
         )
 
