@@ -21,13 +21,12 @@ import logging
 from math import sqrt
 
 from kqcircuits.pya_resolver import pya
-from kqcircuits.simulations.export.simulation_export import export_simulation_oas
 from kqcircuits.simulations.export.elmer.elmer_export import export_elmer
+from kqcircuits.simulations.export.elmer.workflow import ElmerWorkflow
 from kqcircuits.simulations.waveguides_sim import WaveGuidesSim
 from kqcircuits.util.export_helper import (
     create_or_empty_tmp_directory,
     get_active_or_new_layout,
-    open_with_klayout_or_default_application,
 )
 from kqcircuits.simulations.export.elmer.elmer_solution import ElmerEigenmodeSolution
 from kqcircuits.simulations.export.elmer.mesh_size_helpers import refine_metal_edges
@@ -106,16 +105,16 @@ if use_elmer:
         min_frequency=1,
     )
     simulations = [(SimClass(layout, **sim_parameters), solution), (SimClass(layout, **sim_box), solution)]
-    workflow = {
-        "run_gmsh_gui": True,
-        "run_elmergrid": True,
-        "run_elmer": True,
-        "run_paraview": False,
-        "python_executable": "python",
-        "gmsh_n_threads": -1,  #  Number of omp threads in gmsh
-        "elmer_n_processes": 1,  # Number of dependent processes (tasks) in elmer
-        "elmer_n_threads": 1,  # Number of omp threads per process in elmer
-    }
+    workflow = ElmerWorkflow(
+        run_gmsh_gui=True,
+        run_elmergrid=True,
+        run_elmer=True,
+        run_paraview=False,
+        python_executable="python",
+        gmsh_n_threads=-1,  #  Number of omp threads in gmsh
+        elmer_n_processes=1,  # Number of dependent processes (tasks) in elmer
+        elmer_n_threads=1,  # Number of omp threads per process in elmer
+    )
 
     export_elmer(simulations, path=path, workflow=workflow)
 else:
@@ -134,7 +133,3 @@ else:
         path=path,
         exit_after_run=True,
     )
-
-
-# Create simulation
-open_with_klayout_or_default_application(export_simulation_oas(simulations, path))

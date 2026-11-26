@@ -28,11 +28,10 @@ from kqcircuits.simulations.single_element_simulation import get_single_element_
 from kqcircuits.pya_resolver import pya
 from kqcircuits.simulations.export.ansys.ansys_export import export_ansys
 from kqcircuits.simulations.export.elmer.elmer_export import export_elmer
-from kqcircuits.simulations.export.simulation_export import export_simulation_oas
+from kqcircuits.simulations.export.elmer.workflow import ElmerWorkflow
 from kqcircuits.util.export_helper import (
     create_or_empty_tmp_directory,
     get_active_or_new_layout,
-    open_with_klayout_or_default_application,
 )
 
 sim_tools = ["elmer", "eigenmode", "q3d"]
@@ -117,13 +116,13 @@ for sim_tool in sim_tools:
 
     export_parameters_elmer = {
         "tool": "capacitance",
-        "workflow": {
-            "python_executable": "python",
-            "n_workers": 4,
-            "elmer_n_processes": -1,
-            "gmsh_n_threads": -1,
-            "elmer_n_threads": 1,
-        },
+        "workflow": ElmerWorkflow(
+            python_executable="python",
+            n_workers=4,
+            elmer_n_processes=-1,
+            gmsh_n_threads=-1,
+            elmer_n_threads=1,
+        ),
         "mesh_size": {
             "global_max": 50.0,
             "1t1_gap&1t1_signal_1": [2.0, 4.0],
@@ -177,12 +176,9 @@ for sim_tool in sim_tools:
         ]
 
     # Create simulation
-    oas = export_simulation_oas(simulations, dir_path)
-
     if sim_tool == "elmer":
         export_elmer(simulations, dir_path, **export_parameters_elmer)
     else:
         export_ansys(simulations, **export_parameters_ansys)
 
 logging.info(f"Total simulations: {len(simulations)}")
-open_with_klayout_or_default_application(oas)

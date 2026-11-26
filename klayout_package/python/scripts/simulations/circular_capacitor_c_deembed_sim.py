@@ -25,13 +25,13 @@ from kqcircuits.elements.circular_capacitor import CircularCapacitor
 from kqcircuits.simulations.export.elmer.mesh_size_helpers import refine_metal_edges
 from kqcircuits.simulations.post_process import PostProcess
 from kqcircuits.simulations.single_element_simulation import get_single_element_sim_class
-from kqcircuits.simulations.export.simulation_export import export_simulation_oas, cross_combine
+from kqcircuits.simulations.export.simulation_export import cross_combine
 from kqcircuits.util.export_helper import (
     create_or_empty_tmp_directory,
     get_active_or_new_layout,
-    open_with_klayout_or_default_application,
 )
 from kqcircuits.simulations.export.elmer.elmer_export import export_elmer
+from kqcircuits.simulations.export.elmer.workflow import ElmerWorkflow
 from kqcircuits.simulations.export.cross_section.cross_section_export import (
     create_cross_sections_from_simulations,
     visualise_cross_section_cut_on_original_layout,
@@ -84,16 +84,16 @@ layout = get_active_or_new_layout()
 
 simulations = [SimClass(layout, **sim_parameters)]
 
-workflow = {
-    "run_gmsh_gui": False,
-    "run_elmergrid": True,
-    "run_elmer": True,
-    "run_paraview": False,
-    "python_executable": "python",
-    "gmsh_n_threads": -1,  #  Number of omp threads in gmsh
-    "elmer_n_processes": -1,  # Number of dependent processes (tasks) in elmer
-    "elmer_n_threads": 1,  # Number of omp threads per process in elmer
-}
+workflow = ElmerWorkflow(
+    run_gmsh_gui=False,
+    run_elmergrid=True,
+    run_elmer=True,
+    run_paraview=False,
+    python_executable="python",
+    gmsh_n_threads=-1,  #  Number of omp threads in gmsh
+    elmer_n_processes=-1,  # Number of dependent processes (tasks) in elmer
+    elmer_n_threads=1,  # Number of omp threads per process in elmer
+)
 
 # Run 2D simulations as a post-processing step for the 3D simulations
 # As a final step tabulate Cmatrix data including the deembedding
@@ -129,12 +129,10 @@ visualise_cross_section_cut_on_original_layout(simulations, cuts)
 solution2d = ElmerCrossSectionSolution(run_inductance_sim=False, mesh_size={"ma_layer&ms_layer": [0.5e-3, 0.5e-3, 0.2]})
 
 # Run cross-section simulations in parallel, each with a single task
-workflow.update(
-    {
-        "elmer_n_processes": 1,
-        "gmsh_n_threads": 1,
-        "n_workers": -1,
-    }
+workflow = workflow.updated(
+    elmer_n_processes=1,
+    gmsh_n_threads=1,
+    n_workers=-1,
 )
 
 # Export 2D simulations
@@ -145,7 +143,3 @@ export_elmer(
     workflow=workflow,
     post_process=pp2d,
 )
-
-open_with_klayout_or_default_application(export_simulation_oas(cross_sections, dir_path, "cross_sections"))
-# Write and open oas file
-open_with_klayout_or_default_application(export_simulation_oas(simulations, dir_path))

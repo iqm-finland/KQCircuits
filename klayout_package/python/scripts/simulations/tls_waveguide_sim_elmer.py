@@ -25,17 +25,17 @@ from pathlib import Path
 from kqcircuits.elements.waveguide_coplanar import WaveguideCoplanar
 from kqcircuits.pya_resolver import pya
 from kqcircuits.simulations.export.elmer.elmer_export import export_elmer
+from kqcircuits.simulations.export.elmer.workflow import ElmerWorkflow
 
 # from kqcircuits.simulations.export.elmer.elmer_solution import ElmerEPR3DSolution
 
-from kqcircuits.simulations.export.simulation_export import export_simulation_oas, sweep_simulation
+from kqcircuits.simulations.export.simulation_export import sweep_simulation
 from kqcircuits.simulations.port import EdgePort
 from kqcircuits.simulations.post_process import PostProcess
 from kqcircuits.simulations.simulation import Simulation
 from kqcircuits.util.export_helper import (
     create_or_empty_tmp_directory,
     get_active_or_new_layout,
-    open_with_klayout_or_default_application,
 )
 
 
@@ -140,16 +140,16 @@ else:
 
     post_process = [PostProcess("produce_epr_table.py")] + post_process
 
-workflow = {
-    "run_gmsh_gui": False,
-    "run_elmergrid": True,
-    "run_elmer": True,
-    "run_paraview": False,
-    "python_executable": "python",
-    "gmsh_n_threads": -1,  #  Number of omp threads in gmsh
-    "elmer_n_processes": 2,  # Number of dependent processes (tasks) in elmer
-    "elmer_n_threads": 1,  # Number of omp threads per process in elmer
-}
+workflow = ElmerWorkflow(
+    run_gmsh_gui=False,
+    run_elmergrid=True,
+    run_elmer=True,
+    run_paraview=False,
+    python_executable="python",
+    gmsh_n_threads=-1,  #  Number of omp threads in gmsh
+    elmer_n_processes=2,  # Number of dependent processes (tasks) in elmer
+    elmer_n_threads=1,  # Number of omp threads per process in elmer
+)
 
 # Get layout
 logging.basicConfig(level=logging.WARN, stream=sys.stdout)
@@ -159,6 +159,3 @@ layout.dbu = 1e-4
 simulations = sweep_simulation(layout, SimClass, sim_parameters, {"a": [2, 10]})
 
 export_elmer(simulations, path=dir_path, workflow=workflow, post_process=post_process, **sol_parameters)
-
-# Write and open oas file
-open_with_klayout_or_default_application(export_simulation_oas(simulations, dir_path))

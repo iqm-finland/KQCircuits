@@ -36,14 +36,13 @@ from kqcircuits.simulations.export.ansys.ansys_export import export_ansys
 from kqcircuits.simulations.export.ansys.ansys_solution import AnsysQ3dSolution
 from kqcircuits.simulations.export.elmer.elmer_export import export_elmer
 from kqcircuits.simulations.export.elmer.elmer_solution import ElmerCapacitanceSolution
-from kqcircuits.simulations.export.simulation_export import cross_combine, export_simulation_oas
+from kqcircuits.simulations.export.simulation_export import cross_combine
 from kqcircuits.simulations.gds_simulation import GdsSimulation
 from kqcircuits.simulations.port import InternalPort
 from kqcircuits.simulations.post_process import PostProcess
 from kqcircuits.util.export_helper import (
     create_or_empty_tmp_directory,
     get_active_or_new_layout,
-    open_with_klayout_or_default_application,
 )
 from kqcircuits.util.load_save_layout import save_layout
 
@@ -270,6 +269,3 @@ else:
         cross_combine(simulations, AnsysQ3dSolution()),
         path=path,
     )
-
-# Write and open oas file
-open_with_klayout_or_default_application(export_simulation_oas(simulations, path))

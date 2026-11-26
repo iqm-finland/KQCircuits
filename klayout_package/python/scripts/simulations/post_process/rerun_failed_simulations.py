@@ -45,13 +45,20 @@ def _run_cmd(cmd, error_str=""):
 
 
 def _force_serial_workflow(filename):
+    """Sets serial workflow in the workflow file of the simulation, or in the simulation json `filename` for older
+    exports"""
     with open(filename, "r", encoding="utf-8") as f:
+        sim_data = json.load(f)
+    workflow_file = Path(filename).parent / sim_data.get("workflow_file", "workflow.json")
+    target = workflow_file if workflow_file.exists() else Path(filename)
+    with open(target, "r", encoding="utf-8") as f:
         data = json.load(f)
-    data["workflow"]["n_workers"] = 1
-    cpu_count = args.n_processes or data["workflow"]["local_machine_cpu_count"]
-    data["workflow"]["elmer_n_processes"] = cpu_count
-    data["workflow"]["gmsh_n_threads"] = cpu_count
-    with open(filename, "w", encoding="utf-8") as f:
+    workflow = data if target == workflow_file else data["workflow"]
+    workflow["n_workers"] = 1
+    cpu_count = args.n_processes or 1
+    workflow["elmer_n_processes"] = cpu_count
+    workflow["gmsh_n_threads"] = cpu_count
+    with open(target, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=4)
 
 

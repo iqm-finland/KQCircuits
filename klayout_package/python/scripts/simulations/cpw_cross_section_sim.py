@@ -30,14 +30,14 @@ from kqcircuits.elements.element import Element
 from kqcircuits.simulations.cross_section_simulation import CrossSectionSimulation
 from kqcircuits.simulations.export.ansys.ansys_export import export_ansys
 from kqcircuits.simulations.export.elmer.elmer_export import export_elmer
-from kqcircuits.simulations.export.simulation_export import export_simulation_oas, cross_sweep_simulation
+from kqcircuits.simulations.export.elmer.workflow import ElmerWorkflow
+from kqcircuits.simulations.export.simulation_export import cross_sweep_simulation
 from kqcircuits.simulations.post_process import PostProcess
 from kqcircuits.simulations.simulation import Simulation
 
 from kqcircuits.util.export_helper import (
     create_or_empty_tmp_directory,
     get_active_or_new_layout,
-    open_with_klayout_or_default_application,
 )
 from kqcircuits.util.parameters import add_parameters_from, Param, pdt
 
@@ -188,13 +188,13 @@ if is_axisymmetric:
     mesh_size = {k: v * axi_symmetric_mesh_factor for k, v in mesh_size.items()}
     mesh_size["sa_layer"] = [0.03 * axi_symmetric_mesh_factor, None, 0.3 * axi_symmetric_mesh_factor]
 
-workflow = {
-    "run_gmsh": True,
-    "run_gmsh_gui": False,
-    "run_elmergrid": True,
-    "run_elmer": True,
-    "run_paraview": False,
-}
+workflow = ElmerWorkflow(
+    run_gmsh=True,
+    run_gmsh_gui=False,
+    run_elmergrid=True,
+    run_elmer=True,
+    run_paraview=False,
+)
 
 # Get layout
 logging.basicConfig(level=logging.WARN, stream=sys.stdout)
@@ -256,6 +256,3 @@ else:
         integrate_energies=True,
         post_process=PostProcess("produce_epr_table.py", groups=["ma", "ms", "sa", "substrate", "vacuum"]),
     )
-
-# Write and open oas file
-open_with_klayout_or_default_application(export_simulation_oas(simulations, dir_path))

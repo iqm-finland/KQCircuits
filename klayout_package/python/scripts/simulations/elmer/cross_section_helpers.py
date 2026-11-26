@@ -285,7 +285,8 @@ def get_cross_section_capacitance_and_inductance(
             data = pd.read_csv(l_matrix_file, sep=r"\s+", header=None)
 
             # Use the matching names file for the selected data file.
-            names_file = Path(f"{l_matrix_file}.names")
+            names_file = Path(folder_path) / f"{l_matrix_file_name}.names"
+
             with open(names_file, encoding="utf-8") as names:
                 data.columns = [line.split("res: ")[1].strip() for line in names if "res:" in line]
 

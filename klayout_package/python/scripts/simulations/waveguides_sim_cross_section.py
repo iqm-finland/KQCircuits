@@ -29,6 +29,7 @@ from kqcircuits.simulations.export.simulation_export import (
     cross_combine,
 )
 from kqcircuits.simulations.export.elmer.elmer_export import export_elmer
+from kqcircuits.simulations.export.elmer.workflow import ElmerWorkflow
 from kqcircuits.simulations.export.elmer.elmer_solution import ElmerCrossSectionSolution
 from kqcircuits.simulations.export.cross_section.cross_section_export import (
     create_cross_sections_from_simulations,
@@ -88,18 +89,18 @@ if args.london_penetration_depth != 0.0:
         "london_pec": {"london_penetration_depth": args.london_penetration_depth},
     }
 
-workflow = {
-    "run_gmsh": True,
-    "run_gmsh_gui": True,
-    "run_elmergrid": True,
-    "run_elmer": True,
-    "run_paraview": True,  # this is visual view of the results which can be removed to speed up the process
-    "python_executable": "python",  # use 'kqclib' when using singularity image (you can also put a full path)
-    "elmer_n_processes": 1,
-    "elmer_n_threads": 1,
-    "gmsh_n_threads": 1,
-    "n_workers": -1,  # Run as many parallel simulations as there are cores available
-}
+workflow = ElmerWorkflow(
+    run_gmsh=True,
+    run_gmsh_gui=True,
+    run_elmergrid=True,
+    run_elmer=True,
+    run_paraview=True,  # this is visual view of the results which can be removed to speed up the process
+    python_executable="python",  # use 'kqclib' when using singularity image (you can also put a full path)
+    elmer_n_processes=1,
+    elmer_n_threads=1,
+    gmsh_n_threads=1,
+    n_workers=-1,  # Run as many parallel simulations as there are cores available
+)
 
 mesh_size = {"global_max": 100, "ma_layer": 1, "ms_layer": 1, "sa_layer": 1, "ma_layer&ms_layer": [0.5e-3, 0.5e-3, 0.2]}
 
@@ -125,7 +126,6 @@ cross_sections = create_cross_sections_from_simulations(
     magnification_order=3,  # Zoom to nanometers due to thin oxide layers
 )
 
-open_with_klayout_or_default_application(export_simulation_oas(cross_sections, path))
 visualise_cross_section_cut_on_original_layout(simulations, cuts)
 open_with_klayout_or_default_application(export_simulation_oas(simulations, path, file_prefix="cut_preview"))
 

@@ -27,12 +27,11 @@ from kqcircuits.pya_resolver import pya
 from kqcircuits.simulations.post_process import PostProcess
 from kqcircuits.simulations.single_element_simulation import get_single_element_sim_class
 from kqcircuits.simulations.export.ansys.ansys_export import export_ansys
-from kqcircuits.simulations.export.simulation_export import cross_sweep_simulation, export_simulation_oas
+from kqcircuits.simulations.export.simulation_export import cross_sweep_simulation
 
 from kqcircuits.util.export_helper import (
     create_or_empty_tmp_directory,
     get_active_or_new_layout,
-    open_with_klayout_or_default_application,
 )
 
 # Prepare output directory
@@ -101,6 +100,3 @@ if infinite in chip_distances:
 
 # Export Ansys files
 export_ansys(simulations, **export_parameters)
-
-# Write and open oas file
-open_with_klayout_or_default_application(export_simulation_oas(simulations, dir_path))

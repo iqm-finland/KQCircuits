@@ -23,7 +23,6 @@ import platform
 import sys
 import os
 import argparse
-from sys import argv
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple, Union
 
@@ -445,9 +444,6 @@ def open_with_klayout_or_default_application(filepath):
     Tries to open file with KLayout. If KLayout is not found, opens file with operating system's default application.
     Implementation supports Windows, macOS, and Linux.
     """
-    if argv[-1] == "-q":  # quiet mode, do not run viewer
-        return
-
     exe = klayout_executable_command()
     if not exe:
         logging.warning("KLayout executable not found.")

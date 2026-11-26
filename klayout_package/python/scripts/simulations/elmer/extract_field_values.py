@@ -48,7 +48,7 @@ from elmer_helpers import (
     get_electrostatics_solver,
 )
 from run_helpers import _run_elmer_solver
-from post_process_helpers import load_json
+from post_process_helpers import load_json, load_simulation_json
 
 
 def get_data_extraction_sif(
@@ -165,7 +165,7 @@ for tls_file in tls_files:
         logging.warning(f'Simulation definition file "{def_file}" not found')
         continue
 
-    json_data = load_json(def_file)
+    json_data = load_simulation_json(def_file)
     json_params = json_data["parameters"]
     tls_data = load_json(tls_file)
 

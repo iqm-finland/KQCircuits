@@ -26,11 +26,9 @@ from kqcircuits.util.parameters import Param, pdt
 from kqcircuits.util.export_helper import (
     create_or_empty_tmp_directory,
     get_active_or_new_layout,
-    open_with_klayout_or_default_application,
 )
 from kqcircuits.simulations.export.elmer.elmer_solution import ElmerEigenmodeSolution
 from kqcircuits.simulations.export.ansys.ansys_solution import AnsysEigenmodeSolution
-from kqcircuits.simulations.export.simulation_export import export_simulation_oas
 from kqcircuits.simulations.export.elmer.elmer_export import export_elmer
 from kqcircuits.simulations.export.ansys.ansys_export import export_ansys
 
@@ -177,6 +175,3 @@ if use_elmer:
     export_elmer(simulations, path=path, workflow=workflow)
 else:
     export_ansys(simulations, path=path, exit_after_run=False)
-
-# export and view oas
-open_with_klayout_or_default_application(export_simulation_oas(simulations, path))

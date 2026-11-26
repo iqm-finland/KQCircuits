@@ -22,6 +22,7 @@ from pathlib import Path
 
 from kqcircuits.elements.spiral_capacitor import SpiralCapacitor
 from kqcircuits.simulations.export.elmer.elmer_export import export_elmer
+from kqcircuits.simulations.export.elmer.workflow import ElmerWorkflow
 from kqcircuits.simulations.export.cross_section.epr_correction_export import get_epr_correction_simulations
 
 from kqcircuits.simulations.epr.spiral_capacitor import partition_regions, correction_cuts
@@ -31,11 +32,10 @@ from kqcircuits.simulations.post_process import PostProcess
 from kqcircuits.simulations.single_element_simulation import get_single_element_sim_class
 
 from kqcircuits.pya_resolver import pya
-from kqcircuits.simulations.export.simulation_export import export_simulation_oas, cross_combine
+from kqcircuits.simulations.export.simulation_export import cross_combine
 from kqcircuits.util.export_helper import (
     create_or_empty_tmp_directory,
     get_active_or_new_layout,
-    open_with_klayout_or_default_application,
 )
 
 use_xsection = True
@@ -89,16 +89,16 @@ simulations = cross_combine(
     ),
 )
 
-workflow = {
-    "run_gmsh_gui": False,
-    "run_elmergrid": True,
-    "run_elmer": True,
-    "run_paraview": False,
-    "python_executable": "python",
-    "gmsh_n_threads": -1,  #  Number of omp threads in gmsh
-    "elmer_n_processes": -1,  # Number of dependent processes (tasks) in elmer
-    "elmer_n_threads": 1,  # Number of omp threads per process in elmer
-}
+workflow = ElmerWorkflow(
+    run_gmsh_gui=False,
+    run_elmergrid=True,
+    run_elmer=True,
+    run_paraview=False,
+    python_executable="python",
+    gmsh_n_threads=-1,  #  Number of omp threads in gmsh
+    elmer_n_processes=-1,  # Number of dependent processes (tasks) in elmer
+    elmer_n_threads=1,  # Number of omp threads per process in elmer
+)
 
 # Export simulation files
 export_elmer(
@@ -122,8 +122,3 @@ if use_xsection:
         file_prefix="epr",
         post_process=post_process,
     )
-
-# Write and open oas file
-open_with_klayout_or_default_application(export_simulation_oas(simulations, dir_path))
-if use_xsection:
-    open_with_klayout_or_default_application(export_simulation_oas(correction_simulations, dir_path, "epr"))

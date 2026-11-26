@@ -25,16 +25,15 @@ import numpy as np
 from kqcircuits.qubits.concentric_transmon import ConcentricTransmon
 from kqcircuits.pya_resolver import pya
 from kqcircuits.simulations.export.elmer.elmer_export import export_elmer
+from kqcircuits.simulations.export.elmer.workflow import ElmerWorkflow
 from kqcircuits.simulations.export.elmer.mesh_size_helpers import refine_metal_edges
 from kqcircuits.simulations.export.simulation_export import (
     cross_sweep_simulation,
-    export_simulation_oas,
     sweep_simulation,
 )
 from kqcircuits.util.export_helper import (
     create_or_empty_tmp_directory,
     get_active_or_new_layout,
-    open_with_klayout_or_default_application,
 )
 from kqcircuits.simulations.single_element_simulation import get_single_element_sim_class
 
@@ -69,17 +68,17 @@ sim_parameters = {
 elmer_export_parameters = {
     "path": dir_path,
     "tool": "capacitance",
-    "workflow": {
-        "run_gmsh_gui": False,  # open gmsh gui after meshing
-        "run_elmergrid": True,
-        "run_elmer": True,
-        "run_paraview": False,  # opens results in ParaView after finishing
-        "n_workers": 1,  # workers for first-level parallelisation
-        "gmsh_n_threads": 4,  # -1 means all the physical cores
-        "elmer_n_processes": 4,  # processes for second-level parallelisation
-        "elmer_n_threads": 1,  # the number of omp threads per process
-        "python_executable": "python",  # use 'kqclib' when using singularity image (you can also put a full path)
-    },
+    "workflow": ElmerWorkflow(
+        run_gmsh_gui=False,  # open gmsh gui after meshing
+        run_elmergrid=True,
+        run_elmer=True,
+        run_paraview=False,  # opens results in ParaView after finishing
+        n_workers=1,  # workers for first-level parallelisation
+        gmsh_n_threads=4,  # -1 means all the physical cores
+        elmer_n_processes=4,  # processes for second-level parallelisation
+        elmer_n_threads=1,  # the number of omp threads per process
+        python_executable="python",  # use 'kqclib' when using singularity image (you can also put a full path)
+    ),
     "use_multigrid_solver": True,  # Multigrid solver in Elmer (default in KQCircuits), details in Elmer docs
     "linear_system_method": "gcr",
     "p_element_order": 2,  # Polynomial order of FEM basis functions, computationally more expensive but more accurate.
@@ -116,6 +115,3 @@ simulations += cross_sweep_simulation(
 
 # Export simulation files
 export_elmer(simulations, **elmer_export_parameters)
-
-# Write and open OAS file
-open_with_klayout_or_default_application(export_simulation_oas(simulations, dir_path))

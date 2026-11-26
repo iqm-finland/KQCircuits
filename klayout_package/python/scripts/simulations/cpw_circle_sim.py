@@ -26,8 +26,8 @@ from kqcircuits.elements.waveguide_coplanar_curved import WaveguideCoplanarCurve
 from kqcircuits.pya_resolver import pya
 from kqcircuits.simulations.export.ansys.ansys_export import export_ansys
 from kqcircuits.simulations.export.elmer.elmer_export import export_elmer
+from kqcircuits.simulations.export.elmer.workflow import ElmerWorkflow
 from kqcircuits.simulations.export.elmer.mesh_size_helpers import refine_metal_edges
-from kqcircuits.simulations.export.simulation_export import export_simulation_oas
 from kqcircuits.simulations.port import InternalPort
 from kqcircuits.simulations.post_process import PostProcess
 
@@ -35,7 +35,6 @@ from kqcircuits.simulations.simulation import Simulation
 from kqcircuits.util.export_helper import (
     create_or_empty_tmp_directory,
     get_active_or_new_layout,
-    open_with_klayout_or_default_application,
 )
 from kqcircuits.util.parameters import Param, pdt
 
@@ -87,15 +86,15 @@ if use_elmer:
         "tool": "capacitance",
     }
     mesh_size = refine_metal_edges(2.0)
-    workflow = {
-        "run_gmsh_gui": True,  # For GMSH: if true, the mesh is shown after it is done
-        "run_elmergrid": True,
-        "run_elmer": True,
-        "run_paraview": True,  # this is visual view of the results which can be removed to speed up the process
-        "gmsh_n_threads": -1,  # -1 means all the physical cores
-        "elmer_n_processes": -1,  # -1 means all the physical cores
-        "elmer_n_threads": 1,  # number of omp threads per process
-    }
+    workflow = ElmerWorkflow(
+        run_gmsh_gui=True,  # For GMSH: if true, the mesh is shown after it is done
+        run_elmergrid=True,
+        run_elmer=True,
+        run_paraview=True,  # this is visual view of the results which can be removed to speed up the process
+        gmsh_n_threads=-1,  # -1 means all the physical cores
+        elmer_n_processes=-1,  # -1 means all the physical cores
+        elmer_n_threads=1,  # number of omp threads per process
+    )
     export_elmer(
         simulations,
         **export_parameters,
@@ -113,6 +112,3 @@ else:
         "minimum_passes": 15,
     }
     export_ansys(simulations, **export_parameters)
-
-# Write and open oas file
-open_with_klayout_or_default_application(export_simulation_oas(simulations, dir_path))

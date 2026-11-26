@@ -20,13 +20,11 @@ import sys
 import logging
 
 from kqcircuits.pya_resolver import pya
-from kqcircuits.simulations.export.simulation_export import export_simulation_oas
 from kqcircuits.simulations.export.ansys.ansys_export import export_ansys
 from kqcircuits.simulations.waveguides_sim import WaveGuidesSim
 from kqcircuits.util.export_helper import (
     create_or_empty_tmp_directory,
     get_active_or_new_layout,
-    open_with_klayout_or_default_application,
 )
 
 # This is a test case for initial mesh refinement in Ansys
@@ -72,8 +70,5 @@ logging.basicConfig(level=logging.WARN, stream=sys.stdout)
 layout = get_active_or_new_layout()
 
 simulations = [SimClass(layout, **sim_parameters)]
-
-# Create simulation
-open_with_klayout_or_default_application(export_simulation_oas(simulations, path))
 
 export_ansys(simulations, **export_parameters_ansys)

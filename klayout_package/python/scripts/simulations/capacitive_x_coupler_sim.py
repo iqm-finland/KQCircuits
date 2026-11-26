@@ -24,15 +24,14 @@ from pathlib import Path
 from kqcircuits.elements.capacitive_x_coupler import CapacitiveXCoupler
 from kqcircuits.pya_resolver import pya
 from kqcircuits.simulations.export.elmer.mesh_size_helpers import refine_metal_edges
-from kqcircuits.simulations.export.simulation_export import export_simulation_oas
 from kqcircuits.simulations.export.elmer.elmer_export import export_elmer
+from kqcircuits.simulations.export.elmer.workflow import ElmerWorkflow
 from kqcircuits.simulations.export.ansys.ansys_export import export_ansys
 from kqcircuits.simulations.post_process import PostProcess
 from kqcircuits.simulations.single_element_simulation import get_single_element_sim_class
 from kqcircuits.util.export_helper import (
     create_or_empty_tmp_directory,
     get_active_or_new_layout,
-    open_with_klayout_or_default_application,
 )
 
 import numpy as np
@@ -88,31 +87,31 @@ if use_elmer:
         }
 
     # fmt: off
-    workflow = {
-        'run_gmsh_gui': not quiet,  # For GMSH: if true, the mesh is shown after it is done
+    workflow = ElmerWorkflow(
+        run_gmsh_gui=not quiet,  # For GMSH: if true, the mesh is shown after it is done
                                # (for large meshes this can take a long time)
-        'run_elmergrid': True,
-        'run_elmer': True,
-        'run_paraview': not quiet,  # this is visual view of the results
+        run_elmergrid=True,
+        run_elmer=True,
+        run_paraview=not quiet,  # this is visual view of the results
                                # which can be removed to speed up the process
-        'python_executable': 'python', # use 'kqclib' when using singularity
+        python_executable='python', # use 'kqclib' when using singularity
                                        # image (you can also put a full path)
-        'gmsh_n_threads': gmsh_n_threads,  # <---------- This defines the number of processes in the
+        gmsh_n_threads=gmsh_n_threads,  # <---------- This defines the number of processes in the
                                #             second level of parallelization. -1 uses all
                                #             the physical cores (based on the machine which
                                #             was used to prepare the simulation).
-        'elmer_n_processes': elmer_n_processes,  # <------ This defines the number of
+        elmer_n_processes=elmer_n_processes,  # <------ This defines the number of
                                                  #         processes in the second level
                                                  #         of parallelization. -1 uses all
                                                  #         the physical cores (based on
                                                  #         the machine which was used to
                                                  #         prepare the simulation)
-        'elmer_n_threads': elmer_n_threads,  # <------ This defines the number of omp threads per process
-        'n_workers': elmer_n_workers, # <--------- This defines the number of
+        elmer_n_threads=elmer_n_threads,  # <------ This defines the number of omp threads per process
+        n_workers=elmer_n_workers, # <--------- This defines the number of
                                       #            parallel independent processes.
                                       #            Setting this larger than 1 activates
                                       #            the use of the simple workload manager.
-    }
+    )
     if use_sbatch:
         # if simulation is run in a HPC system, sbatch_parameters can be given here
         # The values given here are all per simulation (except n_workers)
@@ -121,22 +120,24 @@ if use_elmer:
         # If a job submission fails with "sbatch: error: Batch job submission failed: "it is most probably
         # due to reserving too much memory per node or exceeding partitions time limit.
         # You might need to check the remote for the limits and adjust these settings to fit the restrictions
-        workflow['sbatch_parameters'] = {
-            '--account':'project_0',    # <-- Remote account for billing
-            '--partition':'test',       # <-- Slurm partition used, options depend on the remote
-            'n_workers': 5,             # <-- Number of parallel simulations, the total amount of resources requested
-                                        #     is `n_workers` times the definitions below for single simulation
-            'max_threads_per_node': 40, # <-- Max number of tasks allowed on a node. dependent on the used remote host
-                                        #     Automatically divides the tasks to as few nodes as possible
-            'elmer_n_processes':10,     # <-- Number of tasks per simulation
-            'elmer_n_threads':1,        # <-- Number of threads per task
-            'elmer_mem':'32G',          # <-- Amount of memory per simulation
-            'elmer_time':'00:10:00',    # <-- Maximum time per simulation
+        workflow = workflow.updated(
+            sbatch_parameters={
+                '--account':'project_0',    # <-- Remote account for billing
+                '--partition':'test',       # <-- Slurm partition used, options depend on the remote
+                'n_workers': 5,             # <- Number of parallel simulations, the total amount of resources requested
+                                            #     is `n_workers` times the definitions below for single simulation
+                'max_threads_per_node': 40, # <-- Max number of tasks allowed on a node. dependent on the used remote
+                                            #     host. Automatically divides the tasks to as few nodes as possible
+                'elmer_n_processes':10,     # <-- Number of tasks per simulation
+                'elmer_n_threads':1,        # <-- Number of threads per task
+                'elmer_mem':'32G',          # <-- Amount of memory per simulation
+                'elmer_time':'00:10:00',    # <-- Maximum time per simulation
 
-            'gmsh_n_threads':10,        # <-- Threads per simulation
-            'gmsh_mem':'32G',           # <-- Allocated memory per simulation
-            'gmsh_time':'00:10:00',     # <-- Maximum time per simulation
-        }
+                'gmsh_n_threads':10,        # <-- Threads per simulation
+                'gmsh_mem':'32G',           # <-- Allocated memory per simulation
+                'gmsh_time':'00:10:00',     # <-- Maximum time per simulation
+            },
+        )
     # fmt: on
 
 else:
@@ -171,7 +172,6 @@ layout = get_active_or_new_layout()
 simulations = [SimClass(layout, **sim_parameters)]
 
 # Create simulation
-open_with_klayout_or_default_application(export_simulation_oas(simulations, path))
 
 if use_elmer:
     export_elmer(simulations, **export_parameters_elmer, mesh_size=refine_metal_edges(2.0), workflow=workflow)

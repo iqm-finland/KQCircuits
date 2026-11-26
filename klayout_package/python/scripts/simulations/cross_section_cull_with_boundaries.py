@@ -24,6 +24,7 @@ from pathlib import Path
 from kqcircuits.pya_resolver import pya
 from kqcircuits.simulations.export.simulation_export import export_simulation_oas
 from kqcircuits.simulations.export.elmer.elmer_export import export_elmer
+from kqcircuits.simulations.export.elmer.workflow import ElmerWorkflow
 from kqcircuits.simulations.export.cross_section.cross_section_export import (
     create_cross_sections_from_simulations,
     visualise_cross_section_cut_on_original_layout,
@@ -82,16 +83,16 @@ sim_parameters = {
 
 boundary_conditions = {"xmin": {"potential": 0}, "ymax": {"potential": 0}}
 
-workflow = {
-    "run_gmsh": True,
-    "run_gmsh_gui": True,
-    "run_elmergrid": True,
-    "run_elmer": True,
-    "run_paraview": True,  # this is visual view of the results which can be removed to speed up the process
-    "python_executable": "python",  # use 'kqclib' when using singularity image (you can also put a full path)
-    "elmer_n_processes": -1,  # -1 means all the physical cores
-    "elmer_n_threads": 1,  # number of omp threads
-}
+workflow = ElmerWorkflow(
+    run_gmsh=True,
+    run_gmsh_gui=True,
+    run_elmergrid=True,
+    run_elmer=True,
+    run_paraview=True,  # this is visual view of the results which can be removed to speed up the process
+    python_executable="python",  # use 'kqclib' when using singularity image (you can also put a full path)
+    elmer_n_processes=-1,  # -1 means all the physical cores
+    elmer_n_threads=1,  # number of omp threads
+)
 
 mesh_size = {
     "vacuum": 100,
@@ -128,7 +129,6 @@ cross_sections = create_cross_sections_from_simulations(
         else (-3, 3)
     ),
 )
-open_with_klayout_or_default_application(export_simulation_oas(cross_sections, path))
 visualise_cross_section_cut_on_original_layout(simulations, cuts)
 open_with_klayout_or_default_application(export_simulation_oas(simulations, path, file_prefix="cut_preview"))
 export_elmer(

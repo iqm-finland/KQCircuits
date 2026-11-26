@@ -20,13 +20,13 @@
 from pathlib import Path
 from kqcircuits.pya_resolver import pya
 from kqcircuits.simulations.export.elmer.elmer_export import export_elmer
+from kqcircuits.simulations.export.elmer.workflow import ElmerWorkflow
 from kqcircuits.simulations.export.ansys.ansys_export import export_ansys
 from kqcircuits.simulations.export.elmer.mesh_size_helpers import refine_metal_edges
-from kqcircuits.simulations.export.simulation_export import export_simulation_oas
 from kqcircuits.simulations.single_xmons_full_chip_sim import SingleXmonsFullChipSim
 from kqcircuits.simulations.export.elmer.elmer_solution import ElmerVectorHelmholtzSolution
 from kqcircuits.simulations.export.ansys.ansys_solution import AnsysHfssSolution
-from kqcircuits.util.export_helper import create_or_empty_tmp_directory, open_with_klayout_or_default_application
+from kqcircuits.util.export_helper import create_or_empty_tmp_directory
 
 use_elmer = True
 use_sbatch = False
@@ -63,32 +63,34 @@ if use_elmer:
         use_multigrid_solver=False,
     )
 
-    workflow = {
-        "run_gmsh_gui": False,
-        "run_elmergrid": True,
-        "run_elmer": True,
-        "run_paraview": False,
-        "python_executable": "python",
-        "gmsh_n_threads": -1,  #  Number of omp threads in gmsh
-        "elmer_n_processes": -1,  # Number of dependent processes (tasks) in elmer
-        "elmer_n_threads": 1,  # Number of omp threads per process in elmer
-    }
+    workflow = ElmerWorkflow(
+        run_gmsh_gui=False,
+        run_elmergrid=True,
+        run_elmer=True,
+        run_paraview=False,
+        python_executable="python",
+        gmsh_n_threads=-1,  #  Number of omp threads in gmsh
+        elmer_n_processes=-1,  # Number of dependent processes (tasks) in elmer
+        elmer_n_threads=1,  # Number of omp threads per process in elmer
+    )
     if use_sbatch:
         # if  simulation is run in a HPC system with SLURM, the settings can be given here
         # See hanger_resonator_sim.py for explanation of each option
-        workflow["sbatch_parameters"] = {
-            "--account": "project_0",
-            "--partition": "test",
-            "n_workers": 1,
-            "max_threads_per_node": 40,
-            "elmer_n_processes": 20,
-            "elmer_n_threads": 1,
-            "elmer_mem": "64G",
-            "elmer_time": "00:30:00",
-            "gmsh_n_threads": 20,
-            "gmsh_mem": "64G",
-            "gmsh_time": "00:30:00",
-        }
+        workflow = workflow.updated(
+            sbatch_parameters={
+                "--account": "project_0",
+                "--partition": "test",
+                "n_workers": 1,
+                "max_threads_per_node": 40,
+                "elmer_n_processes": 20,
+                "elmer_n_threads": 1,
+                "elmer_mem": "64G",
+                "elmer_time": "00:30:00",
+                "gmsh_n_threads": 20,
+                "gmsh_mem": "64G",
+                "gmsh_time": "00:30:00",
+            },
+        )
 
 else:
     solution = AnsysHfssSolution(
@@ -103,9 +105,6 @@ else:
 
 # Create simulation
 simulations = [(SimClass(pya.Layout(), **sim_parameters), solution)]
-
-# Write and open oas file
-open_with_klayout_or_default_application(export_simulation_oas(simulations, dir_path))
 
 
 if use_elmer:

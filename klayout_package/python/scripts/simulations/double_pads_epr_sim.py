@@ -25,13 +25,12 @@ from kqcircuits.pya_resolver import pya
 from kqcircuits.simulations.epr.double_pads import partition_regions, correction_cuts
 from kqcircuits.simulations.export.ansys.ansys_export import export_ansys
 from kqcircuits.simulations.export.elmer.elmer_export import export_elmer
-from kqcircuits.simulations.export.simulation_export import export_simulation_oas
+from kqcircuits.simulations.export.elmer.workflow import ElmerWorkflow
 from kqcircuits.simulations.post_process import PostProcess
 from kqcircuits.simulations.single_element_simulation import get_single_element_sim_class
 from kqcircuits.util.export_helper import (
     create_or_empty_tmp_directory,
     get_active_or_new_layout,
-    open_with_klayout_or_default_application,
 )
 from kqcircuits.simulations.export.cross_section.epr_correction_export import get_epr_correction_simulations
 from kqcircuits.simulations.export.ansys.ansys_solution import AnsysEigenmodeSolution
@@ -166,7 +165,7 @@ else:  # use Elmer
     export_elmer(
         simulations,
         path=dir_path,
-        workflow={"elmer_n_processes": -1, "gmsh_n_threads": -1},
+        workflow=ElmerWorkflow(elmer_n_processes=-1, gmsh_n_threads=-1),
         post_process=PostProcess("epr", command=None, folder=""),
     )
 
@@ -176,7 +175,3 @@ export_elmer(
     file_prefix="epr",
     post_process=post_process,
 )
-
-# Write and open oas file
-open_with_klayout_or_default_application(export_simulation_oas(simulations, dir_path))
-open_with_klayout_or_default_application(export_simulation_oas(correction_simulations, dir_path, "epr"))

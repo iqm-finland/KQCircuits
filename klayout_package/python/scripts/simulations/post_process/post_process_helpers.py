@@ -17,12 +17,24 @@
 # and organizations (meetiqm.com/iqm-organization-contributor-license-agreement).
 import csv
 import json
+from pathlib import Path
 
 
 def load_json(filename):
     """Helper function to load the contents of a json file `filename`"""
     with open(filename, "r", encoding="utf-8") as f:
         return json.load(f)
+
+
+def load_simulation_json(filename):
+    """Loads the simulation json `filename` and adds the workflow from the file named in its ``"workflow_file"`` key
+    (default ``workflow.json``) in the same folder as the key ``"workflow"``. Falls back to the ``"workflow"`` key
+    of the file itself for older exports."""
+    data = load_json(filename)
+    workflow_file = Path(filename).parent / data.get("workflow_file", "workflow.json")
+    if workflow_file.exists():
+        data["workflow"] = load_json(workflow_file)
+    return data
 
 
 def find_varied_parameters(json_files):

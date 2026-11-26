@@ -24,6 +24,7 @@ import argparse
 from interpolating_frequency_sweep import interpolating_frequency_sweep
 from gmsh_helpers import produce_mesh
 from elmer_helpers import produce_sif_files, write_project_results_json, get_energy_integrals
+from post_process_helpers import load_simulation_json
 from run_helpers import run_elmer_grid, run_elmer_solver, run_paraview, write_simulation_machine_versions_file
 from cross_section_helpers import (
     produce_cross_section_mesh,
@@ -77,8 +78,7 @@ path = Path(json_filename).parent
 name = Path(Path(json_filename).stem)
 
 # Open json file
-with open(json_filename, encoding="utf-8") as f:
-    json_data = json.load(f)
+json_data = load_simulation_json(json_filename)
 workflow = json_data["workflow"]
 
 if args.write_project_results:

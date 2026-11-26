@@ -24,6 +24,7 @@ from kqcircuits.pya_resolver import pya
 from kqcircuits.elements.launcher import Launcher
 from kqcircuits.qubits.swissmon import Swissmon
 from kqcircuits.simulations.port import EdgePort, InternalPort
+from kqcircuits.simulations.export.elmer.workflow import ElmerWorkflow
 from kqcircuits.simulations.export.elmer.gui_layout_export import (
     collect_ports,
     simulation_box,
@@ -206,7 +207,7 @@ def test_export_on_copied_layout_keeps_qubit_internal_port(tmp_path):
     copy_layout.assign(layout)
     copy_top = [cell for cell in copy_layout.top_cells() if cell.name == top.name][0]
 
-    no_run = {"run_gmsh_gui": False, "run_elmergrid": False, "run_elmer": False, "run_paraview": False}
+    no_run = ElmerWorkflow(run_gmsh_gui=False, run_elmergrid=False, run_elmer=False, run_paraview=False)
     out_dir = tmp_path / "sim"
     export_open_layout_to_elmer(copy_top, out_dir, name="sim", workflow=no_run)
 

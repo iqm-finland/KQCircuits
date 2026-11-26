@@ -25,7 +25,6 @@ from kqcircuits.pya_resolver import pya
 from kqcircuits.simulations.export.ansys.ansys_export import export_ansys
 from kqcircuits.simulations.export.ansys.ansys_solution import AnsysHfssSolution
 from kqcircuits.simulations.export.simulation_export import (
-    export_simulation_oas,
     sweep_simulation,
     sweep_solution,
     cross_combine,
@@ -36,7 +35,6 @@ from kqcircuits.simulations.simulation import Simulation
 from kqcircuits.util.export_helper import (
     create_or_empty_tmp_directory,
     get_active_or_new_layout,
-    open_with_klayout_or_default_application,
 )
 
 
@@ -109,6 +107,3 @@ export_ansys(simulations, **export_parameters)
 # Alternatively, sweep only simulation parameters
 # simulations = sweep_simulation(layout, SimClass, sim_parameters, {"a": [2, 10]})
 # export_ansys(simulations, **sol_parameters, **export_parameters)
-
-# Write and open oas file
-open_with_klayout_or_default_application(export_simulation_oas(simulations, dir_path))

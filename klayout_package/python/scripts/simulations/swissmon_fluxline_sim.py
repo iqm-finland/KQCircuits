@@ -29,11 +29,9 @@ from kqcircuits.util.parameters import add_parameters_from, Param, pdt
 
 from kqcircuits.pya_resolver import pya
 from kqcircuits.simulations.export.ansys.ansys_export import export_ansys
-from kqcircuits.simulations.export.simulation_export import export_simulation_oas
 from kqcircuits.util.export_helper import (
     create_or_empty_tmp_directory,
     get_active_or_new_layout,
-    open_with_klayout_or_default_application,
 )
 
 
@@ -97,6 +95,3 @@ simulations = [
 
 # Export simulation files
 export_ansys(simulations, path=dir_path, exit_after_run=True, post_process=PostProcess("calculate_q_from_s.py"))
-
-# Write and open oas file
-open_with_klayout_or_default_application(export_simulation_oas(simulations, dir_path))

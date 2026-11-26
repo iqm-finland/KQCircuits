@@ -25,7 +25,7 @@ import re
 import os
 import logging
 from pathlib import Path
-from post_process_helpers import find_varied_parameters, tabulate_into_csv, load_json
+from post_process_helpers import find_varied_parameters, tabulate_into_csv, load_json, load_simulation_json
 
 
 def _load_elmer_runtimes(path: Path, name: str, elmer_n_processes: int) -> dict:
@@ -94,7 +94,7 @@ def _load_gmsh_data(path: Path, mesh_name: str) -> dict:
 
 def _load_workflow_data(definition_file: Path) -> dict:
     """Load relevant parts of workflow dict"""
-    json_data = load_json(definition_file)
+    json_data = load_simulation_json(definition_file)
     workflow = json_data.get("workflow", {})
     workflow = workflow["sbatch_parameters"] if "sbatch_parameters" in workflow else workflow
     return {key: workflow[key] for key in ("elmer_n_processes", "elmer_n_threads", "gmsh_n_threads")}

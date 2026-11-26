@@ -28,14 +28,13 @@ from kqcircuits.elements.tsvs.tsv_standard import TsvStandard
 from kqcircuits.pya_resolver import pya
 from kqcircuits.simulations.export.ansys.ansys_export import export_ansys
 from kqcircuits.simulations.export.elmer.elmer_export import export_elmer
+from kqcircuits.simulations.export.elmer.workflow import ElmerWorkflow
 from kqcircuits.simulations.export.elmer.mesh_size_helpers import refine_metal_edges
-from kqcircuits.simulations.export.simulation_export import export_simulation_oas
 
 from kqcircuits.simulations.simulation import Simulation
 from kqcircuits.util.export_helper import (
     create_or_empty_tmp_directory,
     get_active_or_new_layout,
-    open_with_klayout_or_default_application,
 )
 from kqcircuits.util.parameters import Param, pdt
 
@@ -254,9 +253,6 @@ elif export_tool == "elmer":
     export_elmer(
         simulations,
         path=dir_path,
-        workflow={"run_gmsh_gui": True},
+        workflow=ElmerWorkflow(run_gmsh_gui=True),
         mesh_size=refine_metal_edges(10.0),
     )
-
-# Write and open oas file
-open_with_klayout_or_default_application(export_simulation_oas(simulations, dir_path))

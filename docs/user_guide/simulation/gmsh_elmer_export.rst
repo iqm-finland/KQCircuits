@@ -62,6 +62,18 @@ capacitance matrix), and visualizes the results using Paraview.
 `simulation.sh` is a shell script for running all simulations at once.
 The simulations are executed by running the `.sh` file in the output folder (here `waveguides_sim_elmer`).
 
+`workflow.json` contains the ``ElmerWorkflow`` parameters, which are shared by all simulations. The run scripts read
+the run settings from it, so they can be changed by editing this file after the export. The shell scripts are generated
+at export time, so for example the Slurm settings in them are not affected by the edits. Exports without
+`workflow.json` can still be run, the workflow is then read from the simulation `.json` files. If an export uses a
+``file_prefix`` other than the default ``simulation``, the file is named ``<file_prefix>_workflow.json``, so that
+several exports into the same folder keep their own workflows. Each simulation `.json` has the key ``workflow_file``
+that tells which workflow file it uses.
+
+By default the simulation geometries are opened in the KLayout GUI right after the export. This can be disabled by
+setting ``run_klayout_gui=False`` in ``ElmerWorkflow``, or by running the simulation script with the ``-q`` option.
+For Ansys exports the same option is given directly as an argument of ``export_ansys``.
+
 Parallelization
 ***************
 
@@ -70,14 +82,14 @@ Parallelization of the FEM computations has three levels:
      do not need to communicate to other processes. This level of parallelism can be used with parameter sweeps
      where multiple Elmer simulations are needed. If the varied parameter does not affect meshing i.e. frequency
      or material parameters, the meshes will be only generated once for all simulations in the sweep.
-     Number of parallel processes on this level can be controlled by setting ``n_workers`` in ``workflow``.
+     Number of parallel processes on this level can be controlled by setting ``n_workers`` in ``ElmerWorkflow``.
   2. dependent processes that are computing the same simulation and need to communicate
      with the others doing the same thing. This level of parallelism is handled by MPI.
      Number of dependent processes per independent process or simulation can be controlled
-     by setting ``elmer_n_processes`` in ``workflow``.
+     by setting ``elmer_n_processes`` in ``ElmerWorkflow``.
   3. thread-level parallelism where multiple threads or cores are used per each dependent process.
      This is implemented using OpenMP. The number of threads per process can be controlled by
-     setting ``elmer_n_threads`` in ``workflow``. It is usually also most efficient to prefer MPI processes than threads.
+     setting ``elmer_n_threads`` in ``ElmerWorkflow``. It is usually also most efficient to prefer MPI processes than threads.
      However, when the mesh is small, it may be beneficial to increase the use of threads.
 
 Image below is a representation of these levels and their relationship:
@@ -88,7 +100,7 @@ Image below is a representation of these levels and their relationship:
 The total number of threads running in parallel will then be ``n_workers*elmer_n_processes*elmer_n_threads`` .
 Requesting more computing resources than available might lead to poor performance.
 
-If the parallelization settings are not explicitly stated in ``workflow``, the simulations are run sequentially. If the any
+If the parallelization settings are not explicitly stated in ``ElmerWorkflow``, the simulations are run sequentially. If the any
 of the numbers are set to ``-1``, then as many processes/threads are used as available on the machine. For example in
 `waveguides_sim_compare.py` defining the following will use two parallel workers for independent computation, with the number of
 dependent processes automatically chosen. If there are 10 threads available on the computer then ``elmer_n_processes`` will be set
@@ -96,43 +108,43 @@ automatically to ``floor( 10 / n_workers)`` = 5.
 
 .. code-block:: python
 
-    workflow = {
-        'run_gmsh_gui': True,    # <-------- For GMSH: if true, the mesh is shown after it is done, for large
-                                 #           meshes this can take a long time
-        'run_elmergrid': True,   # <-------- Run ElmerGrid to process the meshes to Elmer supported format
-        'run_elmer': True,       # <-------- Run Elmer
-        'run_paraview': True,    # <-------- Open visual view of the results. Can be set to False to speed up the process
-        'python_executable': 'python', # <-- Can be used to choose alternative python executable. For example this could
-                                       #     point to the singularity image via the symbolic link ``kqclib`` or full path
-        'n_workers': 2, # <----------------- This defines the number of parallel independent processes. Can be used
+    workflow = ElmerWorkflow(
+        run_gmsh_gui=True,    # <-------- For GMSH: if true, the mesh is shown after it is done, for large
+                              #           meshes this can take a long time
+        run_elmergrid=True,   # <-------- Run ElmerGrid to process the meshes to Elmer supported format
+        run_elmer=True,       # <-------- Run Elmer
+        run_paraview=True,    # <-------- Open visual view of the results. Can be set to False to speed up the process
+        python_executable='python', # <-- Can be used to choose alternative python executable. For example this could
+                                    #     point to the singularity image via the symbolic link ``kqclib`` or full path
+        n_workers=2, # <------------------- This defines the number of parallel independent processes. Can be used
                         #                    To parallelize different simulations in a parameter sweep.
                         #                    Setting this larger than 1 activates the use of the simple workload manager.
-        'elmer_n_processes': -1,   # <------ This defines the number of
+        elmer_n_processes=-1,   # <------ This defines the number of
                                    #         processes in the second level
                                    #         of parallelization. -1 uses all
                                    #         the physical cores (based on
                                    #         the machine which was used to
                                    #         prepare the simulation)
-        'elmer_n_threads': 1,  # <---------- This defines the number of omp threads per process
-        'gmsh_n_threads': -1,  # <---------- This defines the number of processes in the
-                               #             second level of parallelization. -1 uses all
-                               #             the physical cores (based on the machine which
-                               #             was used to prepare the simulation).
-    }
+        elmer_n_threads=1,  # <---------- This defines the number of omp threads per process
+        gmsh_n_threads=-1,  # <---------- This defines the number of processes in the
+                            #             second level of parallelization. -1 uses all
+                            #             the physical cores (based on the machine which
+                            #             was used to prepare the simulation).
+    )
 
 Additionally, Slurm is supported for cluster computing (also available for desktop computers with Linux/BSD operating systems). Slurm can be used by
-defining ``workflow['sbatch_parameters']`` in the export script. An example can be found in ``waveguides_sim_compare.py``
+defining ``sbatch_parameters`` of the ``ElmerWorkflow`` in the export script. An example can be found in ``waveguides_sim_compare.py``
 
 When using Slurm the simulation is run in 2 parts as Gmsh benefits from using multiple threads while Elmer benefits from using multiple processes.
 
 1. "Gmsh" part, also contains ElmerGrid calls and writing Elmer sifs. Only multithreading with single task and node
 2. "Elmer" part. Runs ElmerSolver with any requested resources. Also runs writing the results and project version with single thread
 
-Instead of forwarding the settings directly to ``sbatch`` command from ``workflow[sbatch_parameters]``, the following custom options are used:
+Instead of forwarding the settings directly to ``sbatch`` command from ``workflow.sbatch_parameters``, the following custom options are used:
 
 .. code-block:: python
 
-    workflow['sbatch_parameters'] = {
+    workflow = workflow.updated(sbatch_parameters={
         'n_workers': 2,             # <-- Number of parallel simulations, the total amount of resources requested
                                     #     is `n_workers` times the definitions below for single simulation
         'max_threads_per_node': 20, # <-- Max number of tasks allowed on a node. dependent on the used remote host
@@ -148,19 +160,19 @@ Instead of forwarding the settings directly to ``sbatch`` command from ``workflo
 
         'env_setup_cmds': ["module load elmer"] # <- Optional commands which can be used to setup the environment on the remote platform.
                                                 #     An alternative is to add the commands to the remote profile file (e.g. `~/.bashrc`)
-    }
+    })
 
 Additionally the account and partition info must be given:
 
 .. code-block:: python
 
-    workflow['sbatch_parameters'] = {
+    workflow = workflow.updated(sbatch_parameters={
         '--account':'project_0',    # <-- Remote account for billing
         '--partition':'test',       # <-- Slurm partition used, options depend on the remote
-    }
+    })
 
 The account can alternatively be set with an environment variable ``KQC_REMOTE_ACCOUNT``. All other keys in
-``workflow['sbatch_parameters']`` starting with ``--`` are used directly in both parts of the simulation.
+``workflow.sbatch_parameters`` starting with ``--`` are used directly in both parts of the simulation.
 However, note that the custom parameters might overwrite these. Keys without ``--``, which are none of the above are ignored.
 
 By running ``RES=$(sbatch ./simulation_meshes.sh) && sbatch -d afterok:${RES##* } ./simulation.sh``, the tasks will be sent to
@@ -175,9 +187,9 @@ Gmsh can also be parallelized using OpenMP:
 
 .. code-block:: python
 
-    workflow = {
-        'gmsh_n_threads': -1,  # <---------- This defines the number of processes in the
-                               #             second level of parallelization
-                               #             -1 uses all the physical cores (based on the machine
-                               #             which was used to prepare the simulation)
-    }
+    workflow = ElmerWorkflow(
+        gmsh_n_threads=-1,  # <---------- This defines the number of processes in the
+                            #             second level of parallelization
+                            #             -1 uses all the physical cores (based on the machine
+                            #             which was used to prepare the simulation)
+    )

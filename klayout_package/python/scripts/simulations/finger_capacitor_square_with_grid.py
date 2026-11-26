@@ -23,8 +23,8 @@ from pathlib import Path
 from kqcircuits.pya_resolver import pya
 from kqcircuits.simulations.export.ansys.ansys_export import export_ansys
 from kqcircuits.simulations.export.elmer.elmer_export import export_elmer
+from kqcircuits.simulations.export.elmer.workflow import ElmerWorkflow
 from kqcircuits.simulations.export.elmer.mesh_size_helpers import refine_metal_edges
-from kqcircuits.simulations.export.simulation_export import export_simulation_oas
 
 from kqcircuits.elements.finger_capacitor_square import FingerCapacitorSquare
 from kqcircuits.simulations.post_process import PostProcess
@@ -32,7 +32,6 @@ from kqcircuits.simulations.single_element_simulation import get_single_element_
 from kqcircuits.util.export_helper import (
     create_or_empty_tmp_directory,
     get_active_or_new_layout,
-    open_with_klayout_or_default_application,
 )
 
 SimClass = get_single_element_sim_class(FingerCapacitorSquare)
@@ -82,13 +81,13 @@ if use_elmer:
         "tool": "capacitance",
     }
 
-    workflow = {
-        "run_gmsh_gui": True,  # For GMSH: if true, the mesh is shown after it is done
+    workflow = ElmerWorkflow(
+        run_gmsh_gui=True,  # For GMSH: if true, the mesh is shown after it is done
         # (for large meshes this can take a long time)
-        "run_elmergrid": True,
-        "run_elmer": True,
-        "run_paraview": True,  # this is visual view of the results which can be removed to speed up the process
-    }
+        run_elmergrid=True,
+        run_elmer=True,
+        run_paraview=True,  # this is visual view of the results which can be removed to speed up the process
+    )
 else:
     export_parameters_ansys = {
         "path": path,
@@ -106,10 +105,6 @@ layout = get_active_or_new_layout()
 
 sim_param_list = [sim_parameters]
 simulations = [SimClass(layout, **param) for param in sim_param_list]
-
-# Export Ansys files
-# Write and open oas file
-open_with_klayout_or_default_application(export_simulation_oas(simulations, path))
 
 if use_elmer:
     export_elmer(simulations, **export_parameters_elmer, mesh_size=mesh_size, workflow=workflow)

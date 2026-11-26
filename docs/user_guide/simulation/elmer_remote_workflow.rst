@@ -20,7 +20,7 @@ Setup:
        You can directory choose the remote directory by specifying ``--singularity-remote-path SINGULARITY_PATH``.
        By default uses ``user@host:~/KQCircuits/singularity``. 
 3. Add ``user@host:SINGULARITY_PATH/bin`` to the PATH on your bash profile on remote
-4. When running simulations, make sure the export script has ``workflow['sbatch_parameter']`` defined and the account field is 
+4. When running simulations, make sure the export script has ``sbatch_parameters`` in the ``ElmerWorkflow`` defined and the account field is 
    modified to have correct project. The account can be also set in a local environment variable ``KQC_REMOTE_ACCOUNT`` such that 
    it is not needed separately in each export script
 
