@@ -20,7 +20,8 @@
 
 A straight CPW between two edge ports carries
   * a 10 Ohm series resistor cut into the centre conductor, current along +x, and
-  * a 1 kOhm || 100 fF shunt from the centre conductor to the upper ground, current along +y.
+  * a 1 kOhm || 100 fF shunt across the upper gap, current along +y, between small metal extensions of the centre
+    conductor and the ground (a 4 um x 5.8 um sheet).
 Only ports 1 and 2 appear in the S-matrix; the two elements are boundaries.
 """
 
@@ -61,13 +62,22 @@ class LumpedRlcSim(Simulation):
                 etch_width=self.a,
             )
         )
-        # Shunt element: from the centre conductor's upper edge to the ground across the upper gap. The sheet spans
-        # the metal edges at these points, i.e. the gap along the whole waveguide.
+        # Shunt element: across the upper gap between two small metal extensions, one on the centre conductor and one
+        # on the ground, each shunt_width wide and shunt_extension long. The sheet spans their facing edges, so it is a
+        # shunt_width x (b - 2 * shunt_extension) rectangle.
+        shunt_width, shunt_extension = 4.0, 0.1
+        y_signal, y_ground = y + self.a / 2, y + self.a / 2 + self.b
+        extensions = pya.Region()
+        for y1, y2 in [(y_signal, y_signal + shunt_extension), (y_ground - shunt_extension, y_ground)]:
+            extensions.insert(
+                pya.DBox(x_shunt - shunt_width / 2, y1, x_shunt + shunt_width / 2, y2).to_itype(self.layout.dbu)
+            )
+        self.cell.shapes(self.get_layer("base_metal_addition")).insert(extensions)
         self.lumped_elements.append(
             LumpedElement(
                 "Shunt",
-                pya.DPoint(x_shunt, y + self.a / 2),  # +y: from the centre conductor to ground
-                pya.DPoint(x_shunt, y + self.a / 2 + self.b),
+                pya.DPoint(x_shunt, y_signal + shunt_extension),  # +y: from the centre conductor to ground
+                pya.DPoint(x_shunt, y_ground - shunt_extension),
                 resistance=1e3,
                 capacitance=100e-15,
                 rlc_type="Parallel",
