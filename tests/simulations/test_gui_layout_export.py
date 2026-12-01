@@ -207,7 +207,9 @@ def test_export_on_copied_layout_keeps_qubit_internal_port(tmp_path):
     copy_layout.assign(layout)
     copy_top = [cell for cell in copy_layout.top_cells() if cell.name == top.name][0]
 
-    no_run = ElmerWorkflow(run_gmsh_gui=False, run_elmergrid=False, run_elmer=False, run_paraview=False)
+    no_run = ElmerWorkflow(
+        run_gmsh_gui=False, run_elmergrid=False, run_elmer=False, run_paraview=False, run_klayout_gui=False
+    )
     out_dir = tmp_path / "sim"
     export_open_layout_to_elmer(copy_top, out_dir, name="sim", workflow=no_run)
 
