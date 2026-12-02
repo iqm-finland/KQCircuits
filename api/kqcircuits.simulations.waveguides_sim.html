@@ -259,6 +259,14 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../developer/coding_style.html">Coding Style</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer/precommit.html">Pre-commit Hooks</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../developer/precommit.html#installation">Installation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/precommit.html#running-hooks-manually">Running hooks manually</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/precommit.html#updating-hooks">Updating hooks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/precommit.html#security-considerations">Security considerations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/precommit.html#pycharm-configuration">PyCharm configuration</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="../developer/documentation.html">Documentation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../contributing.html">Contributing</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../contributing.html#versioning">Versioning</a></li>
@@ -631,6 +639,11 @@
 <li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.export.html#module-kqcircuits.simulations.export">Module contents</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.abstract_simulation.html">kqcircuits.simulations.abstract_simulation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.abstract_simulation.html#kqcircuits.simulations.abstract_simulation.get_simulation_layer_by_name"><code class="docutils literal notranslate"><span class="pre">get_simulation_layer_by_name()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.abstract_simulation.html#kqcircuits.simulations.abstract_simulation.AbstractSimulation"><code class="docutils literal notranslate"><span class="pre">AbstractSimulation</span></code></a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.airbridges_sim.html">kqcircuits.simulations.airbridges_sim</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.airbridges_sim.html#kqcircuits.simulations.airbridges_sim.AirbridgesSim"><code class="docutils literal notranslate"><span class="pre">AirbridgesSim</span></code></a></li>
 </ul>
@@ -639,8 +652,12 @@
 <li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.cross_section_simulation.html#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation"><code class="docutils literal notranslate"><span class="pre">CrossSectionSimulation</span></code></a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.empty_simulation.html">kqcircuits.simulations.empty_simulation</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.empty_simulation.html#kqcircuits.simulations.empty_simulation.EmptySimulation"><code class="docutils literal notranslate"><span class="pre">EmptySimulation</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.gds_simulation.html">kqcircuits.simulations.gds_simulation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.gds_simulation.html#kqcircuits.simulations.gds_simulation.GdsSimulation"><code class="docutils literal notranslate"><span class="pre">GdsSimulation</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.layered_simulation.html">kqcircuits.simulations.layered_simulation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.layered_simulation.html#kqcircuits.simulations.layered_simulation.LayeredSimulation"><code class="docutils literal notranslate"><span class="pre">LayeredSimulation</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.partition_region.html">kqcircuits.simulations.partition_region</a><ul>
@@ -659,9 +676,11 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.simulation.html">kqcircuits.simulations.simulation</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.get_simulation_layer_by_name"><code class="docutils literal notranslate"><span class="pre">get_simulation_layer_by_name()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.to_1d_list"><code class="docutils literal notranslate"><span class="pre">to_1d_list()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation"><code class="docutils literal notranslate"><span class="pre">Simulation</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.simulation_from_cell.html">kqcircuits.simulations.simulation_from_cell</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation_from_cell.html#kqcircuits.simulations.simulation_from_cell.simulation_from_cell"><code class="docutils literal notranslate"><span class="pre">simulation_from_cell()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.single_element_simulation.html">kqcircuits.simulations.single_element_simulation</a><ul>
@@ -1034,37 +1053,24 @@
 <span id="kqcircuits-simulations-waveguides-sim"></span><h1>kqcircuits.simulations.waveguides_sim<a class="headerlink" href="#module-kqcircuits.simulations.waveguides_sim" title="Link to this heading"></a></h1>
 <dl class="py class">
 <dt class="sig sig-object py" id="kqcircuits.simulations.waveguides_sim.WaveGuidesSim">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">kqcircuits.simulations.waveguides_sim.</span></span><span class="sig-name descname"><span class="pre">WaveGuidesSim</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layout</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ports</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/kqcircuits/simulations/waveguides_sim.html#WaveGuidesSim"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#kqcircuits.simulations.waveguides_sim.WaveGuidesSim" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">kqcircuits.simulations.waveguides_sim.</span></span><span class="sig-name descname"><span class="pre">WaveGuidesSim</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layout</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cell</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/kqcircuits/simulations/waveguides_sim.html#WaveGuidesSim"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#kqcircuits.simulations.waveguides_sim.WaveGuidesSim" title="Link to this definition"></a></dt>
 <dd><p>Bases: <a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation" title="kqcircuits.simulations.simulation.Simulation"><code class="xref py py-class docutils literal notranslate"><span class="pre">Simulation</span></code></a></p>
-<p>Initialize a Simulation.</p>
-<p>The initializer parses parameters, creates a top cell, and then calls <cite>self.build</cite> to create
-the simulation geometry, followed by <cite>self.create_simulation_layers</cite> to process the geometry
-so it is ready for exporting.</p>
+<p>Constructor for the Simulation class.</p>
+<p>Any parameter can be passed as a keyword argument.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>layout</strong> – the layout on which to create the simulation</p></li>
-<li><p><strong>ports</strong> – optional list of <cite>Port</cite> to assign to the simulation. This is meant for simulations
-created with an existing cell where <cite>build</cite> does not add ports itself, such as
-<cite>Simulation.from_cell</cite>. When given, the list replaces <cite>self.ports</cite> after <cite>build</cite> has
-run and before the simulation layers are created. Leave as None for subclasses that
-populate <cite>self.ports</cite> inside <cite>build</cite>.</p></li>
+<li><p><strong>cell</strong> – top cell for the simulation. If not given, a new cell will be created.</p></li>
 </ul>
-</dd>
-<dt class="field-even">Keyword Arguments<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>**kwargs</strong> – <p>Any parameter can be passed as a keyword argument.</p>
-<p>In addition, <cite>cell</cite> can be passed as keyword argument. If <cite>cell</cite> is supplied, it will be
-used as the top cell for the simulation. Otherwise, a new cell will be created. See
-<cite>Simulation.from_cell</cite> for creating simulations from existing cells.</p>
-</p>
 </dd>
 </dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="kqcircuits.simulations.waveguides_sim.WaveGuidesSim.build">
 <span class="sig-name descname"><span class="pre">build</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/kqcircuits/simulations/waveguides_sim.html#WaveGuidesSim.build"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#kqcircuits.simulations.waveguides_sim.WaveGuidesSim.build" title="Link to this definition"></a></dt>
-<dd><p>Build simulation geometry.</p>
-<p>This method is to be overridden, and the overriding method should create the geometry to be
-simulated and add any ports to <cite>self.ports</cite>.</p>
+<dd><p>Builds the simulation geometry.</p>
+<p>This method is to be overridden, and the overriding method should create the source layers from which the
+simulation layers are generated and add any ports to <cite>self.ports</cite>.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -1082,7 +1088,7 @@ simulated and add any ports to <cite>self.ports</cite>.</p>
 <strong>PCell parameters:</strong><div class="line"><br /></div>
 <ul class="simple">
 <li><p><strong>cpw_length</strong><em> (Double)</em><span> - Waveguide length</span><em>, default=</em><code class="docutils literal notranslate"><span class="pre">100</span></code><em>, unit=</em><code class="docutils literal notranslate"><span class="pre">μm</span></code></p></li>
-<li><p><strong>n_guides</strong><em> (Int)</em><span> - Number of guides</span><em>, default=</em><code class="docutils literal notranslate"><span class="pre">5</span></code></p></li>
+<li><p><strong>n_guides</strong><em> (Int)</em><span> - Number of guides</span><em>, default=</em><code class="docutils literal notranslate"><span class="pre">1</span></code></p></li>
 <li><p><strong>spacing</strong><em> (Double)</em><span> - Parallel spacing</span><em>, default=</em><code class="docutils literal notranslate"><span class="pre">100</span></code><em>, unit=</em><code class="docutils literal notranslate"><span class="pre">μm</span></code></p></li>
 <li><p><strong>guide_face_id</strong><em> (String)</em><span> - Guide face id</span><em>, default=</em><code class="docutils literal notranslate"><span class="pre">1t1</span></code></p></li>
 <li><p><strong>add_bumps</strong><em> (Boolean)</em><span> - Add ground bumps</span><em>, default=</em><code class="docutils literal notranslate"><span class="pre">False</span></code></p></li>

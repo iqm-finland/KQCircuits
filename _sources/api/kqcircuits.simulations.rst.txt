@@ -11,13 +11,16 @@ kqcircuits.simulations
 
 .. toctree::
 
+   kqcircuits.simulations.abstract_simulation
    kqcircuits.simulations.airbridges_sim
    kqcircuits.simulations.cross_section_simulation
-   kqcircuits.simulations.empty_simulation
+   kqcircuits.simulations.gds_simulation
+   kqcircuits.simulations.layered_simulation
    kqcircuits.simulations.partition_region
    kqcircuits.simulations.port
    kqcircuits.simulations.post_process
    kqcircuits.simulations.simulation
+   kqcircuits.simulations.simulation_from_cell
    kqcircuits.simulations.single_element_simulation
    kqcircuits.simulations.single_xmons_full_chip_sim
    kqcircuits.simulations.waveguides_sim

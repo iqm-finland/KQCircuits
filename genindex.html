@@ -256,6 +256,14 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="developer/coding_style.html">Coding Style</a></li>
+<li class="toctree-l2"><a class="reference internal" href="developer/precommit.html">Pre-commit Hooks</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="developer/precommit.html#installation">Installation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="developer/precommit.html#running-hooks-manually">Running hooks manually</a></li>
+<li class="toctree-l3"><a class="reference internal" href="developer/precommit.html#updating-hooks">Updating hooks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="developer/precommit.html#security-considerations">Security considerations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="developer/precommit.html#pycharm-configuration">PyCharm configuration</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="developer/documentation.html">Documentation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="contributing.html">Contributing</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="contributing.html#versioning">Versioning</a></li>
@@ -628,6 +636,11 @@
 <li class="toctree-l4"><a class="reference internal" href="api/kqcircuits.simulations.export.html#module-kqcircuits.simulations.export">Module contents</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="api/kqcircuits.simulations.abstract_simulation.html">kqcircuits.simulations.abstract_simulation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/kqcircuits.simulations.abstract_simulation.html#kqcircuits.simulations.abstract_simulation.get_simulation_layer_by_name"><code class="docutils literal notranslate"><span class="pre">get_simulation_layer_by_name()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/kqcircuits.simulations.abstract_simulation.html#kqcircuits.simulations.abstract_simulation.AbstractSimulation"><code class="docutils literal notranslate"><span class="pre">AbstractSimulation</span></code></a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="api/kqcircuits.simulations.airbridges_sim.html">kqcircuits.simulations.airbridges_sim</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="api/kqcircuits.simulations.airbridges_sim.html#kqcircuits.simulations.airbridges_sim.AirbridgesSim"><code class="docutils literal notranslate"><span class="pre">AirbridgesSim</span></code></a></li>
 </ul>
@@ -636,8 +649,12 @@
 <li class="toctree-l4"><a class="reference internal" href="api/kqcircuits.simulations.cross_section_simulation.html#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation"><code class="docutils literal notranslate"><span class="pre">CrossSectionSimulation</span></code></a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="api/kqcircuits.simulations.empty_simulation.html">kqcircuits.simulations.empty_simulation</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="api/kqcircuits.simulations.empty_simulation.html#kqcircuits.simulations.empty_simulation.EmptySimulation"><code class="docutils literal notranslate"><span class="pre">EmptySimulation</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/kqcircuits.simulations.gds_simulation.html">kqcircuits.simulations.gds_simulation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/kqcircuits.simulations.gds_simulation.html#kqcircuits.simulations.gds_simulation.GdsSimulation"><code class="docutils literal notranslate"><span class="pre">GdsSimulation</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api/kqcircuits.simulations.layered_simulation.html">kqcircuits.simulations.layered_simulation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/kqcircuits.simulations.layered_simulation.html#kqcircuits.simulations.layered_simulation.LayeredSimulation"><code class="docutils literal notranslate"><span class="pre">LayeredSimulation</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="api/kqcircuits.simulations.partition_region.html">kqcircuits.simulations.partition_region</a><ul>
@@ -656,9 +673,11 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="api/kqcircuits.simulations.simulation.html">kqcircuits.simulations.simulation</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="api/kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.get_simulation_layer_by_name"><code class="docutils literal notranslate"><span class="pre">get_simulation_layer_by_name()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.to_1d_list"><code class="docutils literal notranslate"><span class="pre">to_1d_list()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="api/kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation"><code class="docutils literal notranslate"><span class="pre">Simulation</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api/kqcircuits.simulations.simulation_from_cell.html">kqcircuits.simulations.simulation_from_cell</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/kqcircuits.simulations.simulation_from_cell.html#kqcircuits.simulations.simulation_from_cell.simulation_from_cell"><code class="docutils literal notranslate"><span class="pre">simulation_from_cell()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="api/kqcircuits.simulations.single_element_simulation.html">kqcircuits.simulations.single_element_simulation</a><ul>
@@ -1067,6 +1086,8 @@
 </li>
       <li><a href="api/kqcircuits.simulations.export.elmer.elmer_solution.html#kqcircuits.simulations.export.elmer.elmer_solution.ElmerSolution.abort_not_converged">abort_not_converged (kqcircuits.simulations.export.elmer.elmer_solution.ElmerSolution attribute)</a>
 </li>
+      <li><a href="api/kqcircuits.simulations.abstract_simulation.html#kqcircuits.simulations.abstract_simulation.AbstractSimulation">AbstractSimulation (class in kqcircuits.simulations.abstract_simulation)</a>
+</li>
       <li><a href="api/kqcircuits.klayout_view.html#kqcircuits.klayout_view.KLayoutView.active_cell">active_cell (kqcircuits.klayout_view.KLayoutView property)</a>
 </li>
       <li><a href="api/kqcircuits.masks.mask_set.html#kqcircuits.masks.mask_set.MaskSet.add_chip">add_chip() (kqcircuits.masks.mask_set.MaskSet method)</a>
@@ -1130,6 +1151,8 @@
       <li><a href="api/kqcircuits.util.error_on_cell.html#kqcircuits.util.error_on_cell.all_cell_parents">all_cell_parents() (in module kqcircuits.util.error_on_cell)</a>
 </li>
       <li><a href="api/kqcircuits.layer_cluster.html#kqcircuits.layer_cluster.LayerCluster.all_layers">all_layers() (kqcircuits.layer_cluster.LayerCluster method)</a>
+</li>
+      <li><a href="api/kqcircuits.simulations.layered_simulation.html#kqcircuits.simulations.layered_simulation.LayeredSimulation.altitude">altitude() (kqcircuits.simulations.layered_simulation.LayeredSimulation static method)</a>
 </li>
       <li><a href="api/kqcircuits.util.node.html#kqcircuits.util.node.Node.angle">angle (kqcircuits.util.node.Node attribute)</a>
 </li>
@@ -1346,9 +1369,9 @@
 </li>
         <li><a href="api/kqcircuits.simulations.cross_section_simulation.html#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.build">(kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation method)</a>
 </li>
-        <li><a href="api/kqcircuits.simulations.empty_simulation.html#kqcircuits.simulations.empty_simulation.EmptySimulation.build">(kqcircuits.simulations.empty_simulation.EmptySimulation method)</a>
-</li>
         <li><a href="api/kqcircuits.simulations.export.cross_section.cut_simulation.html#kqcircuits.simulations.export.cross_section.cut_simulation.CutSimulation.build">(kqcircuits.simulations.export.cross_section.cut_simulation.CutSimulation method)</a>
+</li>
+        <li><a href="api/kqcircuits.simulations.gds_simulation.html#kqcircuits.simulations.gds_simulation.GdsSimulation.build">(kqcircuits.simulations.gds_simulation.GdsSimulation method)</a>
 </li>
         <li><a href="api/kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.build">(kqcircuits.simulations.simulation.Simulation method)</a>
 </li>
@@ -1415,12 +1438,8 @@
 </li>
       <li><a href="api/kqcircuits.simulations.export.simulation_validate.html#kqcircuits.simulations.export.simulation_validate.check_elmer_solver_options">check_elmer_solver_options() (in module kqcircuits.simulations.export.simulation_validate)</a>
 </li>
-      <li><a href="api/kqcircuits.simulations.cross_section_simulation.html#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.check_material_dict">check_material_dict() (kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation method)</a>
-
-      <ul>
-        <li><a href="api/kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.check_material_dict">(kqcircuits.simulations.simulation.Simulation method)</a>
+      <li><a href="api/kqcircuits.simulations.abstract_simulation.html#kqcircuits.simulations.abstract_simulation.AbstractSimulation.check_material_dict">check_material_dict() (kqcircuits.simulations.abstract_simulation.AbstractSimulation method)</a>
 </li>
-      </ul></li>
       <li><a href="api/kqcircuits.elements.waveguide_composite.html#kqcircuits.elements.waveguide_composite.WaveguideComposite.check_node_type">check_node_type() (kqcircuits.elements.waveguide_composite.WaveguideComposite method)</a>
 </li>
       <li><a href="api/kqcircuits.simulations.export.simulation_validate.html#kqcircuits.simulations.export.simulation_validate.check_partition_region_naming">check_partition_region_naming() (in module kqcircuits.simulations.export.simulation_validate)</a>
@@ -1495,10 +1514,10 @@
 </li>
       <li><a href="api/kqcircuits.simulations.export.elmer.elmer_solution.html#kqcircuits.simulations.export.elmer.elmer_solution.ElmerVectorHelmholtzSolution.conductivity">conductivity (kqcircuits.simulations.export.elmer.elmer_solution.ElmerVectorHelmholtzSolution attribute)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/kqcircuits.simulations.export.sonnet.parser.html#kqcircuits.simulations.export.sonnet.parser.control">control() (in module kqcircuits.simulations.export.sonnet.parser)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/kqcircuits.simulations.export.elmer.elmer_solution.html#kqcircuits.simulations.export.elmer.elmer_solution.ElmerSolution.convergence_tolerance">convergence_tolerance (kqcircuits.simulations.export.elmer.elmer_solution.ElmerSolution attribute)</a>
 
       <ul>
@@ -1569,6 +1588,14 @@
 </li>
       <li><a href="api/kqcircuits.elements.waveguide_coplanar_curved.html#kqcircuits.elements.waveguide_coplanar_curved.WaveguideCoplanarCurved.create_curve_arcs">create_curve_arcs() (kqcircuits.elements.waveguide_coplanar_curved.WaveguideCoplanarCurved static method)</a>
 </li>
+      <li><a href="api/kqcircuits.simulations.gds_simulation.html#kqcircuits.simulations.gds_simulation.GdsSimulation.create_geometry">create_geometry() (kqcircuits.simulations.gds_simulation.GdsSimulation method)</a>
+
+      <ul>
+        <li><a href="api/kqcircuits.simulations.layered_simulation.html#kqcircuits.simulations.layered_simulation.LayeredSimulation.create_geometry">(kqcircuits.simulations.layered_simulation.LayeredSimulation method)</a>
+</li>
+        <li><a href="api/kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.create_geometry">(kqcircuits.simulations.simulation.Simulation method)</a>
+</li>
+      </ul></li>
       <li><a href="api/kqcircuits.util.export_helper.html#kqcircuits.util.export_helper.create_or_empty_tmp_directory">create_or_empty_tmp_directory() (in module kqcircuits.util.export_helper)</a>
 </li>
       <li><a href="api/kqcircuits.chips.lithography_test.html#kqcircuits.chips.lithography_test.LithographyTest.create_pattern">create_pattern() (kqcircuits.chips.lithography_test.LithographyTest method)</a>
@@ -1577,8 +1604,6 @@
         <li><a href="api/kqcircuits.chips.lithography_test_twoface.html#kqcircuits.chips.lithography_test_twoface.LithographyTestTwoface.create_pattern">(kqcircuits.chips.lithography_test_twoface.LithographyTestTwoface method)</a>
 </li>
       </ul></li>
-      <li><a href="api/kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.create_simulation_layers">create_simulation_layers() (kqcircuits.simulations.simulation.Simulation method)</a>
-</li>
       <li><a href="api/kqcircuits.elements.element.html#kqcircuits.elements.element.Element.create_subtype">create_subtype() (kqcircuits.elements.element.Element class method)</a>
 </li>
       <li><a href="api/kqcircuits.klayout_view.html#kqcircuits.klayout_view.KLayoutView.create_top_cell">create_top_cell() (kqcircuits.klayout_view.KLayoutView method)</a>
@@ -1731,8 +1756,6 @@
 </li>
       <li><a href="api/kqcircuits.chips.empty.html#kqcircuits.chips.empty.Empty">Empty (class in kqcircuits.chips.empty)</a>
 </li>
-      <li><a href="api/kqcircuits.simulations.empty_simulation.html#kqcircuits.simulations.empty_simulation.EmptySimulation">EmptySimulation (class in kqcircuits.simulations.empty_simulation)</a>
-</li>
       <li><a href="api/kqcircuits.util.geometry_json_encoder.html#kqcircuits.util.geometry_json_encoder.encode_python_obj_as_dict">encode_python_obj_as_dict() (in module kqcircuits.util.geometry_json_encoder)</a>
 </li>
       <li><a href="api/kqcircuits.elements.element.html#kqcircuits.elements.element.Element.etch_opposite_face_impl">etch_opposite_face_impl() (kqcircuits.elements.element.Element method)</a>
@@ -1759,10 +1782,10 @@
 </li>
       <li><a href="api/kqcircuits.util.netlist_extraction.html#kqcircuits.util.netlist_extraction.export_cell_netlist">export_cell_netlist() (in module kqcircuits.util.netlist_extraction)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/kqcircuits.masks.mask_export.html#kqcircuits.masks.mask_export.export_chip">export_chip() (in module kqcircuits.masks.mask_export)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/kqcircuits.masks.mask_export.html#kqcircuits.masks.mask_export.export_designs">export_designs() (in module kqcircuits.masks.mask_export)</a>
 </li>
       <li><a href="api/kqcircuits.masks.mask_export.html#kqcircuits.masks.mask_export.export_docs">export_docs() (in module kqcircuits.masks.mask_export)</a>
@@ -1961,14 +1984,14 @@
 </li>
       <li><a href="api/kqcircuits.simulations.export.ansys.ansys_solution.html#kqcircuits.simulations.export.ansys.ansys_solution.AnsysSolution.frequency_units">frequency_units (kqcircuits.simulations.export.ansys.ansys_solution.AnsysSolution attribute)</a>
 </li>
-      <li><a href="api/kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.from_cell">from_cell() (kqcircuits.simulations.simulation.Simulation class method)</a>
-</li>
   </ul></td>
 </tr></table>
 
 <h2 id="G">G</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/kqcircuits.simulations.gds_simulation.html#kqcircuits.simulations.gds_simulation.GdsSimulation">GdsSimulation (class in kqcircuits.simulations.gds_simulation)</a>
+</li>
       <li><a href="api/kqcircuits.masks.mask_layout.html#kqcircuits.masks.mask_layout.MaskLayout.generate_and_insert_chip_copy_labels">generate_and_insert_chip_copy_labels() (kqcircuits.masks.mask_layout.MaskLayout method)</a>
 </li>
       <li><a href="api/kqcircuits.masks.mask_layout.html#kqcircuits.masks.mask_layout.MaskLayout.generate_position_label">generate_position_label() (kqcircuits.masks.mask_layout.MaskLayout static method)</a>
@@ -1977,12 +2000,8 @@
 </li>
       <li><a href="api/kqcircuits.util.export_helper.html#kqcircuits.util.export_helper.generate_probepoints_json">generate_probepoints_json() (in module kqcircuits.util.export_helper)</a>
 </li>
-      <li><a href="api/kqcircuits.simulations.cross_section_simulation.html#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.geometry_equals_to">geometry_equals_to() (kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation method)</a>
-
-      <ul>
-        <li><a href="api/kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.geometry_equals_to">(kqcircuits.simulations.simulation.Simulation method)</a>
+      <li><a href="api/kqcircuits.simulations.abstract_simulation.html#kqcircuits.simulations.abstract_simulation.AbstractSimulation.geometry_equals_to">geometry_equals_to() (kqcircuits.simulations.abstract_simulation.AbstractSimulation method)</a>
 </li>
-      </ul></li>
       <li><a href="api/kqcircuits.util.geometry_json_encoder.html#kqcircuits.util.geometry_json_encoder.GeometryJsonDecoder">GeometryJsonDecoder (class in kqcircuits.util.geometry_json_encoder)</a>
 </li>
       <li><a href="api/kqcircuits.util.geometry_json_encoder.html#kqcircuits.util.geometry_json_encoder.GeometryJsonEncoder">GeometryJsonEncoder (class in kqcircuits.util.geometry_json_encoder)</a>
@@ -2029,8 +2048,6 @@
 </li>
       <li><a href="api/kqcircuits.simulations.export.elmer.elmer_solution.html#kqcircuits.simulations.export.elmer.elmer_solution.get_elmer_solution">get_elmer_solution() (in module kqcircuits.simulations.export.elmer.elmer_solution)</a>
 </li>
-      <li><a href="api/kqcircuits.simulations.export.util.html#kqcircuits.simulations.export.util.get_enclosing_polygon">get_enclosing_polygon() (in module kqcircuits.simulations.export.util)</a>
-</li>
       <li><a href="api/kqcircuits.simulations.export.cross_section.epr_correction_export.html#kqcircuits.simulations.export.cross_section.epr_correction_export.get_epr_correction_elmer_solution">get_epr_correction_elmer_solution() (in module kqcircuits.simulations.export.cross_section.epr_correction_export)</a>
 </li>
       <li><a href="api/kqcircuits.simulations.export.cross_section.epr_correction_export.html#kqcircuits.simulations.export.cross_section.epr_correction_export.get_epr_correction_simulations">get_epr_correction_simulations() (in module kqcircuits.simulations.export.cross_section.epr_correction_export)</a>
@@ -2067,12 +2084,8 @@
         <li><a href="api/kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.get_layer">(kqcircuits.simulations.simulation.Simulation method)</a>
 </li>
       </ul></li>
-      <li><a href="api/kqcircuits.simulations.cross_section_simulation.html#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.get_layers">get_layers() (kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation method)</a>
-
-      <ul>
-        <li><a href="api/kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.get_layers">(kqcircuits.simulations.simulation.Simulation method)</a>
+      <li><a href="api/kqcircuits.simulations.abstract_simulation.html#kqcircuits.simulations.abstract_simulation.AbstractSimulation.get_layers">get_layers() (kqcircuits.simulations.abstract_simulation.AbstractSimulation method)</a>
 </li>
-      </ul></li>
       <li><a href="api/kqcircuits.util.library_helper.html#kqcircuits.util.library_helper.get_library_paths">get_library_paths() (in module kqcircuits.util.library_helper)</a>
 </li>
       <li><a href="api/kqcircuits.simulations.partition_region.html#kqcircuits.simulations.partition_region.get_list_of_two">get_list_of_two() (in module kqcircuits.simulations.partition_region)</a>
@@ -2093,16 +2106,14 @@
       </ul></li>
       <li><a href="api/kqcircuits.masks.mask_export.html#kqcircuits.masks.mask_export.get_mask_layout_full_name">get_mask_layout_full_name() (in module kqcircuits.masks.mask_export)</a>
 </li>
-      <li><a href="api/kqcircuits.simulations.cross_section_simulation.html#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.get_material_dict">get_material_dict() (kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation method)</a>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/kqcircuits.simulations.abstract_simulation.html#kqcircuits.simulations.abstract_simulation.AbstractSimulation.get_material_dict">get_material_dict() (kqcircuits.simulations.abstract_simulation.AbstractSimulation method)</a>
 
       <ul>
         <li><a href="api/kqcircuits.simulations.export.cross_section.cut_simulation.html#kqcircuits.simulations.export.cross_section.cut_simulation.CutSimulation.get_material_dict">(kqcircuits.simulations.export.cross_section.cut_simulation.CutSimulation method)</a>
 </li>
-        <li><a href="api/kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.get_material_dict">(kqcircuits.simulations.simulation.Simulation method)</a>
-</li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/kqcircuits.simulations.epr.util.html#kqcircuits.simulations.epr.util.get_mer_z">get_mer_z() (in module kqcircuits.simulations.epr.util)</a>
 </li>
       <li><a href="api/kqcircuits.simulations.export.cross_section.cut_simulation.html#kqcircuits.simulations.export.cross_section.cut_simulation.CutSimulation.get_metals_vacuums_substrates">get_metals_vacuums_substrates() (kqcircuits.simulations.export.cross_section.cut_simulation.CutSimulation method)</a>
@@ -2115,27 +2126,25 @@
 </li>
       <li><a href="api/kqcircuits.layer_config.stack_info.html#kqcircuits.layer_config.stack_info.StackInfo.get_opposing_face_ids">get_opposing_face_ids() (kqcircuits.layer_config.stack_info.StackInfo method)</a>
 </li>
-      <li><a href="api/kqcircuits.simulations.cross_section_simulation.html#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.get_parameters">get_parameters() (kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation method)</a>
+      <li><a href="api/kqcircuits.simulations.abstract_simulation.html#kqcircuits.simulations.abstract_simulation.AbstractSimulation.get_parameters">get_parameters() (kqcircuits.simulations.abstract_simulation.AbstractSimulation method)</a>
 
       <ul>
         <li><a href="api/kqcircuits.simulations.export.cross_section.cut_simulation.html#kqcircuits.simulations.export.cross_section.cut_simulation.CutSimulation.get_parameters">(kqcircuits.simulations.export.cross_section.cut_simulation.CutSimulation method)</a>
 </li>
         <li><a href="api/kqcircuits.simulations.export.solution.html#kqcircuits.simulations.export.solution.Solution.get_parameters">(kqcircuits.simulations.export.solution.Solution method)</a>
 </li>
-        <li><a href="api/kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.get_parameters">(kqcircuits.simulations.simulation.Simulation method)</a>
+        <li><a href="api/kqcircuits.simulations.layered_simulation.html#kqcircuits.simulations.layered_simulation.LayeredSimulation.get_parameters">(kqcircuits.simulations.layered_simulation.LayeredSimulation method)</a>
 </li>
       </ul></li>
       <li><a href="api/kqcircuits.simulations.export.cross_section.cut_simulation.html#kqcircuits.simulations.export.cross_section.cut_simulation.CutSimulation.get_partition_regions">get_partition_regions() (kqcircuits.simulations.export.cross_section.cut_simulation.CutSimulation method)</a>
 
       <ul>
-        <li><a href="api/kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.get_partition_regions">(kqcircuits.simulations.simulation.Simulation method)</a>
+        <li><a href="api/kqcircuits.simulations.layered_simulation.html#kqcircuits.simulations.layered_simulation.LayeredSimulation.get_partition_regions">(kqcircuits.simulations.layered_simulation.LayeredSimulation method)</a>
 </li>
       </ul></li>
       <li><a href="api/kqcircuits.klayout_view.html#kqcircuits.klayout_view.KLayoutView.get_pixels">get_pixels() (kqcircuits.klayout_view.KLayoutView method)</a>
 </li>
-      <li><a href="api/kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.get_port_data">get_port_data() (kqcircuits.simulations.simulation.Simulation method)</a>
-</li>
-      <li><a href="api/kqcircuits.simulations.export.simulation_validate.html#kqcircuits.simulations.export.simulation_validate.get_port_names">get_port_names() (in module kqcircuits.simulations.export.simulation_validate)</a>
+      <li><a href="api/kqcircuits.simulations.export.simulation_validate.html#kqcircuits.simulations.export.simulation_validate.get_port_types">get_port_types() (in module kqcircuits.simulations.export.simulation_validate)</a>
 </li>
       <li><a href="api/kqcircuits.simulations.export.simulation_export.html#kqcircuits.simulations.export.simulation_export.get_post_process_command_lines">get_post_process_command_lines() (in module kqcircuits.simulations.export.simulation_export)</a>
 </li>
@@ -2144,17 +2153,13 @@
       <ul>
         <li><a href="api/kqcircuits.elements.element.html#kqcircuits.elements.element.Element.get_refpoints">(kqcircuits.elements.element.Element method)</a>
 </li>
-        <li><a href="api/kqcircuits.simulations.cross_section_simulation.html#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.get_refpoints">(kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation method)</a>
-</li>
         <li><a href="api/kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.get_refpoints">(kqcircuits.simulations.simulation.Simulation method)</a>
 </li>
       </ul></li>
       <li><a href="api/kqcircuits.elements.element.html#kqcircuits.elements.element.Element.get_schema">get_schema() (kqcircuits.elements.element.Element class method)</a>
 
       <ul>
-        <li><a href="api/kqcircuits.simulations.cross_section_simulation.html#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.get_schema">(kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation class method)</a>
-</li>
-        <li><a href="api/kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.get_schema">(kqcircuits.simulations.simulation.Simulation class method)</a>
+        <li><a href="api/kqcircuits.simulations.abstract_simulation.html#kqcircuits.simulations.abstract_simulation.AbstractSimulation.get_schema">(kqcircuits.simulations.abstract_simulation.AbstractSimulation class method)</a>
 </li>
       </ul></li>
       <li><a href="api/kqcircuits.elements.waveguide_composite.html#kqcircuits.elements.waveguide_composite.WaveguideComposite.get_segment_cells">get_segment_cells() (kqcircuits.elements.waveguide_composite.WaveguideComposite static method)</a>
@@ -2166,21 +2171,13 @@
       <li><a href="api/kqcircuits.elements.capacitive_x_coupler.html#kqcircuits.elements.capacitive_x_coupler.CapacitiveXCoupler.get_sim_ports">get_sim_ports() (kqcircuits.elements.capacitive_x_coupler.CapacitiveXCoupler class method)</a>
 
       <ul>
-        <li><a href="api/kqcircuits.elements.circular_capacitor.html#kqcircuits.elements.circular_capacitor.CircularCapacitor.get_sim_ports">(kqcircuits.elements.circular_capacitor.CircularCapacitor class method)</a>
-</li>
         <li><a href="api/kqcircuits.elements.element.html#kqcircuits.elements.element.Element.get_sim_ports">(kqcircuits.elements.element.Element class method)</a>
-</li>
-        <li><a href="api/kqcircuits.elements.finger_capacitor_square.html#kqcircuits.elements.finger_capacitor_square.FingerCapacitorSquare.get_sim_ports">(kqcircuits.elements.finger_capacitor_square.FingerCapacitorSquare class method)</a>
 </li>
         <li><a href="api/kqcircuits.elements.flip_chip_connectors.flip_chip_connector_rf.html#kqcircuits.elements.flip_chip_connectors.flip_chip_connector_rf.FlipChipConnectorRf.get_sim_ports">(kqcircuits.elements.flip_chip_connectors.flip_chip_connector_rf.FlipChipConnectorRf class method)</a>
 </li>
         <li><a href="api/kqcircuits.elements.hanger_resonator.html#kqcircuits.elements.hanger_resonator.HangerResonator.get_sim_ports">(kqcircuits.elements.hanger_resonator.HangerResonator class method)</a>
 </li>
         <li><a href="api/kqcircuits.elements.quarter_wave_cpw_resonator.html#kqcircuits.elements.quarter_wave_cpw_resonator.QuarterWaveCpwResonator.get_sim_ports">(kqcircuits.elements.quarter_wave_cpw_resonator.QuarterWaveCpwResonator class method)</a>
-</li>
-        <li><a href="api/kqcircuits.elements.smooth_capacitor.html#kqcircuits.elements.smooth_capacitor.SmoothCapacitor.get_sim_ports">(kqcircuits.elements.smooth_capacitor.SmoothCapacitor class method)</a>
-</li>
-        <li><a href="api/kqcircuits.elements.spiral_capacitor.html#kqcircuits.elements.spiral_capacitor.SpiralCapacitor.get_sim_ports">(kqcircuits.elements.spiral_capacitor.SpiralCapacitor class method)</a>
 </li>
         <li><a href="api/kqcircuits.qubits.circular_transmon_single_island.html#kqcircuits.qubits.circular_transmon_single_island.CircularTransmonSingleIsland.get_sim_ports">(kqcircuits.qubits.circular_transmon_single_island.CircularTransmonSingleIsland class method)</a>
 </li>
@@ -2191,15 +2188,11 @@
         <li><a href="api/kqcircuits.qubits.swissmon.html#kqcircuits.qubits.swissmon.Swissmon.get_sim_ports">(kqcircuits.qubits.swissmon.Swissmon class method)</a>
 </li>
       </ul></li>
-      <li><a href="api/kqcircuits.simulations.cross_section_simulation.html#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.get_simulation_data">get_simulation_data() (kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation method)</a>
-
-      <ul>
-        <li><a href="api/kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.get_simulation_data">(kqcircuits.simulations.simulation.Simulation method)</a>
+      <li><a href="api/kqcircuits.simulations.abstract_simulation.html#kqcircuits.simulations.abstract_simulation.AbstractSimulation.get_simulation_data">get_simulation_data() (kqcircuits.simulations.abstract_simulation.AbstractSimulation method)</a>
 </li>
-      </ul></li>
       <li><a href="api/kqcircuits.util.export_helper.html#kqcircuits.util.export_helper.get_simulation_directory">get_simulation_directory() (in module kqcircuits.util.export_helper)</a>
 </li>
-      <li><a href="api/kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.get_simulation_layer_by_name">get_simulation_layer_by_name() (in module kqcircuits.simulations.simulation)</a>
+      <li><a href="api/kqcircuits.simulations.abstract_simulation.html#kqcircuits.simulations.abstract_simulation.get_simulation_layer_by_name">get_simulation_layer_by_name() (in module kqcircuits.simulations.abstract_simulation)</a>
 </li>
       <li><a href="api/kqcircuits.simulations.single_element_simulation.html#kqcircuits.simulations.single_element_simulation.get_single_element_sim_class">get_single_element_sim_class() (in module kqcircuits.simulations.single_element_simulation)</a>
 </li>
@@ -2223,6 +2216,8 @@
         <li><a href="api/kqcircuits.simulations.export.elmer.elmer_solution.html#kqcircuits.simulations.export.elmer.elmer_solution.ElmerSolution.get_solution_data">(kqcircuits.simulations.export.elmer.elmer_solution.ElmerSolution method)</a>
 </li>
       </ul></li>
+      <li><a href="api/kqcircuits.simulations.export.cross_section.cut_simulation.html#kqcircuits.simulations.export.cross_section.cut_simulation.CutSimulation.get_source_layers">get_source_layers() (kqcircuits.simulations.export.cross_section.cut_simulation.CutSimulation method)</a>
+</li>
       <li><a href="api/kqcircuits.util.label_polygons.html#kqcircuits.util.label_polygons.get_text_polygon">get_text_polygon() (in module kqcircuits.util.label_polygons)</a>
 </li>
       <li><a href="api/kqcircuits.layer_config.stack_info.html#kqcircuits.layer_config.stack_info.StackInfo.get_tier">get_tier() (kqcircuits.layer_config.stack_info.StackInfo method)</a>
@@ -2277,6 +2272,8 @@
 </li>
       <li><a href="api/kqcircuits.simulations.export.cross_section.cut_simulation.html#kqcircuits.simulations.export.cross_section.cut_simulation.CutSimulation.insert_cross_section_layers">insert_cross_section_layers() (kqcircuits.simulations.export.cross_section.cut_simulation.CutSimulation method)</a>
 </li>
+      <li><a href="api/kqcircuits.simulations.layered_simulation.html#kqcircuits.simulations.layered_simulation.LayeredSimulation.insert_drop_down_layers">insert_drop_down_layers() (kqcircuits.simulations.layered_simulation.LayeredSimulation method)</a>
+</li>
       <li><a href="api/kqcircuits.chips.chip.html#kqcircuits.chips.chip.Chip.insert_filtered_elements">insert_filtered_elements() (kqcircuits.chips.chip.Chip method)</a>
 </li>
       <li><a href="api/kqcircuits.util.groundgrid.html#kqcircuits.util.groundgrid.insert_ground_grid">insert_ground_grid() (in module kqcircuits.util.groundgrid)</a>
@@ -2284,14 +2281,12 @@
       <li><a href="api/kqcircuits.simulations.cross_section_simulation.html#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.insert_layer">insert_layer() (kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation method)</a>
 
       <ul>
-        <li><a href="api/kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.insert_layer">(kqcircuits.simulations.simulation.Simulation method)</a>
+        <li><a href="api/kqcircuits.simulations.layered_simulation.html#kqcircuits.simulations.layered_simulation.LayeredSimulation.insert_layer">(kqcircuits.simulations.layered_simulation.LayeredSimulation method)</a>
 </li>
       </ul></li>
       <li><a href="api/kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.insert_layers_between_faces">insert_layers_between_faces() (kqcircuits.simulations.simulation.Simulation method)</a>
 </li>
       <li><a href="api/kqcircuits.simulations.export.cross_section.cut_simulation.html#kqcircuits.simulations.export.cross_section.cut_simulation.CutSimulation.insert_sheet_metals">insert_sheet_metals() (kqcircuits.simulations.export.cross_section.cut_simulation.CutSimulation method)</a>
-</li>
-      <li><a href="api/kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.insert_stacked_up_layers">insert_stacked_up_layers() (kqcircuits.simulations.simulation.Simulation method)</a>
 </li>
       <li><a href="api/kqcircuits.simulations.export.cross_section.cut_simulation.html#kqcircuits.simulations.export.cross_section.cut_simulation.CutSimulation.insert_tls_layers">insert_tls_layers() (kqcircuits.simulations.export.cross_section.cut_simulation.CutSimulation method)</a>
 </li>
@@ -2335,12 +2330,8 @@
 </li>
       <li><a href="api/kqcircuits.simulations.epr.util.html#kqcircuits.simulations.epr.util.is_flip_chip">is_flip_chip() (in module kqcircuits.simulations.epr.util)</a>
 </li>
-      <li><a href="api/kqcircuits.simulations.cross_section_simulation.html#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.is_metal">is_metal() (kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation method)</a>
-
-      <ul>
-        <li><a href="api/kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.is_metal">(kqcircuits.simulations.simulation.Simulation method)</a>
+      <li><a href="api/kqcircuits.simulations.abstract_simulation.html#kqcircuits.simulations.abstract_simulation.AbstractSimulation.is_metal">is_metal() (kqcircuits.simulations.abstract_simulation.AbstractSimulation method)</a>
 </li>
-      </ul></li>
       <li><a href="api/kqcircuits.pya_resolver.html#kqcircuits.pya_resolver.is_standalone_session">is_standalone_session() (in module kqcircuits.pya_resolver)</a>
 </li>
       <li><a href="api/kqcircuits.util.refpoints.html#kqcircuits.util.refpoints.Refpoints.items">items() (kqcircuits.util.refpoints.Refpoints method)</a>
@@ -3034,8 +3025,6 @@
         <li><a href="api/kqcircuits.qubits.double_pads.html#module-kqcircuits.qubits.double_pads">module</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li>
     kqcircuits.qubits.double_pads_splines
 
@@ -3043,6 +3032,8 @@
         <li><a href="api/kqcircuits.qubits.double_pads_splines.html#module-kqcircuits.qubits.double_pads_splines">module</a>
 </li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li>
     kqcircuits.qubits.qubit
 
@@ -3072,6 +3063,13 @@
 </li>
       </ul></li>
       <li>
+    kqcircuits.simulations.abstract_simulation
+
+      <ul>
+        <li><a href="api/kqcircuits.simulations.abstract_simulation.html#module-kqcircuits.simulations.abstract_simulation">module</a>
+</li>
+      </ul></li>
+      <li>
     kqcircuits.simulations.airbridges_sim
 
       <ul>
@@ -3083,13 +3081,6 @@
 
       <ul>
         <li><a href="api/kqcircuits.simulations.cross_section_simulation.html#module-kqcircuits.simulations.cross_section_simulation">module</a>
-</li>
-      </ul></li>
-      <li>
-    kqcircuits.simulations.empty_simulation
-
-      <ul>
-        <li><a href="api/kqcircuits.simulations.empty_simulation.html#module-kqcircuits.simulations.empty_simulation">module</a>
 </li>
       </ul></li>
       <li>
@@ -3317,6 +3308,20 @@
 </li>
       </ul></li>
       <li>
+    kqcircuits.simulations.gds_simulation
+
+      <ul>
+        <li><a href="api/kqcircuits.simulations.gds_simulation.html#module-kqcircuits.simulations.gds_simulation">module</a>
+</li>
+      </ul></li>
+      <li>
+    kqcircuits.simulations.layered_simulation
+
+      <ul>
+        <li><a href="api/kqcircuits.simulations.layered_simulation.html#module-kqcircuits.simulations.layered_simulation">module</a>
+</li>
+      </ul></li>
+      <li>
     kqcircuits.simulations.partition_region
 
       <ul>
@@ -3342,6 +3347,13 @@
 
       <ul>
         <li><a href="api/kqcircuits.simulations.simulation.html#module-kqcircuits.simulations.simulation">module</a>
+</li>
+      </ul></li>
+      <li>
+    kqcircuits.simulations.simulation_from_cell
+
+      <ul>
+        <li><a href="api/kqcircuits.simulations.simulation_from_cell.html#module-kqcircuits.simulations.simulation_from_cell">module</a>
 </li>
       </ul></li>
       <li>
@@ -3718,6 +3730,8 @@
 </li>
       <li><a href="api/kqcircuits.layer_cluster.html#kqcircuits.layer_cluster.LayerCluster">LayerCluster (class in kqcircuits.layer_cluster)</a>
 </li>
+      <li><a href="api/kqcircuits.simulations.layered_simulation.html#kqcircuits.simulations.layered_simulation.LayeredSimulation">LayeredSimulation (class in kqcircuits.simulations.layered_simulation)</a>
+</li>
       <li><a href="api/kqcircuits.masks.mask_layout.html#kqcircuits.masks.mask_layout.MaskLayout.layers_to_mask">layers_to_mask (kqcircuits.masks.mask_layout.MaskLayout attribute)</a>
 </li>
       <li><a href="api/kqcircuits.klayout_view.html#kqcircuits.klayout_view.KLayoutView.layout">layout (kqcircuits.klayout_view.KLayoutView property)</a>
@@ -3755,9 +3769,7 @@
 </li>
         <li><a href="api/kqcircuits.qubits.qubit.html#kqcircuits.qubits.qubit.Qubit.LIBRARY_NAME">(kqcircuits.qubits.qubit.Qubit attribute)</a>
 </li>
-        <li><a href="api/kqcircuits.simulations.cross_section_simulation.html#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.LIBRARY_NAME">(kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation attribute)</a>
-</li>
-        <li><a href="api/kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.LIBRARY_NAME">(kqcircuits.simulations.simulation.Simulation attribute)</a>
+        <li><a href="api/kqcircuits.simulations.abstract_simulation.html#kqcircuits.simulations.abstract_simulation.AbstractSimulation.LIBRARY_NAME">(kqcircuits.simulations.abstract_simulation.AbstractSimulation attribute)</a>
 </li>
         <li><a href="api/kqcircuits.test_structures.test_structure.html#kqcircuits.test_structures.test_structure.TestStructure.LIBRARY_NAME">(kqcircuits.test_structures.test_structure.TestStructure attribute)</a>
 </li>
@@ -4162,11 +4174,11 @@
 </li>
         <li><a href="api/kqcircuits.simulations.html#module-kqcircuits.simulations">kqcircuits.simulations</a>
 </li>
+        <li><a href="api/kqcircuits.simulations.abstract_simulation.html#module-kqcircuits.simulations.abstract_simulation">kqcircuits.simulations.abstract_simulation</a>
+</li>
         <li><a href="api/kqcircuits.simulations.airbridges_sim.html#module-kqcircuits.simulations.airbridges_sim">kqcircuits.simulations.airbridges_sim</a>
 </li>
         <li><a href="api/kqcircuits.simulations.cross_section_simulation.html#module-kqcircuits.simulations.cross_section_simulation">kqcircuits.simulations.cross_section_simulation</a>
-</li>
-        <li><a href="api/kqcircuits.simulations.empty_simulation.html#module-kqcircuits.simulations.empty_simulation">kqcircuits.simulations.empty_simulation</a>
 </li>
         <li><a href="api/kqcircuits.simulations.epr.circular_capacitor.html#module-kqcircuits.simulations.epr.circular_capacitor">kqcircuits.simulations.epr.circular_capacitor</a>
 </li>
@@ -4232,6 +4244,10 @@
 </li>
         <li><a href="api/kqcircuits.simulations.export.util.html#module-kqcircuits.simulations.export.util">kqcircuits.simulations.export.util</a>
 </li>
+        <li><a href="api/kqcircuits.simulations.gds_simulation.html#module-kqcircuits.simulations.gds_simulation">kqcircuits.simulations.gds_simulation</a>
+</li>
+        <li><a href="api/kqcircuits.simulations.layered_simulation.html#module-kqcircuits.simulations.layered_simulation">kqcircuits.simulations.layered_simulation</a>
+</li>
         <li><a href="api/kqcircuits.simulations.partition_region.html#module-kqcircuits.simulations.partition_region">kqcircuits.simulations.partition_region</a>
 </li>
         <li><a href="api/kqcircuits.simulations.port.html#module-kqcircuits.simulations.port">kqcircuits.simulations.port</a>
@@ -4239,6 +4255,8 @@
         <li><a href="api/kqcircuits.simulations.post_process.html#module-kqcircuits.simulations.post_process">kqcircuits.simulations.post_process</a>
 </li>
         <li><a href="api/kqcircuits.simulations.simulation.html#module-kqcircuits.simulations.simulation">kqcircuits.simulations.simulation</a>
+</li>
+        <li><a href="api/kqcircuits.simulations.simulation_from_cell.html#module-kqcircuits.simulations.simulation_from_cell">kqcircuits.simulations.simulation_from_cell</a>
 </li>
         <li><a href="api/kqcircuits.simulations.single_element_simulation.html#module-kqcircuits.simulations.single_element_simulation">kqcircuits.simulations.single_element_simulation</a>
 </li>
@@ -4487,8 +4505,6 @@
 </li>
       <li><a href="api/kqcircuits.simulations.export.sonnet.parser.html#kqcircuits.simulations.export.sonnet.parser.port">port() (in module kqcircuits.simulations.export.sonnet.parser)</a>
 </li>
-      <li><a href="api/kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.ports">ports (kqcircuits.simulations.simulation.Simulation attribute)</a>
-</li>
       <li><a href="api/kqcircuits.util.node.html#kqcircuits.util.node.Node.position">position (kqcircuits.util.node.Node attribute)</a>
 </li>
       <li><a href="api/kqcircuits.masks.mask_layout.html#kqcircuits.masks.mask_layout.MaskLayout.position_label_to_two_coordinates">position_label_to_two_coordinates() (kqcircuits.masks.mask_layout.MaskLayout static method)</a>
@@ -4502,8 +4518,6 @@
       <li><a href="api/kqcircuits.simulations.post_process.html#kqcircuits.simulations.post_process.PostProcess">PostProcess (class in kqcircuits.simulations.post_process)</a>
 </li>
       <li><a href="api/kqcircuits.simulations.export.cross_section.cut_simulation.html#kqcircuits.simulations.export.cross_section.cut_simulation.CutSimulation.process_geometry">process_geometry() (kqcircuits.simulations.export.cross_section.cut_simulation.CutSimulation method)</a>
-</li>
-      <li><a href="api/kqcircuits.simulations.cross_section_simulation.html#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.process_layers">process_layers() (kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation method)</a>
 </li>
       <li><a href="api/kqcircuits.junctions.manhattan.html#kqcircuits.junctions.manhattan.Manhattan.produce_contact_pads">produce_contact_pads() (kqcircuits.junctions.manhattan.Manhattan method)</a>
 </li>
@@ -4590,8 +4604,6 @@
       <li><a href="api/kqcircuits.chips.chip.html#kqcircuits.chips.chip.Chip.produce_launchers">produce_launchers() (kqcircuits.chips.chip.Chip method)</a>
 </li>
       <li><a href="api/kqcircuits.simulations.xmons_direct_coupling_full_chip_sim.html#kqcircuits.simulations.xmons_direct_coupling_full_chip_sim.XMonsDirectCouplingFullChipSim.produce_launchers_SMA8">produce_launchers_SMA8() (kqcircuits.simulations.xmons_direct_coupling_full_chip_sim.XMonsDirectCouplingFullChipSim method)</a>
-</li>
-      <li><a href="api/kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.produce_layers">produce_layers() (kqcircuits.simulations.simulation.Simulation method)</a>
 </li>
       <li><a href="api/kqcircuits.junctions.manhattan_single_junction.html#kqcircuits.junctions.manhattan_single_junction.ManhattanSingleJunction.produce_manhattan_junction">produce_manhattan_junction() (kqcircuits.junctions.manhattan_single_junction.ManhattanSingleJunction method)</a>
 </li>
@@ -4817,7 +4829,7 @@
 </li>
       <li><a href="api/kqcircuits.util.geometry_helper.html#kqcircuits.util.geometry_helper.simple_region">simple_region() (in module kqcircuits.util.geometry_helper)</a>
 </li>
-      <li><a href="api/kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.simplified_region">simplified_region() (kqcircuits.simulations.simulation.Simulation method)</a>
+      <li><a href="api/kqcircuits.simulations.layered_simulation.html#kqcircuits.simulations.layered_simulation.LayeredSimulation.simplified_region">simplified_region() (kqcircuits.simulations.layered_simulation.LayeredSimulation method)</a>
 </li>
       <li><a href="api/kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation">Simulation (class in kqcircuits.simulations.simulation)</a>
 </li>
@@ -4826,6 +4838,8 @@
       <li><a href="api/kqcircuits.simulations.export.elmer.gui_layout_export.html#kqcircuits.simulations.export.elmer.gui_layout_export.simulation_box">simulation_box() (in module kqcircuits.simulations.export.elmer.gui_layout_export)</a>
 </li>
       <li><a href="api/kqcircuits.simulations.export.ansys.ansys_solution.html#kqcircuits.simulations.export.ansys.ansys_solution.AnsysSolution.simulation_flags">simulation_flags (kqcircuits.simulations.export.ansys.ansys_solution.AnsysSolution attribute)</a>
+</li>
+      <li><a href="api/kqcircuits.simulations.simulation_from_cell.html#kqcircuits.simulations.simulation_from_cell.simulation_from_cell">simulation_from_cell() (in module kqcircuits.simulations.simulation_from_cell)</a>
 </li>
       <li><a href="api/kqcircuits.chips.single_xmons.html#kqcircuits.chips.single_xmons.SingleXmons">SingleXmons (class in kqcircuits.chips.single_xmons)</a>
 </li>
@@ -4839,11 +4853,9 @@
 </li>
       <li><a href="api/kqcircuits.elements.spiral_capacitor.html#kqcircuits.elements.spiral_capacitor.SpiralCapacitor">SpiralCapacitor (class in kqcircuits.elements.spiral_capacitor)</a>
 </li>
-      <li><a href="api/kqcircuits.elements.spiral_resonator_polygon.html#kqcircuits.elements.spiral_resonator_polygon.SpiralResonatorPolygon">SpiralResonatorPolygon (class in kqcircuits.elements.spiral_resonator_polygon)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="api/kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.split_metal_layers_by_excitation">split_metal_layers_by_excitation() (kqcircuits.simulations.simulation.Simulation method)</a>
+      <li><a href="api/kqcircuits.elements.spiral_resonator_polygon.html#kqcircuits.elements.spiral_resonator_polygon.SpiralResonatorPolygon">SpiralResonatorPolygon (class in kqcircuits.elements.spiral_resonator_polygon)</a>
 </li>
       <li><a href="api/kqcircuits.junctions.squid.html#kqcircuits.junctions.squid.Squid">Squid (class in kqcircuits.junctions.squid)</a>
 </li>
@@ -4910,8 +4922,6 @@
       <li><a href="api/kqcircuits.test_structures.test_structure.html#kqcircuits.test_structures.test_structure.TestStructure">TestStructure (class in kqcircuits.test_structures.test_structure)</a>
 </li>
       <li><a href="api/kqcircuits.masks.mask_layout.html#kqcircuits.masks.mask_layout.MaskLayout.text_margin">text_margin (kqcircuits.masks.mask_layout.MaskLayout attribute)</a>
-</li>
-      <li><a href="api/kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.to_1d_list">to_1d_list() (in module kqcircuits.simulations.simulation)</a>
 </li>
       <li><a href="api/kqcircuits.util.library_helper.html#kqcircuits.util.library_helper.to_library_name">to_library_name() (in module kqcircuits.util.library_helper)</a>
 </li>
@@ -5039,17 +5049,15 @@
         <li><a href="api/kqcircuits.masks.mask_set.html#kqcircuits.masks.mask_set.MaskSet.version">(kqcircuits.masks.mask_set.MaskSet attribute)</a>
 </li>
       </ul></li>
-      <li><a href="api/kqcircuits.simulations.export.sonnet.parser.html#kqcircuits.simulations.export.sonnet.parser.via">via() (in module kqcircuits.simulations.export.sonnet.parser)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/kqcircuits.simulations.export.sonnet.parser.html#kqcircuits.simulations.export.sonnet.parser.via">via() (in module kqcircuits.simulations.export.sonnet.parser)</a>
+</li>
       <li><a href="api/kqcircuits.masks.mask_set.html#kqcircuits.masks.mask_set.MaskSet.view">view (kqcircuits.masks.mask_set.MaskSet attribute)</a>
 </li>
       <li><a href="api/kqcircuits.simulations.export.cross_section.cross_section_export.html#kqcircuits.simulations.export.cross_section.cross_section_export.visualise_cross_section_cut_on_original_layout">visualise_cross_section_cut_on_original_layout() (in module kqcircuits.simulations.export.cross_section.cross_section_export)</a>
 </li>
-      <li><a href="api/kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.visualise_ports">visualise_ports() (kqcircuits.simulations.simulation.Simulation method)</a>
-</li>
-      <li><a href="api/kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.visualise_region">visualise_region() (kqcircuits.simulations.simulation.Simulation method)</a>
+      <li><a href="api/kqcircuits.simulations.layered_simulation.html#kqcircuits.simulations.layered_simulation.LayeredSimulation.visualise_region">visualise_region() (kqcircuits.simulations.layered_simulation.LayeredSimulation method)</a>
 </li>
       <li><a href="api/kqcircuits.simulations.export.elmer.elmer_solution.html#kqcircuits.simulations.export.elmer.elmer_solution.ElmerCrossSectionSolution.voltage_excitations">voltage_excitations (kqcircuits.simulations.export.elmer.elmer_solution.ElmerCrossSectionSolution attribute)</a>
 
@@ -5072,8 +5080,6 @@
       <li><a href="api/kqcircuits.masks.mask_layout.html#kqcircuits.masks.mask_layout.MaskLayout.wafer_rad">wafer_rad (kqcircuits.masks.mask_layout.MaskLayout attribute)</a>
 </li>
       <li><a href="api/kqcircuits.masks.mask_layout.html#kqcircuits.masks.mask_layout.MaskLayout.wafer_top_flat_length">wafer_top_flat_length (kqcircuits.masks.mask_layout.MaskLayout attribute)</a>
-</li>
-      <li><a href="api/kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.warn_of_small_shapes">warn_of_small_shapes() (kqcircuits.simulations.simulation.Simulation method)</a>
 </li>
       <li><a href="api/kqcircuits.util.refpoints.html#kqcircuits.util.refpoints.WaveguideToSimPort.waveguide_length">waveguide_length (kqcircuits.util.refpoints.WaveguideToSimPort attribute)</a>
 </li>

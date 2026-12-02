@@ -256,6 +256,14 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../../developer/coding_style.html">Coding Style</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../developer/precommit.html">Pre-commit Hooks</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../developer/precommit.html#installation">Installation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../developer/precommit.html#running-hooks-manually">Running hooks manually</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../developer/precommit.html#updating-hooks">Updating hooks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../developer/precommit.html#security-considerations">Security considerations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../developer/precommit.html#pycharm-configuration">PyCharm configuration</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="../../../developer/documentation.html">Documentation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../contributing.html">Contributing</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#versioning">Versioning</a></li>
@@ -628,6 +636,11 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.simulations.export.html#module-kqcircuits.simulations.export">Module contents</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/kqcircuits.simulations.abstract_simulation.html">kqcircuits.simulations.abstract_simulation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.simulations.abstract_simulation.html#kqcircuits.simulations.abstract_simulation.get_simulation_layer_by_name"><code class="docutils literal notranslate"><span class="pre">get_simulation_layer_by_name()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.simulations.abstract_simulation.html#kqcircuits.simulations.abstract_simulation.AbstractSimulation"><code class="docutils literal notranslate"><span class="pre">AbstractSimulation</span></code></a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/kqcircuits.simulations.airbridges_sim.html">kqcircuits.simulations.airbridges_sim</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.simulations.airbridges_sim.html#kqcircuits.simulations.airbridges_sim.AirbridgesSim"><code class="docutils literal notranslate"><span class="pre">AirbridgesSim</span></code></a></li>
 </ul>
@@ -636,8 +649,12 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.simulations.cross_section_simulation.html#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation"><code class="docutils literal notranslate"><span class="pre">CrossSectionSimulation</span></code></a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="../../../api/kqcircuits.simulations.empty_simulation.html">kqcircuits.simulations.empty_simulation</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.simulations.empty_simulation.html#kqcircuits.simulations.empty_simulation.EmptySimulation"><code class="docutils literal notranslate"><span class="pre">EmptySimulation</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/kqcircuits.simulations.gds_simulation.html">kqcircuits.simulations.gds_simulation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.simulations.gds_simulation.html#kqcircuits.simulations.gds_simulation.GdsSimulation"><code class="docutils literal notranslate"><span class="pre">GdsSimulation</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/kqcircuits.simulations.layered_simulation.html">kqcircuits.simulations.layered_simulation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.simulations.layered_simulation.html#kqcircuits.simulations.layered_simulation.LayeredSimulation"><code class="docutils literal notranslate"><span class="pre">LayeredSimulation</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/kqcircuits.simulations.partition_region.html">kqcircuits.simulations.partition_region</a><ul>
@@ -656,9 +673,11 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/kqcircuits.simulations.simulation.html">kqcircuits.simulations.simulation</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.get_simulation_layer_by_name"><code class="docutils literal notranslate"><span class="pre">get_simulation_layer_by_name()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.to_1d_list"><code class="docutils literal notranslate"><span class="pre">to_1d_list()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation"><code class="docutils literal notranslate"><span class="pre">Simulation</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/kqcircuits.simulations.simulation_from_cell.html">kqcircuits.simulations.simulation_from_cell</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.simulations.simulation_from_cell.html#kqcircuits.simulations.simulation_from_cell.simulation_from_cell"><code class="docutils literal notranslate"><span class="pre">simulation_from_cell()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/kqcircuits.simulations.single_element_simulation.html">kqcircuits.simulations.single_element_simulation</a><ul>
@@ -1066,32 +1085,35 @@
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">number</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+        <span class="n">signal_location</span><span class="p">:</span> <span class="n">DPoint</span><span class="p">,</span>
+        <span class="n">z</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">resistance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">50</span><span class="p">,</span>
         <span class="n">reactance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
         <span class="n">inductance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
         <span class="n">capacitance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
         <span class="n">face</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
-        <span class="n">junction</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
         <span class="n">renormalization</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">50</span><span class="p">,</span>
     <span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Args:</span>
 <span class="sd">            number: Port number.</span>
+<span class="sd">            signal_location: Edge location for signal source.</span>
+<span class="sd">            z: z-coordinate of the signal, or None to use &#39;face&#39; parameter to detect the z-coordinate</span>
 <span class="sd">            resistance: Real part of impedance. Given in Ohms (:math:`\\Omega`).</span>
 <span class="sd">            reactance: Imaginary part of impedance. Given in Ohms (:math:`\\Omega`).</span>
 <span class="sd">            inductance: Inductance of the element. Given in Henrys (:math:`\\text{H}`).</span>
 <span class="sd">            capacitance: Capacitance of the element. Given in Farads (:math:`\\text{F}`).</span>
-<span class="sd">            face: Integer-valued face index for the port.</span>
-<span class="sd">            junction: Whether this port models a SQUID/Junction. Used in EPR calculations.</span>
+<span class="sd">            face: Integer-valued face index for the port, if &#39;z&#39; is not given.</span>
 <span class="sd">            renormalization: Port renormalization in Ohms or None to not re-normalize the port.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">number</span> <span class="o">=</span> <span class="n">number</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">z</span> <span class="o">=</span> <span class="n">z</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">signal_location</span> <span class="o">=</span> <span class="n">signal_location</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">resistance</span> <span class="o">=</span> <span class="n">resistance</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">reactance</span> <span class="o">=</span> <span class="n">reactance</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">inductance</span> <span class="o">=</span> <span class="n">inductance</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">capacitance</span> <span class="o">=</span> <span class="n">capacitance</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">face</span> <span class="o">=</span> <span class="n">face</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">junction</span> <span class="o">=</span> <span class="n">junction</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">renormalization</span> <span class="o">=</span> <span class="n">renormalization</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">type</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span>
 
@@ -1126,34 +1148,26 @@
         <span class="n">number</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
         <span class="n">signal_location</span><span class="p">:</span> <span class="n">DPoint</span><span class="p">,</span>
         <span class="n">ground_location</span><span class="p">:</span> <span class="n">DPoint</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-        <span class="n">resistance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">50</span><span class="p">,</span>
-        <span class="n">reactance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
-        <span class="n">inductance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
-        <span class="n">capacitance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
-        <span class="n">face</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
         <span class="n">junction</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
         <span class="n">etch_width</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">floating</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
     <span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Args:</span>
 <span class="sd">            number: Port number.</span>
 <span class="sd">            signal_location: Edge location for signal source.</span>
 <span class="sd">            ground_location: Edge location to connect signal to. Usually ground.</span>
-<span class="sd">            resistance: Real part of impedance. Given in Ohms (:math:`\\Omega`).</span>
-<span class="sd">            reactance: Imaginary part of impedance. Given in Ohms (:math:`\\Omega`).</span>
-<span class="sd">            inductance: Inductance of the element. Given in Henrys (:math:`\\text{H}`).</span>
-<span class="sd">            capacitance: Capacitance of the element. Given in Farads (:math:`\\text{F}`).</span>
-<span class="sd">            face: Integer-valued face index for the port.</span>
 <span class="sd">            junction: Whether this port models a SQUID/Junction. Used in EPR calculations.</span>
 <span class="sd">            etch_width: Width of a trace between signal_location and ground_location, on which the metal is etched away.</span>
 <span class="sd">                Useful when adding a lumped port on a waveguide.</span>
 <span class="sd">            floating: activate floating port -&gt; does not force &quot;ground side&quot; to ground.</span>
+<span class="sd">            kwargs: other arguments of Port</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">number</span><span class="p">,</span> <span class="n">resistance</span><span class="p">,</span> <span class="n">reactance</span><span class="p">,</span> <span class="n">inductance</span><span class="p">,</span> <span class="n">capacitance</span><span class="p">,</span> <span class="n">face</span><span class="p">,</span> <span class="n">junction</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">signal_location</span> <span class="o">=</span> <span class="n">signal_location</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">number</span><span class="p">,</span> <span class="n">signal_location</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">ground_location</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">ground_location</span> <span class="o">=</span> <span class="n">ground_location</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">junction</span> <span class="o">=</span> <span class="n">junction</span>
         <span class="k">if</span> <span class="n">etch_width</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">etch_width</span> <span class="o">=</span> <span class="n">etch_width</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">floating</span> <span class="o">=</span> <span class="n">floating</span>
@@ -1183,33 +1197,22 @@
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">number</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
         <span class="n">signal_location</span><span class="p">:</span> <span class="n">DPoint</span><span class="p">,</span>
-        <span class="n">resistance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">50</span><span class="p">,</span>
-        <span class="n">reactance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
-        <span class="n">inductance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
-        <span class="n">capacitance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
-        <span class="n">deembed_len</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-        <span class="n">face</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
-        <span class="n">junction</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="n">size</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-        <span class="n">deembed_cross_section</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">deembed_len</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">size</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">deembed_cross_section</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
     <span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Args:</span>
 <span class="sd">            number: Port number.</span>
 <span class="sd">            signal_location: Edge location for signal source.</span>
-<span class="sd">            resistance: Real part of impedance. Given in Ohms (:math:`\\Omega`).</span>
-<span class="sd">            reactance: Imaginary part of impedance. Given in Ohms (:math:`\\Omega`).</span>
-<span class="sd">            inductance: Inductance of the element. Given in Henrys (:math:`\\text{H}`).</span>
-<span class="sd">            capacitance: Capacitance of the element. Given in Farads (:math:`\\text{F}`).</span>
 <span class="sd">            deembed_len: Port de-embedding length. Given in simulation units, usually microns (:math:`\\text{um}`).</span>
-<span class="sd">            face: Integer-valued face index for the port.</span>
-<span class="sd">            junction: Whether this port models a SQUID/Junction. Used in EPR calculations.</span>
-<span class="sd">            size: Width and height of the port to override Simulation.port_size. Optionally, the size can be set as a</span>
-<span class="sd">                list specifying the extensions from the center of the port to left, right, down and up, respectively.</span>
+<span class="sd">            size: Width and height of the port to override LayeredSimulation.port_size. Optionally, the size can be set</span>
+<span class="sd">                as a list specifying the extensions from the center of the port to left, right, down and up,</span>
+<span class="sd">                respectively.</span>
 <span class="sd">            deembed_cross_section: name of the port described by a cross-section</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">number</span><span class="p">,</span> <span class="n">resistance</span><span class="p">,</span> <span class="n">reactance</span><span class="p">,</span> <span class="n">inductance</span><span class="p">,</span> <span class="n">capacitance</span><span class="p">,</span> <span class="n">face</span><span class="p">,</span> <span class="n">junction</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">signal_location</span> <span class="o">=</span> <span class="n">signal_location</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">number</span><span class="p">,</span> <span class="n">signal_location</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">deembed_len</span> <span class="o">=</span> <span class="n">deembed_len</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">size</span> <span class="o">=</span> <span class="n">size</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">deembed_cross_section</span> <span class="o">=</span> <span class="n">deembed_cross_section</span></div>

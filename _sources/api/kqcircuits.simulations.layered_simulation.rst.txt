@@ -1,0 +1,12 @@
+:github_url: hide
+
+kqcircuits.simulations.layered\_simulation
+==========================================
+
+.. automodule:: kqcircuits.simulations.layered_simulation
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+.. kqc_elem_params:: kqcircuits.simulations.layered_simulation
+.. image:: ../pcell_images/kqcircuits.simulations.layered_simulation.png

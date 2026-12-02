@@ -259,6 +259,14 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../developer/coding_style.html">Coding Style</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer/precommit.html">Pre-commit Hooks</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../developer/precommit.html#installation">Installation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/precommit.html#running-hooks-manually">Running hooks manually</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/precommit.html#updating-hooks">Updating hooks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/precommit.html#security-considerations">Security considerations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/precommit.html#pycharm-configuration">PyCharm configuration</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="../developer/documentation.html">Documentation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../contributing.html">Contributing</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../contributing.html#versioning">Versioning</a></li>
@@ -631,6 +639,11 @@
 <li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.export.html#module-kqcircuits.simulations.export">Module contents</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.abstract_simulation.html">kqcircuits.simulations.abstract_simulation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.abstract_simulation.html#kqcircuits.simulations.abstract_simulation.get_simulation_layer_by_name"><code class="docutils literal notranslate"><span class="pre">get_simulation_layer_by_name()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.abstract_simulation.html#kqcircuits.simulations.abstract_simulation.AbstractSimulation"><code class="docutils literal notranslate"><span class="pre">AbstractSimulation</span></code></a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.airbridges_sim.html">kqcircuits.simulations.airbridges_sim</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.airbridges_sim.html#kqcircuits.simulations.airbridges_sim.AirbridgesSim"><code class="docutils literal notranslate"><span class="pre">AirbridgesSim</span></code></a></li>
 </ul>
@@ -639,8 +652,12 @@
 <li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.cross_section_simulation.html#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation"><code class="docutils literal notranslate"><span class="pre">CrossSectionSimulation</span></code></a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.empty_simulation.html">kqcircuits.simulations.empty_simulation</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.empty_simulation.html#kqcircuits.simulations.empty_simulation.EmptySimulation"><code class="docutils literal notranslate"><span class="pre">EmptySimulation</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.gds_simulation.html">kqcircuits.simulations.gds_simulation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.gds_simulation.html#kqcircuits.simulations.gds_simulation.GdsSimulation"><code class="docutils literal notranslate"><span class="pre">GdsSimulation</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.layered_simulation.html">kqcircuits.simulations.layered_simulation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.layered_simulation.html#kqcircuits.simulations.layered_simulation.LayeredSimulation"><code class="docutils literal notranslate"><span class="pre">LayeredSimulation</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.partition_region.html">kqcircuits.simulations.partition_region</a><ul>
@@ -659,9 +676,11 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.simulation.html">kqcircuits.simulations.simulation</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.get_simulation_layer_by_name"><code class="docutils literal notranslate"><span class="pre">get_simulation_layer_by_name()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.to_1d_list"><code class="docutils literal notranslate"><span class="pre">to_1d_list()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation"><code class="docutils literal notranslate"><span class="pre">Simulation</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.simulation_from_cell.html">kqcircuits.simulations.simulation_from_cell</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation_from_cell.html#kqcircuits.simulations.simulation_from_cell.simulation_from_cell"><code class="docutils literal notranslate"><span class="pre">simulation_from_cell()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.single_element_simulation.html">kqcircuits.simulations.single_element_simulation</a><ul>
@@ -1051,8 +1070,9 @@ Each coupler has reference points, numbered starting from 1. Driveline can be co
 <em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_sim_ports</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">simulation</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/kqcircuits/qubits/concentric_transmon.html#ConcentricTransmon.get_sim_ports"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#kqcircuits.qubits.concentric_transmon.ConcentricTransmon.get_sim_ports" title="Link to this definition"></a></dt>
 <dd><p>List of RefpointToSimPort objects defining which refpoints
 should be turned to simulation ports for the given element class</p>
-<p>Returns empty list if not implemented for Element subclass.
-When implementing this method, the best practice is for this method
+<p>If not implemented for Element subclass, returns WaveguideToSimPort objects
+for each port in get_all_ports() which has a port_*_corner refpoint indicating its direction.</p>
+<p>When implementing this method, the best practice is for this method
 to have no “side effects”, that is all code contained within this method
 should only serve to derive the list of RefpointToSimPort objects and nothing
 else: no change in element’s geometry or parameter values.</p>
@@ -1063,10 +1083,11 @@ else: no change in element’s geometry or parameter values.</p>
 <li><p><strong>simulation</strong> – Simulation object where a cell of this element class is placed.
 Use this argument if you need to decide certain arguments
 for RefpointToSimPort objects based on simulation’s parameters</p></li>
+<li><p><strong>rec_levels</strong> – recursion level when looking for refpoints from subcells. Defaults to 1.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>List of RefpointToSimPort objects, empty list by default</p>
+<dd class="field-even"><p>List of RefpointToSimPort objects</p>
 </dd>
 </dl>
 </dd></dl>

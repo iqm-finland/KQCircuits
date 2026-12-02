@@ -1,0 +1,12 @@
+:github_url: hide
+
+kqcircuits.simulations.gds\_simulation
+======================================
+
+.. automodule:: kqcircuits.simulations.gds_simulation
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+.. kqc_elem_params:: kqcircuits.simulations.gds_simulation
+.. image:: ../pcell_images/kqcircuits.simulations.gds_simulation.png

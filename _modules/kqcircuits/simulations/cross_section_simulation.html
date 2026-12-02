@@ -256,6 +256,14 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../../developer/coding_style.html">Coding Style</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../developer/precommit.html">Pre-commit Hooks</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../developer/precommit.html#installation">Installation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../developer/precommit.html#running-hooks-manually">Running hooks manually</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../developer/precommit.html#updating-hooks">Updating hooks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../developer/precommit.html#security-considerations">Security considerations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../developer/precommit.html#pycharm-configuration">PyCharm configuration</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="../../../developer/documentation.html">Documentation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../contributing.html">Contributing</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#versioning">Versioning</a></li>
@@ -628,6 +636,11 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.simulations.export.html#module-kqcircuits.simulations.export">Module contents</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/kqcircuits.simulations.abstract_simulation.html">kqcircuits.simulations.abstract_simulation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.simulations.abstract_simulation.html#kqcircuits.simulations.abstract_simulation.get_simulation_layer_by_name"><code class="docutils literal notranslate"><span class="pre">get_simulation_layer_by_name()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.simulations.abstract_simulation.html#kqcircuits.simulations.abstract_simulation.AbstractSimulation"><code class="docutils literal notranslate"><span class="pre">AbstractSimulation</span></code></a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/kqcircuits.simulations.airbridges_sim.html">kqcircuits.simulations.airbridges_sim</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.simulations.airbridges_sim.html#kqcircuits.simulations.airbridges_sim.AirbridgesSim"><code class="docutils literal notranslate"><span class="pre">AirbridgesSim</span></code></a></li>
 </ul>
@@ -636,8 +649,12 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.simulations.cross_section_simulation.html#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation"><code class="docutils literal notranslate"><span class="pre">CrossSectionSimulation</span></code></a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="../../../api/kqcircuits.simulations.empty_simulation.html">kqcircuits.simulations.empty_simulation</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.simulations.empty_simulation.html#kqcircuits.simulations.empty_simulation.EmptySimulation"><code class="docutils literal notranslate"><span class="pre">EmptySimulation</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/kqcircuits.simulations.gds_simulation.html">kqcircuits.simulations.gds_simulation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.simulations.gds_simulation.html#kqcircuits.simulations.gds_simulation.GdsSimulation"><code class="docutils literal notranslate"><span class="pre">GdsSimulation</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/kqcircuits.simulations.layered_simulation.html">kqcircuits.simulations.layered_simulation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.simulations.layered_simulation.html#kqcircuits.simulations.layered_simulation.LayeredSimulation"><code class="docutils literal notranslate"><span class="pre">LayeredSimulation</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/kqcircuits.simulations.partition_region.html">kqcircuits.simulations.partition_region</a><ul>
@@ -656,9 +673,11 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/kqcircuits.simulations.simulation.html">kqcircuits.simulations.simulation</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.get_simulation_layer_by_name"><code class="docutils literal notranslate"><span class="pre">get_simulation_layer_by_name()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.to_1d_list"><code class="docutils literal notranslate"><span class="pre">to_1d_list()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation"><code class="docutils literal notranslate"><span class="pre">Simulation</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/kqcircuits.simulations.simulation_from_cell.html">kqcircuits.simulations.simulation_from_cell</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.simulations.simulation_from_cell.html#kqcircuits.simulations.simulation_from_cell.simulation_from_cell"><code class="docutils literal notranslate"><span class="pre">simulation_from_cell()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/kqcircuits.simulations.single_element_simulation.html">kqcircuits.simulations.single_element_simulation</a><ul>
@@ -1048,110 +1067,52 @@
 <span class="c1"># (meetiqm.com/iqm-open-source-trademark-policy). IQM welcomes contributions to the code.</span>
 <span class="c1"># Please see our contribution agreements for individuals (meetiqm.com/iqm-individual-contributor-license-agreement)</span>
 <span class="c1"># and organizations (meetiqm.com/iqm-organization-contributor-license-agreement).</span>
-
-
-<span class="kn">import</span><span class="w"> </span><span class="nn">abc</span>
-
-<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
-
-<span class="kn">from</span><span class="w"> </span><span class="nn">kqcircuits.elements.element</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">kqcircuits.pya_resolver</span><span class="w"> </span><span class="kn">import</span> <span class="n">pya</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">kqcircuits.simulations.simulation</span><span class="w"> </span><span class="kn">import</span> <span class="n">Simulation</span><span class="p">,</span> <span class="n">get_simulation_layer_by_name</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">kqcircuits.simulations.abstract_simulation</span><span class="w"> </span><span class="kn">import</span> <span class="n">AbstractSimulation</span><span class="p">,</span> <span class="n">get_simulation_layer_by_name</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">kqcircuits.util.geometry_helper</span><span class="w"> </span><span class="kn">import</span> <span class="n">merge_points_and_match_on_edges</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">kqcircuits.util.parameters</span><span class="w"> </span><span class="kn">import</span> <span class="n">add_parameters_from</span>
 
 
 <div class="viewcode-block" id="CrossSectionSimulation">
 <a class="viewcode-back" href="../../../api/kqcircuits.simulations.cross_section_simulation.html#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation">[docs]</a>
-<span class="nd">@add_parameters_from</span><span class="p">(</span><span class="n">Simulation</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="s2">&quot;material_dict&quot;</span><span class="p">,</span> <span class="s2">&quot;extra_json_data&quot;</span><span class="p">)</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">CrossSectionSimulation</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Base class for cross-section simulation geometries.</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">CrossSectionSimulation</span><span class="p">(</span><span class="n">AbstractSimulation</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Base class for cross-section simulation models.</span>
 
-<span class="sd">    The geometry consist of 2-dimensional layers which are thought as cross sections of 3-dimensional geometry.</span>
+<span class="sd">    The model consist of 2-dimensional layers which are thought as cross sections of 3-dimensional geometry.</span>
 <span class="sd">    This allows for modeling waveguide-like geometries where the cross section is constant for relatively long segments.</span>
 
 <span class="sd">    This class is intended to be subclassed by a specific simulation implementation; The subclass should implement the</span>
 <span class="sd">    method &#39;build&#39; which defines the simulation geometry and material properties. The helper function &#39;insert_layer&#39;</span>
-<span class="sd">    should be called internally to build the geometry.</span>
+<span class="sd">    should be called internally to create layers.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
-    <span class="n">LIBRARY_NAME</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># This is needed by some methods inherited from Element.</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">layout</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize a CrossSectionSimulation.</span>
-
-<span class="sd">        The initializer parses parameters, creates a top cell, and then calls `self.build` to create</span>
-<span class="sd">        the simulation geometry.</span>
-
-<span class="sd">        Args:</span>
-<span class="sd">            layout: the layout on which to create the simulation</span>
-
-<span class="sd">        Keyword arguments:</span>
-<span class="sd">            `**kwargs`:</span>
-<span class="sd">                Any parameter can be passed as a keyword argument.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">if</span> <span class="n">layout</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">layout</span><span class="p">,</span> <span class="n">pya</span><span class="o">.</span><span class="n">Layout</span><span class="p">):</span>
-            <span class="n">error_text</span> <span class="o">=</span> <span class="s2">&quot;Cannot create simulation with invalid or nil layout.&quot;</span>
-            <span class="n">error</span> <span class="o">=</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">error_text</span><span class="p">)</span>
-            <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="n">error_text</span><span class="p">)</span>
-            <span class="k">raise</span> <span class="n">error</span>
-
-        <span class="bp">self</span><span class="o">.</span><span class="n">layout</span> <span class="o">=</span> <span class="n">layout</span>
-        <span class="n">schema</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">get_schema</span><span class="p">()</span>
-
-        <span class="c1"># Apply kwargs or default value</span>
-        <span class="k">for</span> <span class="n">parameter</span><span class="p">,</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">schema</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-            <span class="k">if</span> <span class="n">parameter</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span>
-                <span class="nb">setattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parameter</span><span class="p">,</span> <span class="n">kwargs</span><span class="p">[</span><span class="n">parameter</span><span class="p">])</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="nb">setattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parameter</span><span class="p">,</span> <span class="n">item</span><span class="o">.</span><span class="n">default</span><span class="p">)</span>
-
-        <span class="bp">self</span><span class="o">.</span><span class="n">cell</span> <span class="o">=</span> <span class="n">kwargs</span><span class="p">[</span><span class="s2">&quot;cell&quot;</span><span class="p">]</span> <span class="k">if</span> <span class="s2">&quot;cell&quot;</span> <span class="ow">in</span> <span class="n">kwargs</span> <span class="k">else</span> <span class="n">layout</span><span class="o">.</span><span class="n">create_cell</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
-
+    <span class="k">def</span><span class="w"> </span><span class="nf">_compute_simulation_data</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Builds the simulation model. Is called from __init__.&quot;&quot;&quot;</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">layers</span> <span class="o">=</span> <span class="p">{}</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">units</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;units&quot;</span><span class="p">,</span> <span class="s2">&quot;um&quot;</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">process_layers</span><span class="p">()</span>
-
-        <span class="bp">self</span><span class="o">.</span><span class="n">_geometry_key</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_compute_geometry_key</span><span class="p">()</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_geometry_hash</span> <span class="o">=</span> <span class="nb">hash</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_geometry_key</span><span class="p">)</span>
-
-    <span class="c1"># Inherit specific methods from Element</span>
-    <span class="n">get_schema</span> <span class="o">=</span> <span class="nb">classmethod</span><span class="p">(</span><span class="n">Element</span><span class="o">.</span><span class="n">get_schema</span><span class="o">.</span><span class="vm">__func__</span><span class="p">)</span>
-    <span class="n">get_layers</span> <span class="o">=</span> <span class="n">Simulation</span><span class="o">.</span><span class="n">get_layers</span>
-    <span class="n">get_parameters</span> <span class="o">=</span> <span class="n">Simulation</span><span class="o">.</span><span class="n">get_parameters</span>
-    <span class="n">is_metal</span> <span class="o">=</span> <span class="n">Simulation</span><span class="o">.</span><span class="n">is_metal</span>
-    <span class="n">get_material_dict</span> <span class="o">=</span> <span class="n">Simulation</span><span class="o">.</span><span class="n">get_material_dict</span>
-    <span class="n">check_material_dict</span> <span class="o">=</span> <span class="n">Simulation</span><span class="o">.</span><span class="n">check_material_dict</span>
-    <span class="n">get_refpoints</span> <span class="o">=</span> <span class="n">Simulation</span><span class="o">.</span><span class="n">get_refpoints</span>
-    <span class="n">geometry_equals_to</span> <span class="o">=</span> <span class="n">Simulation</span><span class="o">.</span><span class="n">geometry_equals_to</span>
-    <span class="n">_compute_geometry_key</span> <span class="o">=</span> <span class="n">Simulation</span><span class="o">.</span><span class="n">_compute_geometry_key</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_process_layers</span><span class="p">()</span>
 
 <div class="viewcode-block" id="CrossSectionSimulation.build">
 <a class="viewcode-back" href="../../../api/kqcircuits.simulations.cross_section_simulation.html#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.build">[docs]</a>
-    <span class="nd">@abc</span><span class="o">.</span><span class="n">abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Build simulation geometry.</span>
 
-<span class="sd">        This method is to be overridden, and the overriding method should create the geometry to be simulated.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span></div>
+<span class="sd">        This method is to be overridden, and the overriding method should describe self.layers needed for the simulation</span>
+<span class="sd">        model. It&#39;s recommended to use self.insert_layer to add new layers into the model.</span>
+<span class="sd">        &quot;&quot;&quot;</span></div>
 
 
-<div class="viewcode-block" id="CrossSectionSimulation.process_layers">
-<a class="viewcode-back" href="../../../api/kqcircuits.simulations.cross_section_simulation.html#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.process_layers">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">process_layers</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Process and check validity of self.layers. Is called after build method.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_process_layers</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Process self.layers into self._data. Is called after the build method.</span>
 
 <span class="sd">        Internally,</span>
-<span class="sd">        * call merge_points_and_match_on_edges to avoid small-scale geometry artifacts</span>
-<span class="sd">        * ignore layers with empty region</span>
+<span class="sd">        * call merge_points_and_match_on_edges to avoid small-scale geometry artifacts, modifies self.layers[&#39;region&#39;]</span>
 <span class="sd">        * check if &#39;excitation&#39; keywords are set correctly</span>
-<span class="sd">        * insert layer shapes to self.cell.shapes and replace &#39;region&#39; keyword with &#39;layer&#39; keyword.</span>
+<span class="sd">        * insert layer shapes to self.cell.shapes</span>
+<span class="sd">        * ignore layers with empty region</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">merge_points_and_match_on_edges</span><span class="p">([</span><span class="n">layer</span><span class="p">[</span><span class="s2">&quot;region&quot;</span><span class="p">]</span> <span class="k">for</span> <span class="n">layer</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">values</span><span class="p">()],</span> <span class="n">tolerance</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 
-        <span class="n">layers</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_data</span><span class="p">[</span><span class="s2">&quot;layers&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
         <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">data</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
             <span class="k">if</span> <span class="n">data</span><span class="p">[</span><span class="s2">&quot;region&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">is_empty</span><span class="p">():</span>
                 <span class="k">continue</span>  <span class="c1"># ignore layer with empty region</span>
@@ -1168,10 +1129,7 @@
             <span class="c1"># insert layer shape to self.cell.shapes and replace region keyword with layer keyword</span>
             <span class="n">layer_info</span> <span class="o">=</span> <span class="n">get_simulation_layer_by_name</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">cell</span><span class="o">.</span><span class="n">shapes</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">layer</span><span class="p">(</span><span class="n">layer_info</span><span class="p">))</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s2">&quot;region&quot;</span><span class="p">])</span>
-            <span class="n">layers</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;layer&quot;</span><span class="p">:</span> <span class="n">layer_info</span><span class="o">.</span><span class="n">layer</span><span class="p">,</span> <span class="o">**</span><span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">k</span> <span class="o">!=</span> <span class="s2">&quot;region&quot;</span><span class="p">}}</span>
-
-        <span class="bp">self</span><span class="o">.</span><span class="n">layers</span> <span class="o">=</span> <span class="n">layers</span></div>
-
+            <span class="bp">self</span><span class="o">.</span><span class="n">_data</span><span class="p">[</span><span class="s2">&quot;layers&quot;</span><span class="p">][</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;layer&quot;</span><span class="p">:</span> <span class="n">layer_info</span><span class="o">.</span><span class="n">layer</span><span class="p">,</span> <span class="o">**</span><span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">k</span> <span class="o">!=</span> <span class="s2">&quot;region&quot;</span><span class="p">}}</span>
 
 <div class="viewcode-block" id="CrossSectionSimulation.insert_layer">
 <a class="viewcode-back" href="../../../api/kqcircuits.simulations.cross_section_simulation.html#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.insert_layer">[docs]</a>
@@ -1198,23 +1156,6 @@
         <span class="k">for</span> <span class="n">layer</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
             <span class="n">region</span> <span class="o">-=</span> <span class="n">layer</span><span class="p">[</span><span class="s2">&quot;region&quot;</span><span class="p">]</span>
         <span class="k">return</span> <span class="n">region</span></div>
-
-
-<div class="viewcode-block" id="CrossSectionSimulation.get_simulation_data">
-<a class="viewcode-back" href="../../../api/kqcircuits.simulations.cross_section_simulation.html#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.get_simulation_data">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">get_simulation_data</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the simulation data in dictionary form.</span>
-
-<span class="sd">        Returns:</span>
-<span class="sd">            dictionary of relevant parameters for simulation</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">simulation_data</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="s2">&quot;simulation_name&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
-            <span class="s2">&quot;units&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">units</span><span class="p">,</span>
-            <span class="s2">&quot;layers&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">layers</span><span class="p">,</span>
-            <span class="s2">&quot;material_dict&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">check_material_dict</span><span class="p">(),</span>
-        <span class="p">}</span>
-        <span class="k">return</span> <span class="n">simulation_data</span></div>
 </div>
 
 </pre></div>

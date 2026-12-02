@@ -25,7 +25,7 @@
     <link rel="author" title="About these documents" href="../about.html" />
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="kqcircuits.simulations.empty_simulation" href="kqcircuits.simulations.empty_simulation.html" />
+    <link rel="next" title="kqcircuits.simulations.gds_simulation" href="kqcircuits.simulations.gds_simulation.html" />
     <link rel="prev" title="kqcircuits.simulations.airbridges_sim" href="kqcircuits.simulations.airbridges_sim.html" /> 
 </head>
 
@@ -259,6 +259,14 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../developer/coding_style.html">Coding Style</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer/precommit.html">Pre-commit Hooks</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../developer/precommit.html#installation">Installation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/precommit.html#running-hooks-manually">Running hooks manually</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/precommit.html#updating-hooks">Updating hooks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/precommit.html#security-considerations">Security considerations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/precommit.html#pycharm-configuration">PyCharm configuration</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="../developer/documentation.html">Documentation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../contributing.html">Contributing</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../contributing.html#versioning">Versioning</a></li>
@@ -631,6 +639,11 @@
 <li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.export.html#module-kqcircuits.simulations.export">Module contents</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.abstract_simulation.html">kqcircuits.simulations.abstract_simulation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.abstract_simulation.html#kqcircuits.simulations.abstract_simulation.get_simulation_layer_by_name"><code class="docutils literal notranslate"><span class="pre">get_simulation_layer_by_name()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.abstract_simulation.html#kqcircuits.simulations.abstract_simulation.AbstractSimulation"><code class="docutils literal notranslate"><span class="pre">AbstractSimulation</span></code></a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.airbridges_sim.html">kqcircuits.simulations.airbridges_sim</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.airbridges_sim.html#kqcircuits.simulations.airbridges_sim.AirbridgesSim"><code class="docutils literal notranslate"><span class="pre">AirbridgesSim</span></code></a></li>
 </ul>
@@ -639,8 +652,12 @@
 <li class="toctree-l4"><a class="reference internal" href="#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation"><code class="docutils literal notranslate"><span class="pre">CrossSectionSimulation</span></code></a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.empty_simulation.html">kqcircuits.simulations.empty_simulation</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.empty_simulation.html#kqcircuits.simulations.empty_simulation.EmptySimulation"><code class="docutils literal notranslate"><span class="pre">EmptySimulation</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.gds_simulation.html">kqcircuits.simulations.gds_simulation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.gds_simulation.html#kqcircuits.simulations.gds_simulation.GdsSimulation"><code class="docutils literal notranslate"><span class="pre">GdsSimulation</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.layered_simulation.html">kqcircuits.simulations.layered_simulation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.layered_simulation.html#kqcircuits.simulations.layered_simulation.LayeredSimulation"><code class="docutils literal notranslate"><span class="pre">LayeredSimulation</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.partition_region.html">kqcircuits.simulations.partition_region</a><ul>
@@ -659,9 +676,11 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.simulation.html">kqcircuits.simulations.simulation</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.get_simulation_layer_by_name"><code class="docutils literal notranslate"><span class="pre">get_simulation_layer_by_name()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.to_1d_list"><code class="docutils literal notranslate"><span class="pre">to_1d_list()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation"><code class="docutils literal notranslate"><span class="pre">Simulation</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.simulation_from_cell.html">kqcircuits.simulations.simulation_from_cell</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation_from_cell.html#kqcircuits.simulations.simulation_from_cell.simulation_from_cell"><code class="docutils literal notranslate"><span class="pre">simulation_from_cell()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.single_element_simulation.html">kqcircuits.simulations.single_element_simulation</a><ul>
@@ -1034,104 +1053,30 @@
 <span id="kqcircuits-simulations-cross-section-simulation"></span><h1>kqcircuits.simulations.cross_section_simulation<a class="headerlink" href="#module-kqcircuits.simulations.cross_section_simulation" title="Link to this heading"></a></h1>
 <dl class="py class">
 <dt class="sig sig-object py" id="kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">kqcircuits.simulations.cross_section_simulation.</span></span><span class="sig-name descname"><span class="pre">CrossSectionSimulation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layout</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/kqcircuits/simulations/cross_section_simulation.html#CrossSectionSimulation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation" title="Link to this definition"></a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>Base class for cross-section simulation geometries.</p>
-<p>The geometry consist of 2-dimensional layers which are thought as cross sections of 3-dimensional geometry.
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">kqcircuits.simulations.cross_section_simulation.</span></span><span class="sig-name descname"><span class="pre">CrossSectionSimulation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layout</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cell</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/kqcircuits/simulations/cross_section_simulation.html#CrossSectionSimulation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="kqcircuits.simulations.abstract_simulation.html#kqcircuits.simulations.abstract_simulation.AbstractSimulation" title="kqcircuits.simulations.abstract_simulation.AbstractSimulation"><code class="xref py py-class docutils literal notranslate"><span class="pre">AbstractSimulation</span></code></a></p>
+<p>Base class for cross-section simulation models.</p>
+<p>The model consist of 2-dimensional layers which are thought as cross sections of 3-dimensional geometry.
 This allows for modeling waveguide-like geometries where the cross section is constant for relatively long segments.</p>
 <p>This class is intended to be subclassed by a specific simulation implementation; The subclass should implement the
 method ‘build’ which defines the simulation geometry and material properties. The helper function ‘insert_layer’
-should be called internally to build the geometry.</p>
-<p>Initialize a CrossSectionSimulation.</p>
-<p>The initializer parses parameters, creates a top cell, and then calls <cite>self.build</cite> to create
-the simulation geometry.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>layout</strong> – the layout on which to create the simulation</p>
-</dd>
-<dt class="field-even">Keyword Arguments<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>**kwargs</strong> – Any parameter can be passed as a keyword argument.</p>
-</dd>
-</dl>
-<dl class="py attribute">
-<dt class="sig sig-object py" id="kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.LIBRARY_NAME">
-<span class="sig-name descname"><span class="pre">LIBRARY_NAME</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.LIBRARY_NAME" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.get_schema">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_schema</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">noparents</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">abstract_class</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.get_schema" title="Link to this definition"></a></dt>
-<dd><p>Returns the combined parameters of the class “cls” and all its ancestor classes.</p>
+should be called internally to create layers.</p>
+<p>Common constructor for simulation classes.</p>
+<p>Any parameter can be passed as a keyword argument.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>noparents</strong> – If True then only return the parameters of “cls”, not including ancestors.</p></li>
-<li><p><strong>abstract_class</strong> – Return parameters up to this abstract class if specified.</p></li>
+<li><p><strong>layout</strong> – the layout on which to create the simulation</p></li>
+<li><p><strong>cell</strong> – top cell for the simulation. If not given, a new cell will be created.</p></li>
 </ul>
 </dd>
 </dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.get_layers">
-<span class="sig-name descname"><span class="pre">get_layers</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.get_layers" title="Link to this definition"></a></dt>
-<dd><p>Returns simulation layer numbers in list. Only return layers that are in use.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.get_parameters">
-<span class="sig-name descname"><span class="pre">get_parameters</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.get_parameters" title="Link to this definition"></a></dt>
-<dd><p>Return dictionary with all parameters and their values.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.is_metal">
-<span class="sig-name descname"><span class="pre">is_metal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">material</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.is_metal" title="Link to this definition"></a></dt>
-<dd><p>Return True if material is metal and False otherwise</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.get_material_dict">
-<span class="sig-name descname"><span class="pre">get_material_dict</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.get_material_dict" title="Link to this definition"></a></dt>
-<dd><p>Return material_dict as dictionary.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.check_material_dict">
-<span class="sig-name descname"><span class="pre">check_material_dict</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.check_material_dict" title="Link to this definition"></a></dt>
-<dd><p>Check that used materials are defined in material_dict and return material_dict as dictionary.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.get_refpoints">
-<span class="sig-name descname"><span class="pre">get_refpoints</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cell</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cell_transf=r0</span> <span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rec_levels=None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.get_refpoints" title="Link to this definition"></a></dt>
-<dd><p>See <cite>get_refpoints</cite>.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.geometry_equals_to">
-<span class="sig-name descname"><span class="pre">geometry_equals_to</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.geometry_equals_to" title="Link to this definition"></a></dt>
-<dd><p>Compare Simulation geometry to another Simulation.</p>
-<p>For Simulations to be considered equal, all data used in <cite>_compute_geometry_key</cite> should match.
-Notable exception of parameter which is not compared is self.name</p>
-</dd></dl>
-
 <dl class="py method">
 <dt class="sig sig-object py" id="kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.build">
-<em class="property"><span class="pre">abstract</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">build</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/kqcircuits/simulations/cross_section_simulation.html#CrossSectionSimulation.build"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.build" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">build</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/kqcircuits/simulations/cross_section_simulation.html#CrossSectionSimulation.build"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.build" title="Link to this definition"></a></dt>
 <dd><p>Build simulation geometry.</p>
-<p>This method is to be overridden, and the overriding method should create the geometry to be simulated.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.process_layers">
-<span class="sig-name descname"><span class="pre">process_layers</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/kqcircuits/simulations/cross_section_simulation.html#CrossSectionSimulation.process_layers"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.process_layers" title="Link to this definition"></a></dt>
-<dd><p>Process and check validity of self.layers. Is called after build method.</p>
-<p>Internally,
-* call merge_points_and_match_on_edges to avoid small-scale geometry artifacts
-* ignore layers with empty region
-* check if ‘excitation’ keywords are set correctly
-* insert layer shapes to self.cell.shapes and replace ‘region’ keyword with ‘layer’ keyword.</p>
+<p>This method is to be overridden, and the overriding method should describe self.layers needed for the simulation
+model. It’s recommended to use self.insert_layer to add new layers into the model.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -1152,25 +1097,8 @@ Notable exception of parameter which is not compared is self.name</p>
 <dd><p>Return region inside bbox that is not covered yet by layers.</p>
 </dd></dl>
 
-<dl class="py method">
-<dt class="sig sig-object py" id="kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.get_simulation_data">
-<span class="sig-name descname"><span class="pre">get_simulation_data</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/kqcircuits/simulations/cross_section_simulation.html#CrossSectionSimulation.get_simulation_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.get_simulation_data" title="Link to this definition"></a></dt>
-<dd><p>Return the simulation data in dictionary form.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>dictionary of relevant parameters for simulation</p>
-</dd>
-</dl>
 </dd></dl>
 
-</dd></dl>
-
-<strong>PCell parameters:</strong><div class="line"><br /></div>
-<ul class="simple">
-<li><p><strong>name</strong><em> (String)</em><span> - Name of the simulation</span><em>, default=</em><code class="docutils literal notranslate"><span class="pre">Simulation</span></code></p></li>
-<li><p><strong>material_dict</strong><em> (String)</em><span> - Contains the material names as keys and material properties as values. If the material property has positive value for keyword ‘conductivity’, the material is considered as metal. Otherwise, the material is considered as dielectric. The material names ‘vacuum’ and ‘pec’ (perfect electric conductor) are excluded and they can be used without defining them explicitly. The property keyword ‘permittivity’ is fully supported and keywords ‘conductivity’, ‘dielectric_loss_tangent’, ‘permeability’, ‘magnetic_loss_tangent’, and ‘london_penetration_depth’ are partly supported depending on the solver.</span><em>, default=</em><code class="docutils literal notranslate"><span class="pre">{'silicon':</span> <span class="pre">{'permittivity':</span> <span class="pre">11.45}}</span></code></p></li>
-<li><p><strong>extra_json_data</strong><em> (None)</em><span> - This field may be used to store ‘virtual’ parameters useful for your simulations</span><em>, default=</em><code class="docutils literal notranslate"><span class="pre">None</span></code></p></li>
-</ul>
 <img alt="../_images/kqcircuits.simulations.cross_section_simulation.png" src="../_images/kqcircuits.simulations.cross_section_simulation.png" />
 </section>
 
@@ -1179,7 +1107,7 @@ Notable exception of parameter which is not compared is self.name</p>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="kqcircuits.simulations.airbridges_sim.html" class="btn btn-neutral float-left" title="kqcircuits.simulations.airbridges_sim" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="kqcircuits.simulations.empty_simulation.html" class="btn btn-neutral float-right" title="kqcircuits.simulations.empty_simulation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="kqcircuits.simulations.gds_simulation.html" class="btn btn-neutral float-right" title="kqcircuits.simulations.gds_simulation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

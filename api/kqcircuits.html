@@ -259,6 +259,14 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../developer/coding_style.html">Coding Style</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer/precommit.html">Pre-commit Hooks</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../developer/precommit.html#installation">Installation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/precommit.html#running-hooks-manually">Running hooks manually</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/precommit.html#updating-hooks">Updating hooks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/precommit.html#security-considerations">Security considerations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/precommit.html#pycharm-configuration">PyCharm configuration</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="../developer/documentation.html">Documentation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../contributing.html">Contributing</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../contributing.html#versioning">Versioning</a></li>
@@ -631,6 +639,11 @@
 <li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.export.html#module-kqcircuits.simulations.export">Module contents</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.abstract_simulation.html">kqcircuits.simulations.abstract_simulation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.abstract_simulation.html#kqcircuits.simulations.abstract_simulation.get_simulation_layer_by_name"><code class="docutils literal notranslate"><span class="pre">get_simulation_layer_by_name()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.abstract_simulation.html#kqcircuits.simulations.abstract_simulation.AbstractSimulation"><code class="docutils literal notranslate"><span class="pre">AbstractSimulation</span></code></a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.airbridges_sim.html">kqcircuits.simulations.airbridges_sim</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.airbridges_sim.html#kqcircuits.simulations.airbridges_sim.AirbridgesSim"><code class="docutils literal notranslate"><span class="pre">AirbridgesSim</span></code></a></li>
 </ul>
@@ -639,8 +652,12 @@
 <li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.cross_section_simulation.html#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation"><code class="docutils literal notranslate"><span class="pre">CrossSectionSimulation</span></code></a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.empty_simulation.html">kqcircuits.simulations.empty_simulation</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.empty_simulation.html#kqcircuits.simulations.empty_simulation.EmptySimulation"><code class="docutils literal notranslate"><span class="pre">EmptySimulation</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.gds_simulation.html">kqcircuits.simulations.gds_simulation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.gds_simulation.html#kqcircuits.simulations.gds_simulation.GdsSimulation"><code class="docutils literal notranslate"><span class="pre">GdsSimulation</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.layered_simulation.html">kqcircuits.simulations.layered_simulation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.layered_simulation.html#kqcircuits.simulations.layered_simulation.LayeredSimulation"><code class="docutils literal notranslate"><span class="pre">LayeredSimulation</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.partition_region.html">kqcircuits.simulations.partition_region</a><ul>
@@ -659,9 +676,11 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.simulation.html">kqcircuits.simulations.simulation</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.get_simulation_layer_by_name"><code class="docutils literal notranslate"><span class="pre">get_simulation_layer_by_name()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.to_1d_list"><code class="docutils literal notranslate"><span class="pre">to_1d_list()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation"><code class="docutils literal notranslate"><span class="pre">Simulation</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.simulation_from_cell.html">kqcircuits.simulations.simulation_from_cell</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation_from_cell.html#kqcircuits.simulations.simulation_from_cell.simulation_from_cell"><code class="docutils literal notranslate"><span class="pre">simulation_from_cell()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.single_element_simulation.html">kqcircuits.simulations.single_element_simulation</a><ul>
@@ -1442,7 +1461,6 @@
 <li class="toctree-l2"><a class="reference internal" href="kqcircuits.elements.circular_capacitor.html">kqcircuits.elements.circular_capacitor</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="kqcircuits.elements.circular_capacitor.html#kqcircuits.elements.circular_capacitor.CircularCapacitor"><code class="docutils literal notranslate"><span class="pre">CircularCapacitor</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="kqcircuits.elements.circular_capacitor.html#kqcircuits.elements.circular_capacitor.CircularCapacitor.build"><code class="docutils literal notranslate"><span class="pre">CircularCapacitor.build()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.elements.circular_capacitor.html#kqcircuits.elements.circular_capacitor.CircularCapacitor.get_sim_ports"><code class="docutils literal notranslate"><span class="pre">CircularCapacitor.get_sim_ports()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -1503,7 +1521,6 @@
 <li class="toctree-l4"><a class="reference internal" href="kqcircuits.elements.finger_capacitor_square.html#kqcircuits.elements.finger_capacitor_square.FingerCapacitorSquare.finger_area_length"><code class="docutils literal notranslate"><span class="pre">FingerCapacitorSquare.finger_area_length()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="kqcircuits.elements.finger_capacitor_square.html#kqcircuits.elements.finger_capacitor_square.FingerCapacitorSquare.cut_region"><code class="docutils literal notranslate"><span class="pre">FingerCapacitorSquare.cut_region()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="kqcircuits.elements.finger_capacitor_square.html#kqcircuits.elements.finger_capacitor_square.FingerCapacitorSquare.add_waveguides"><code class="docutils literal notranslate"><span class="pre">FingerCapacitorSquare.add_waveguides()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.elements.finger_capacitor_square.html#kqcircuits.elements.finger_capacitor_square.FingerCapacitorSquare.get_sim_ports"><code class="docutils literal notranslate"><span class="pre">FingerCapacitorSquare.get_sim_ports()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -1567,7 +1584,6 @@
 <li class="toctree-l4"><a class="reference internal" href="kqcircuits.elements.smooth_capacitor.html#kqcircuits.elements.smooth_capacitor.SmoothCapacitor.middle_gap_fill"><code class="docutils literal notranslate"><span class="pre">SmoothCapacitor.middle_gap_fill()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="kqcircuits.elements.smooth_capacitor.html#kqcircuits.elements.smooth_capacitor.SmoothCapacitor.insert_wg_joint"><code class="docutils literal notranslate"><span class="pre">SmoothCapacitor.insert_wg_joint()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="kqcircuits.elements.smooth_capacitor.html#kqcircuits.elements.smooth_capacitor.SmoothCapacitor.build"><code class="docutils literal notranslate"><span class="pre">SmoothCapacitor.build()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.elements.smooth_capacitor.html#kqcircuits.elements.smooth_capacitor.SmoothCapacitor.get_sim_ports"><code class="docutils literal notranslate"><span class="pre">SmoothCapacitor.get_sim_ports()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -1576,7 +1592,6 @@
 <li class="toctree-l3"><a class="reference internal" href="kqcircuits.elements.spiral_capacitor.html#kqcircuits.elements.spiral_capacitor.SpiralCapacitor"><code class="docutils literal notranslate"><span class="pre">SpiralCapacitor</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="kqcircuits.elements.spiral_capacitor.html#kqcircuits.elements.spiral_capacitor.SpiralCapacitor.can_create_from_shape_impl"><code class="docutils literal notranslate"><span class="pre">SpiralCapacitor.can_create_from_shape_impl()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="kqcircuits.elements.spiral_capacitor.html#kqcircuits.elements.spiral_capacitor.SpiralCapacitor.build"><code class="docutils literal notranslate"><span class="pre">SpiralCapacitor.build()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.elements.spiral_capacitor.html#kqcircuits.elements.spiral_capacitor.SpiralCapacitor.get_sim_ports"><code class="docutils literal notranslate"><span class="pre">SpiralCapacitor.get_sim_ports()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -2047,6 +2062,7 @@
 <li class="toctree-l6"><a class="reference internal" href="kqcircuits.simulations.export.cross_section.cut_simulation.html#kqcircuits.simulations.export.cross_section.cut_simulation.CutSimulation.process_geometry"><code class="docutils literal notranslate"><span class="pre">CutSimulation.process_geometry()</span></code></a></li>
 <li class="toctree-l6"><a class="reference internal" href="kqcircuits.simulations.export.cross_section.cut_simulation.html#kqcircuits.simulations.export.cross_section.cut_simulation.CutSimulation.limited_region"><code class="docutils literal notranslate"><span class="pre">CutSimulation.limited_region()</span></code></a></li>
 <li class="toctree-l6"><a class="reference internal" href="kqcircuits.simulations.export.cross_section.cut_simulation.html#kqcircuits.simulations.export.cross_section.cut_simulation.CutSimulation.insert_cross_section_layers"><code class="docutils literal notranslate"><span class="pre">CutSimulation.insert_cross_section_layers()</span></code></a></li>
+<li class="toctree-l6"><a class="reference internal" href="kqcircuits.simulations.export.cross_section.cut_simulation.html#kqcircuits.simulations.export.cross_section.cut_simulation.CutSimulation.get_source_layers"><code class="docutils literal notranslate"><span class="pre">CutSimulation.get_source_layers()</span></code></a></li>
 <li class="toctree-l6"><a class="reference internal" href="kqcircuits.simulations.export.cross_section.cut_simulation.html#kqcircuits.simulations.export.cross_section.cut_simulation.CutSimulation.insert_sheet_metals"><code class="docutils literal notranslate"><span class="pre">CutSimulation.insert_sheet_metals()</span></code></a></li>
 <li class="toctree-l6"><a class="reference internal" href="kqcircuits.simulations.export.cross_section.cut_simulation.html#kqcircuits.simulations.export.cross_section.cut_simulation.CutSimulation.get_partition_regions"><code class="docutils literal notranslate"><span class="pre">CutSimulation.get_partition_regions()</span></code></a></li>
 <li class="toctree-l6"><a class="reference internal" href="kqcircuits.simulations.export.cross_section.cut_simulation.html#kqcircuits.simulations.export.cross_section.cut_simulation.CutSimulation.apply_partition_regions"><code class="docutils literal notranslate"><span class="pre">CutSimulation.apply_partition_regions()</span></code></a></li>
@@ -2244,7 +2260,7 @@
 <li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.export.simulation_validate.html#kqcircuits.simulations.export.simulation_validate.check_tls_sheets_by_solution"><code class="docutils literal notranslate"><span class="pre">check_tls_sheets_by_solution()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.export.simulation_validate.html#kqcircuits.simulations.export.simulation_validate.check_elmer_solver_options"><code class="docutils literal notranslate"><span class="pre">check_elmer_solver_options()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.export.simulation_validate.html#kqcircuits.simulations.export.simulation_validate.recursive_all"><code class="docutils literal notranslate"><span class="pre">recursive_all()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.export.simulation_validate.html#kqcircuits.simulations.export.simulation_validate.get_port_names"><code class="docutils literal notranslate"><span class="pre">get_port_names()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.export.simulation_validate.html#kqcircuits.simulations.export.simulation_validate.get_port_types"><code class="docutils literal notranslate"><span class="pre">get_port_types()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.export.simulation_validate.html#kqcircuits.simulations.export.simulation_validate.ValidateSimError"><code class="docutils literal notranslate"><span class="pre">ValidateSimError</span></code></a></li>
 </ul>
 </li>
@@ -2259,10 +2275,25 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.export.util.html">kqcircuits.simulations.export.util</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.export.util.html#kqcircuits.simulations.export.util.find_edge_from_point_in_polygons"><code class="docutils literal notranslate"><span class="pre">find_edge_from_point_in_polygons()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.export.util.html#kqcircuits.simulations.export.util.get_enclosing_polygon"><code class="docutils literal notranslate"><span class="pre">get_enclosing_polygon()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.export.html#module-kqcircuits.simulations.export">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="kqcircuits.simulations.abstract_simulation.html">kqcircuits.simulations.abstract_simulation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.abstract_simulation.html#kqcircuits.simulations.abstract_simulation.get_simulation_layer_by_name"><code class="docutils literal notranslate"><span class="pre">get_simulation_layer_by_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.abstract_simulation.html#kqcircuits.simulations.abstract_simulation.AbstractSimulation"><code class="docutils literal notranslate"><span class="pre">AbstractSimulation</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.abstract_simulation.html#kqcircuits.simulations.abstract_simulation.AbstractSimulation.LIBRARY_NAME"><code class="docutils literal notranslate"><span class="pre">AbstractSimulation.LIBRARY_NAME</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.abstract_simulation.html#kqcircuits.simulations.abstract_simulation.AbstractSimulation.get_schema"><code class="docutils literal notranslate"><span class="pre">AbstractSimulation.get_schema()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.abstract_simulation.html#kqcircuits.simulations.abstract_simulation.AbstractSimulation.geometry_equals_to"><code class="docutils literal notranslate"><span class="pre">AbstractSimulation.geometry_equals_to()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.abstract_simulation.html#kqcircuits.simulations.abstract_simulation.AbstractSimulation.get_material_dict"><code class="docutils literal notranslate"><span class="pre">AbstractSimulation.get_material_dict()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.abstract_simulation.html#kqcircuits.simulations.abstract_simulation.AbstractSimulation.check_material_dict"><code class="docutils literal notranslate"><span class="pre">AbstractSimulation.check_material_dict()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.abstract_simulation.html#kqcircuits.simulations.abstract_simulation.AbstractSimulation.is_metal"><code class="docutils literal notranslate"><span class="pre">AbstractSimulation.is_metal()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.abstract_simulation.html#kqcircuits.simulations.abstract_simulation.AbstractSimulation.get_parameters"><code class="docutils literal notranslate"><span class="pre">AbstractSimulation.get_parameters()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.abstract_simulation.html#kqcircuits.simulations.abstract_simulation.AbstractSimulation.get_simulation_data"><code class="docutils literal notranslate"><span class="pre">AbstractSimulation.get_simulation_data()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.abstract_simulation.html#kqcircuits.simulations.abstract_simulation.AbstractSimulation.get_layers"><code class="docutils literal notranslate"><span class="pre">AbstractSimulation.get_layers()</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="kqcircuits.simulations.airbridges_sim.html">kqcircuits.simulations.airbridges_sim</a><ul>
@@ -2274,28 +2305,32 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="kqcircuits.simulations.cross_section_simulation.html">kqcircuits.simulations.cross_section_simulation</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.cross_section_simulation.html#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation"><code class="docutils literal notranslate"><span class="pre">CrossSectionSimulation</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.cross_section_simulation.html#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.LIBRARY_NAME"><code class="docutils literal notranslate"><span class="pre">CrossSectionSimulation.LIBRARY_NAME</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.cross_section_simulation.html#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.get_schema"><code class="docutils literal notranslate"><span class="pre">CrossSectionSimulation.get_schema()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.cross_section_simulation.html#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.get_layers"><code class="docutils literal notranslate"><span class="pre">CrossSectionSimulation.get_layers()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.cross_section_simulation.html#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.get_parameters"><code class="docutils literal notranslate"><span class="pre">CrossSectionSimulation.get_parameters()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.cross_section_simulation.html#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.is_metal"><code class="docutils literal notranslate"><span class="pre">CrossSectionSimulation.is_metal()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.cross_section_simulation.html#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.get_material_dict"><code class="docutils literal notranslate"><span class="pre">CrossSectionSimulation.get_material_dict()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.cross_section_simulation.html#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.check_material_dict"><code class="docutils literal notranslate"><span class="pre">CrossSectionSimulation.check_material_dict()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.cross_section_simulation.html#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.get_refpoints"><code class="docutils literal notranslate"><span class="pre">CrossSectionSimulation.get_refpoints()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.cross_section_simulation.html#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.geometry_equals_to"><code class="docutils literal notranslate"><span class="pre">CrossSectionSimulation.geometry_equals_to()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.cross_section_simulation.html#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.build"><code class="docutils literal notranslate"><span class="pre">CrossSectionSimulation.build()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.cross_section_simulation.html#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.process_layers"><code class="docutils literal notranslate"><span class="pre">CrossSectionSimulation.process_layers()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.cross_section_simulation.html#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.insert_layer"><code class="docutils literal notranslate"><span class="pre">CrossSectionSimulation.insert_layer()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.cross_section_simulation.html#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.restrict_layer_regions"><code class="docutils literal notranslate"><span class="pre">CrossSectionSimulation.restrict_layer_regions()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.cross_section_simulation.html#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.get_unfilled_region"><code class="docutils literal notranslate"><span class="pre">CrossSectionSimulation.get_unfilled_region()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.cross_section_simulation.html#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.get_simulation_data"><code class="docutils literal notranslate"><span class="pre">CrossSectionSimulation.get_simulation_data()</span></code></a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="kqcircuits.simulations.empty_simulation.html">kqcircuits.simulations.empty_simulation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.empty_simulation.html#kqcircuits.simulations.empty_simulation.EmptySimulation"><code class="docutils literal notranslate"><span class="pre">EmptySimulation</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.empty_simulation.html#kqcircuits.simulations.empty_simulation.EmptySimulation.build"><code class="docutils literal notranslate"><span class="pre">EmptySimulation.build()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="kqcircuits.simulations.gds_simulation.html">kqcircuits.simulations.gds_simulation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.gds_simulation.html#kqcircuits.simulations.gds_simulation.GdsSimulation"><code class="docutils literal notranslate"><span class="pre">GdsSimulation</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.gds_simulation.html#kqcircuits.simulations.gds_simulation.GdsSimulation.build"><code class="docutils literal notranslate"><span class="pre">GdsSimulation.build()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.gds_simulation.html#kqcircuits.simulations.gds_simulation.GdsSimulation.create_geometry"><code class="docutils literal notranslate"><span class="pre">GdsSimulation.create_geometry()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="kqcircuits.simulations.layered_simulation.html">kqcircuits.simulations.layered_simulation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.layered_simulation.html#kqcircuits.simulations.layered_simulation.LayeredSimulation"><code class="docutils literal notranslate"><span class="pre">LayeredSimulation</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.layered_simulation.html#kqcircuits.simulations.layered_simulation.LayeredSimulation.create_geometry"><code class="docutils literal notranslate"><span class="pre">LayeredSimulation.create_geometry()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.layered_simulation.html#kqcircuits.simulations.layered_simulation.LayeredSimulation.simplified_region"><code class="docutils literal notranslate"><span class="pre">LayeredSimulation.simplified_region()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.layered_simulation.html#kqcircuits.simulations.layered_simulation.LayeredSimulation.insert_layer"><code class="docutils literal notranslate"><span class="pre">LayeredSimulation.insert_layer()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.layered_simulation.html#kqcircuits.simulations.layered_simulation.LayeredSimulation.insert_drop_down_layers"><code class="docutils literal notranslate"><span class="pre">LayeredSimulation.insert_drop_down_layers()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.layered_simulation.html#kqcircuits.simulations.layered_simulation.LayeredSimulation.altitude"><code class="docutils literal notranslate"><span class="pre">LayeredSimulation.altitude()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.layered_simulation.html#kqcircuits.simulations.layered_simulation.LayeredSimulation.get_parameters"><code class="docutils literal notranslate"><span class="pre">LayeredSimulation.get_parameters()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.layered_simulation.html#kqcircuits.simulations.layered_simulation.LayeredSimulation.get_partition_regions"><code class="docutils literal notranslate"><span class="pre">LayeredSimulation.get_partition_regions()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.layered_simulation.html#kqcircuits.simulations.layered_simulation.LayeredSimulation.visualise_region"><code class="docutils literal notranslate"><span class="pre">LayeredSimulation.visualise_region()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -2329,14 +2364,7 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="kqcircuits.simulations.simulation.html">kqcircuits.simulations.simulation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.get_simulation_layer_by_name"><code class="docutils literal notranslate"><span class="pre">get_simulation_layer_by_name()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.to_1d_list"><code class="docutils literal notranslate"><span class="pre">to_1d_list()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation"><code class="docutils literal notranslate"><span class="pre">Simulation</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.LIBRARY_NAME"><code class="docutils literal notranslate"><span class="pre">Simulation.LIBRARY_NAME</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.ports"><code class="docutils literal notranslate"><span class="pre">Simulation.ports</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.from_cell"><code class="docutils literal notranslate"><span class="pre">Simulation.from_cell()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.build"><code class="docutils literal notranslate"><span class="pre">Simulation.build()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.get_schema"><code class="docutils literal notranslate"><span class="pre">Simulation.get_schema()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.face"><code class="docutils literal notranslate"><span class="pre">Simulation.face()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.insert_cell"><code class="docutils literal notranslate"><span class="pre">Simulation.insert_cell()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.get_refpoints"><code class="docutils literal notranslate"><span class="pre">Simulation.get_refpoints()</span></code></a></li>
@@ -2344,39 +2372,27 @@
 <li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.get_layer"><code class="docutils literal notranslate"><span class="pre">Simulation.get_layer()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.pcell_params_by_name"><code class="docutils literal notranslate"><span class="pre">Simulation.pcell_params_by_name()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.stack"><code class="docutils literal notranslate"><span class="pre">Simulation.stack</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.face_stack_list_of_lists"><code class="docutils literal notranslate"><span class="pre">Simulation.face_stack_list_of_lists()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.ith_value"><code class="docutils literal notranslate"><span class="pre">Simulation.ith_value()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.face_z_levels"><code class="docutils literal notranslate"><span class="pre">Simulation.face_z_levels()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.region_from_layer"><code class="docutils literal notranslate"><span class="pre">Simulation.region_from_layer()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.simplified_region"><code class="docutils literal notranslate"><span class="pre">Simulation.simplified_region()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.insert_layer"><code class="docutils literal notranslate"><span class="pre">Simulation.insert_layer()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.insert_stacked_up_layers"><code class="docutils literal notranslate"><span class="pre">Simulation.insert_stacked_up_layers()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.insert_layers_between_faces"><code class="docutils literal notranslate"><span class="pre">Simulation.insert_layers_between_faces()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.is_metal"><code class="docutils literal notranslate"><span class="pre">Simulation.is_metal()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.split_metal_layers_by_excitation"><code class="docutils literal notranslate"><span class="pre">Simulation.split_metal_layers_by_excitation()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.create_simulation_layers"><code class="docutils literal notranslate"><span class="pre">Simulation.create_simulation_layers()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.produce_layers"><code class="docutils literal notranslate"><span class="pre">Simulation.produce_layers()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.warn_of_small_shapes"><code class="docutils literal notranslate"><span class="pre">Simulation.warn_of_small_shapes()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.ground_grid_region"><code class="docutils literal notranslate"><span class="pre">Simulation.ground_grid_region()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.produce_waveguide_to_port"><code class="docutils literal notranslate"><span class="pre">Simulation.produce_waveguide_to_port()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.get_parameters"><code class="docutils literal notranslate"><span class="pre">Simulation.get_parameters()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.etched_line"><code class="docutils literal notranslate"><span class="pre">Simulation.etched_line()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.get_port_data"><code class="docutils literal notranslate"><span class="pre">Simulation.get_port_data()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.get_material_dict"><code class="docutils literal notranslate"><span class="pre">Simulation.get_material_dict()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.check_material_dict"><code class="docutils literal notranslate"><span class="pre">Simulation.check_material_dict()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.get_simulation_data"><code class="docutils literal notranslate"><span class="pre">Simulation.get_simulation_data()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.get_layers"><code class="docutils literal notranslate"><span class="pre">Simulation.get_layers()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.get_partition_regions"><code class="docutils literal notranslate"><span class="pre">Simulation.get_partition_regions()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.delete_instances"><code class="docutils literal notranslate"><span class="pre">Simulation.delete_instances()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.visualise_region"><code class="docutils literal notranslate"><span class="pre">Simulation.visualise_region()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.visualise_ports"><code class="docutils literal notranslate"><span class="pre">Simulation.visualise_ports()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.face_id_across_vac"><code class="docutils literal notranslate"><span class="pre">Simulation.face_id_across_vac()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.face_across_vac"><code class="docutils literal notranslate"><span class="pre">Simulation.face_across_vac()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.face_id_across_sub"><code class="docutils literal notranslate"><span class="pre">Simulation.face_id_across_sub()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.face_across_sub"><code class="docutils literal notranslate"><span class="pre">Simulation.face_across_sub()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.geometry_equals_to"><code class="docutils literal notranslate"><span class="pre">Simulation.geometry_equals_to()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.build"><code class="docutils literal notranslate"><span class="pre">Simulation.build()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.create_geometry"><code class="docutils literal notranslate"><span class="pre">Simulation.create_geometry()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.face_stack_list_of_lists"><code class="docutils literal notranslate"><span class="pre">Simulation.face_stack_list_of_lists()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.ith_value"><code class="docutils literal notranslate"><span class="pre">Simulation.ith_value()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.face_z_levels"><code class="docutils literal notranslate"><span class="pre">Simulation.face_z_levels()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.region_from_layer"><code class="docutils literal notranslate"><span class="pre">Simulation.region_from_layer()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.insert_layers_between_faces"><code class="docutils literal notranslate"><span class="pre">Simulation.insert_layers_between_faces()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.ground_grid_region"><code class="docutils literal notranslate"><span class="pre">Simulation.ground_grid_region()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.produce_waveguide_to_port"><code class="docutils literal notranslate"><span class="pre">Simulation.produce_waveguide_to_port()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.etched_line"><code class="docutils literal notranslate"><span class="pre">Simulation.etched_line()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.delete_instances"><code class="docutils literal notranslate"><span class="pre">Simulation.delete_instances()</span></code></a></li>
 </ul>
 </li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="kqcircuits.simulations.simulation_from_cell.html">kqcircuits.simulations.simulation_from_cell</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.simulation_from_cell.html#kqcircuits.simulations.simulation_from_cell.simulation_from_cell"><code class="docutils literal notranslate"><span class="pre">simulation_from_cell()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="kqcircuits.simulations.single_element_simulation.html">kqcircuits.simulations.single_element_simulation</a><ul>

@@ -127,7 +127,9 @@ KLayout, and run one of the following macros.
 
 Similarly, the simulation instances can be created from an existing KLayout Cell ``cell`` in code::
 
-    simulation = Simulation.from_cell(cell, name='Dev', margin=100)
+    simulation = simulation_from_cell(cell, name='Dev', margin=100)
 
-These methods export the geometry, but do not add any ports to the simulation.
-Hence, this can be useful if you want to manually create ports or make other changes for example in Ansys.
+This method exports the geometry, but doesn't add ports to the simulation by default.
+The ports can be created manually in Ansys after the geometry is exported, or
+they can be created in code and passed to `:func:`~kqcircuits.simulations.simulation_from_cell.simulation_from_cell``
+function.

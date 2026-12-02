@@ -256,6 +256,14 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../../developer/coding_style.html">Coding Style</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../developer/precommit.html">Pre-commit Hooks</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../developer/precommit.html#installation">Installation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../developer/precommit.html#running-hooks-manually">Running hooks manually</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../developer/precommit.html#updating-hooks">Updating hooks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../developer/precommit.html#security-considerations">Security considerations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../developer/precommit.html#pycharm-configuration">PyCharm configuration</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="../../../developer/documentation.html">Documentation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../contributing.html">Contributing</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#versioning">Versioning</a></li>
@@ -628,6 +636,11 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.simulations.export.html#module-kqcircuits.simulations.export">Module contents</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/kqcircuits.simulations.abstract_simulation.html">kqcircuits.simulations.abstract_simulation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.simulations.abstract_simulation.html#kqcircuits.simulations.abstract_simulation.get_simulation_layer_by_name"><code class="docutils literal notranslate"><span class="pre">get_simulation_layer_by_name()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.simulations.abstract_simulation.html#kqcircuits.simulations.abstract_simulation.AbstractSimulation"><code class="docutils literal notranslate"><span class="pre">AbstractSimulation</span></code></a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/kqcircuits.simulations.airbridges_sim.html">kqcircuits.simulations.airbridges_sim</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.simulations.airbridges_sim.html#kqcircuits.simulations.airbridges_sim.AirbridgesSim"><code class="docutils literal notranslate"><span class="pre">AirbridgesSim</span></code></a></li>
 </ul>
@@ -636,8 +649,12 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.simulations.cross_section_simulation.html#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation"><code class="docutils literal notranslate"><span class="pre">CrossSectionSimulation</span></code></a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="../../../api/kqcircuits.simulations.empty_simulation.html">kqcircuits.simulations.empty_simulation</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.simulations.empty_simulation.html#kqcircuits.simulations.empty_simulation.EmptySimulation"><code class="docutils literal notranslate"><span class="pre">EmptySimulation</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/kqcircuits.simulations.gds_simulation.html">kqcircuits.simulations.gds_simulation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.simulations.gds_simulation.html#kqcircuits.simulations.gds_simulation.GdsSimulation"><code class="docutils literal notranslate"><span class="pre">GdsSimulation</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/kqcircuits.simulations.layered_simulation.html">kqcircuits.simulations.layered_simulation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.simulations.layered_simulation.html#kqcircuits.simulations.layered_simulation.LayeredSimulation"><code class="docutils literal notranslate"><span class="pre">LayeredSimulation</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/kqcircuits.simulations.partition_region.html">kqcircuits.simulations.partition_region</a><ul>
@@ -656,9 +673,11 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/kqcircuits.simulations.simulation.html">kqcircuits.simulations.simulation</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.get_simulation_layer_by_name"><code class="docutils literal notranslate"><span class="pre">get_simulation_layer_by_name()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.to_1d_list"><code class="docutils literal notranslate"><span class="pre">to_1d_list()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation"><code class="docutils literal notranslate"><span class="pre">Simulation</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/kqcircuits.simulations.simulation_from_cell.html">kqcircuits.simulations.simulation_from_cell</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.simulations.simulation_from_cell.html#kqcircuits.simulations.simulation_from_cell.simulation_from_cell"><code class="docutils literal notranslate"><span class="pre">simulation_from_cell()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/kqcircuits.simulations.single_element_simulation.html">kqcircuits.simulations.single_element_simulation</a><ul>
@@ -1081,7 +1100,7 @@
 <span class="sd">        Args:</span>
 <span class="sd">            name: Suffix of the partition layers.</span>
 <span class="sd">            region: Area to which the partition region is limited. Can be given as pya.DBox, pya.DPolygon, or a list of</span>
-<span class="sd">                those. Accepts also pya.Region if called from a custom Simulation.get_partition_regions function.</span>
+<span class="sd">                those. Accepts also pya.Region if called from a custom LayeredSimulation.get_partition_regions function.</span>
 <span class="sd">                Use None to cover the full domain.</span>
 <span class="sd">            z: Lower and upper bound for the partition region as scalar or list. Use None to cover the full height.</span>
 <span class="sd">            face: The face name to which the partition region is applied. If this is used, the vertical_dimensions</span>
@@ -1099,7 +1118,7 @@
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;PartitionRegion name must not be an empty string.&quot;</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">region</span> <span class="o">=</span> <span class="n">region</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">z</span> <span class="o">=</span> <span class="n">z</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">z</span> <span class="o">=</span> <span class="n">get_list_of_two</span><span class="p">(</span><span class="n">z</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">face</span> <span class="o">=</span> <span class="n">face</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">vertical_dimensions</span> <span class="o">=</span> <span class="n">vertical_dimensions</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">metal_edge_dimensions</span> <span class="o">=</span> <span class="n">metal_edge_dimensions</span>
@@ -1117,33 +1136,19 @@
 <span class="sd">            dbu: layout database unit</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="c1"># update self.z using bottom and top</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">z</span> <span class="o">=</span> <span class="n">get_list_of_two</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">z</span><span class="p">)</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">z</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">z</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">bottom</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">z</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">bottom</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">z</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">top</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">z</span><span class="p">[</span><span class="mi">1</span><span class="p">]:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">z</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">top</span>
 
         <span class="c1"># update self.region using box</span>
-        <span class="n">box_region</span> <span class="o">=</span> <span class="n">pya</span><span class="o">.</span><span class="n">Region</span><span class="p">(</span><span class="n">box</span><span class="o">.</span><span class="n">to_itype</span><span class="p">(</span><span class="n">dbu</span><span class="p">))</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">region</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">region</span> <span class="o">=</span> <span class="n">box_region</span>
-        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">region</span><span class="p">,</span> <span class="n">pya</span><span class="o">.</span><span class="n">Region</span><span class="p">):</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">region</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">region</span> <span class="o">&amp;</span> <span class="n">box_region</span>
-        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">region</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
-            <span class="n">merged_region</span> <span class="o">=</span> <span class="n">pya</span><span class="o">.</span><span class="n">Region</span><span class="p">()</span>
-            <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">region</span><span class="p">:</span>
-                <span class="n">merged_region</span> <span class="o">+=</span> <span class="n">pya</span><span class="o">.</span><span class="n">Region</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">to_itype</span><span class="p">(</span><span class="n">dbu</span><span class="p">))</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">region</span> <span class="o">=</span> <span class="n">merged_region</span> <span class="o">&amp;</span> <span class="n">box_region</span>
-        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">region</span><span class="p">,</span> <span class="p">(</span><span class="n">pya</span><span class="o">.</span><span class="n">DBox</span><span class="p">,</span> <span class="n">pya</span><span class="o">.</span><span class="n">DPolygon</span><span class="p">)):</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">region</span> <span class="o">=</span> <span class="n">pya</span><span class="o">.</span><span class="n">Region</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">region</span><span class="o">.</span><span class="n">to_itype</span><span class="p">(</span><span class="n">dbu</span><span class="p">))</span> <span class="o">&amp;</span> <span class="n">box_region</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Invalid region type: </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">region</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span></div>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_intersect_region</span><span class="p">(</span><span class="n">pya</span><span class="o">.</span><span class="n">Region</span><span class="p">(</span><span class="n">box</span><span class="o">.</span><span class="n">to_itype</span><span class="p">(</span><span class="n">dbu</span><span class="p">)),</span> <span class="n">dbu</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="PartitionRegion.limit_face">
 <a class="viewcode-back" href="../../../api/kqcircuits.simulations.partition_region.html#kqcircuits.simulations.partition_region.PartitionRegion.limit_face">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">limit_face</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">z</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">sign</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">metal_region</span><span class="p">:</span> <span class="n">pya</span><span class="o">.</span><span class="n">Region</span><span class="p">,</span> <span class="n">etch_region</span><span class="p">:</span> <span class="n">pya</span><span class="o">.</span><span class="n">Region</span><span class="p">,</span> <span class="n">dbu</span><span class="p">:</span> <span class="nb">float</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Limits the region and z-levels on the face. Function limit_box should be called once before this.</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Limits the region and z-levels on the face. Sets self.face to None after execution.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            z: z-level of the face</span>
@@ -1152,23 +1157,44 @@
 <span class="sd">            etch_region: area where metal is etched away as pya.Region</span>
 <span class="sd">            dbu: layout database unit</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="c1"># Reset face to indicate that the face limitation is applied</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">face</span> <span class="o">=</span> <span class="kc">None</span>
-
         <span class="c1"># update self.z using self.vertical_dimensions</span>
         <span class="n">vd</span> <span class="o">=</span> <span class="n">get_list_of_two</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vertical_dimensions</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">vd</span><span class="p">[</span><span class="n">sign</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">z</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">z</span> <span class="o">-</span> <span class="n">vd</span><span class="p">[</span><span class="n">sign</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">]:</span>
+        <span class="k">if</span> <span class="n">vd</span><span class="p">[</span><span class="n">sign</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">z</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">z</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">z</span> <span class="o">-</span> <span class="n">vd</span><span class="p">[</span><span class="n">sign</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">]):</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">z</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">z</span> <span class="o">-</span> <span class="n">vd</span><span class="p">[</span><span class="n">sign</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">]</span>
-        <span class="k">if</span> <span class="n">vd</span><span class="p">[</span><span class="n">sign</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">z</span> <span class="o">+</span> <span class="n">vd</span><span class="p">[</span><span class="n">sign</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">]</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">z</span><span class="p">[</span><span class="mi">1</span><span class="p">]:</span>
+        <span class="k">if</span> <span class="n">vd</span><span class="p">[</span><span class="n">sign</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">z</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">z</span> <span class="o">+</span> <span class="n">vd</span><span class="p">[</span><span class="n">sign</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">]</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">z</span><span class="p">[</span><span class="mi">1</span><span class="p">]):</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">z</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">z</span> <span class="o">+</span> <span class="n">vd</span><span class="p">[</span><span class="n">sign</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">]</span>
 
         <span class="c1"># update self.region using self.metal_edge_dimensions</span>
         <span class="n">ed</span> <span class="o">=</span> <span class="n">get_list_of_two</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">metal_edge_dimensions</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">ed</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">region</span> <span class="o">&amp;=</span> <span class="n">metal_region</span><span class="o">.</span><span class="n">sized</span><span class="p">(</span><span class="n">ed</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">/</span> <span class="n">dbu</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_intersect_region</span><span class="p">(</span><span class="n">metal_region</span><span class="o">.</span><span class="n">sized</span><span class="p">(</span><span class="n">ed</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">/</span> <span class="n">dbu</span><span class="p">),</span> <span class="n">dbu</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">ed</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">region</span> <span class="o">&amp;=</span> <span class="n">etch_region</span><span class="o">.</span><span class="n">sized</span><span class="p">(</span><span class="n">ed</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">/</span> <span class="n">dbu</span><span class="p">)</span></div>
-</div>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_intersect_region</span><span class="p">(</span><span class="n">etch_region</span><span class="o">.</span><span class="n">sized</span><span class="p">(</span><span class="n">ed</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">/</span> <span class="n">dbu</span><span class="p">),</span> <span class="n">dbu</span><span class="p">)</span>
+
+        <span class="c1"># Reset face to indicate that the face limitation is applied</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">face</span> <span class="o">=</span> <span class="kc">None</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_intersect_region</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">region</span><span class="p">:</span> <span class="n">pya</span><span class="o">.</span><span class="n">Region</span><span class="p">,</span> <span class="n">dbu</span><span class="p">:</span> <span class="nb">float</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Processes self.region by intersection it with given &#39;region&#39;. Type of self.region becomes pya.Region</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            region: Region to intersect with</span>
+<span class="sd">            dbu: layout database unit</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">region</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">region</span> <span class="o">=</span> <span class="n">region</span>
+        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">region</span><span class="p">,</span> <span class="n">pya</span><span class="o">.</span><span class="n">Region</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">region</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">region</span> <span class="o">&amp;</span> <span class="n">region</span>
+        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">region</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
+            <span class="n">merged_region</span> <span class="o">=</span> <span class="n">pya</span><span class="o">.</span><span class="n">Region</span><span class="p">()</span>
+            <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">region</span><span class="p">:</span>
+                <span class="n">merged_region</span> <span class="o">+=</span> <span class="n">pya</span><span class="o">.</span><span class="n">Region</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">to_itype</span><span class="p">(</span><span class="n">dbu</span><span class="p">))</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">region</span> <span class="o">=</span> <span class="n">merged_region</span> <span class="o">&amp;</span> <span class="n">region</span>
+        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">region</span><span class="p">,</span> <span class="p">(</span><span class="n">pya</span><span class="o">.</span><span class="n">DBox</span><span class="p">,</span> <span class="n">pya</span><span class="o">.</span><span class="n">DPolygon</span><span class="p">)):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">region</span> <span class="o">=</span> <span class="n">pya</span><span class="o">.</span><span class="n">Region</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">region</span><span class="o">.</span><span class="n">to_itype</span><span class="p">(</span><span class="n">dbu</span><span class="p">))</span> <span class="o">&amp;</span> <span class="n">region</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Invalid region type: </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">region</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span></div>
 
 </pre></div>
 

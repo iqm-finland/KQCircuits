@@ -25,7 +25,7 @@
     <link rel="author" title="About these documents" href="../about.html" />
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="kqcircuits.simulations.single_element_simulation" href="kqcircuits.simulations.single_element_simulation.html" />
+    <link rel="next" title="kqcircuits.simulations.simulation_from_cell" href="kqcircuits.simulations.simulation_from_cell.html" />
     <link rel="prev" title="kqcircuits.simulations.post_process" href="kqcircuits.simulations.post_process.html" /> 
 </head>
 
@@ -259,6 +259,14 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../developer/coding_style.html">Coding Style</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer/precommit.html">Pre-commit Hooks</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../developer/precommit.html#installation">Installation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/precommit.html#running-hooks-manually">Running hooks manually</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/precommit.html#updating-hooks">Updating hooks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/precommit.html#security-considerations">Security considerations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/precommit.html#pycharm-configuration">PyCharm configuration</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="../developer/documentation.html">Documentation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../contributing.html">Contributing</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../contributing.html#versioning">Versioning</a></li>
@@ -631,6 +639,11 @@
 <li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.export.html#module-kqcircuits.simulations.export">Module contents</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.abstract_simulation.html">kqcircuits.simulations.abstract_simulation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.abstract_simulation.html#kqcircuits.simulations.abstract_simulation.get_simulation_layer_by_name"><code class="docutils literal notranslate"><span class="pre">get_simulation_layer_by_name()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.abstract_simulation.html#kqcircuits.simulations.abstract_simulation.AbstractSimulation"><code class="docutils literal notranslate"><span class="pre">AbstractSimulation</span></code></a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.airbridges_sim.html">kqcircuits.simulations.airbridges_sim</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.airbridges_sim.html#kqcircuits.simulations.airbridges_sim.AirbridgesSim"><code class="docutils literal notranslate"><span class="pre">AirbridgesSim</span></code></a></li>
 </ul>
@@ -639,8 +652,12 @@
 <li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.cross_section_simulation.html#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation"><code class="docutils literal notranslate"><span class="pre">CrossSectionSimulation</span></code></a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.empty_simulation.html">kqcircuits.simulations.empty_simulation</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.empty_simulation.html#kqcircuits.simulations.empty_simulation.EmptySimulation"><code class="docutils literal notranslate"><span class="pre">EmptySimulation</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.gds_simulation.html">kqcircuits.simulations.gds_simulation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.gds_simulation.html#kqcircuits.simulations.gds_simulation.GdsSimulation"><code class="docutils literal notranslate"><span class="pre">GdsSimulation</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.layered_simulation.html">kqcircuits.simulations.layered_simulation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.layered_simulation.html#kqcircuits.simulations.layered_simulation.LayeredSimulation"><code class="docutils literal notranslate"><span class="pre">LayeredSimulation</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.partition_region.html">kqcircuits.simulations.partition_region</a><ul>
@@ -659,9 +676,11 @@
 </ul>
 </li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">kqcircuits.simulations.simulation</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#kqcircuits.simulations.simulation.get_simulation_layer_by_name"><code class="docutils literal notranslate"><span class="pre">get_simulation_layer_by_name()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#kqcircuits.simulations.simulation.to_1d_list"><code class="docutils literal notranslate"><span class="pre">to_1d_list()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#kqcircuits.simulations.simulation.Simulation"><code class="docutils literal notranslate"><span class="pre">Simulation</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.simulation_from_cell.html">kqcircuits.simulations.simulation_from_cell</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.simulation_from_cell.html#kqcircuits.simulations.simulation_from_cell.simulation_from_cell"><code class="docutils literal notranslate"><span class="pre">simulation_from_cell()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.single_element_simulation.html">kqcircuits.simulations.single_element_simulation</a><ul>
@@ -1032,28 +1051,13 @@
              
   <section id="module-kqcircuits.simulations.simulation">
 <span id="kqcircuits-simulations-simulation"></span><h1>kqcircuits.simulations.simulation<a class="headerlink" href="#module-kqcircuits.simulations.simulation" title="Link to this heading"></a></h1>
-<dl class="py function">
-<dt class="sig sig-object py" id="kqcircuits.simulations.simulation.get_simulation_layer_by_name">
-<span class="sig-prename descclassname"><span class="pre">kqcircuits.simulations.simulation.</span></span><span class="sig-name descname"><span class="pre">get_simulation_layer_by_name</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layer_name</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/kqcircuits/simulations/simulation.html#get_simulation_layer_by_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#kqcircuits.simulations.simulation.get_simulation_layer_by_name" title="Link to this definition"></a></dt>
-<dd><p>Returns layer info of given name. If layer doesn’t exist, a new layer is created.
-New layers are created with data type = 0 and layer numbering starts from 1000.</p>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="kqcircuits.simulations.simulation.to_1d_list">
-<span class="sig-prename descclassname"><span class="pre">kqcircuits.simulations.simulation.</span></span><span class="sig-name descname"><span class="pre">to_1d_list</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/kqcircuits/simulations/simulation.html#to_1d_list"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#kqcircuits.simulations.simulation.to_1d_list" title="Link to this definition"></a></dt>
-<dd><p>Helper function to cast a scalar or a nested list into a one dimensional list</p>
-</dd></dl>
-
 <dl class="py class">
 <dt class="sig sig-object py" id="kqcircuits.simulations.simulation.Simulation">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">kqcircuits.simulations.simulation.</span></span><span class="sig-name descname"><span class="pre">Simulation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layout</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ports</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/kqcircuits/simulations/simulation.html#Simulation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#kqcircuits.simulations.simulation.Simulation" title="Link to this definition"></a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">kqcircuits.simulations.simulation.</span></span><span class="sig-name descname"><span class="pre">Simulation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layout</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cell</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/kqcircuits/simulations/simulation.html#Simulation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#kqcircuits.simulations.simulation.Simulation" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="kqcircuits.simulations.layered_simulation.html#kqcircuits.simulations.layered_simulation.LayeredSimulation" title="kqcircuits.simulations.layered_simulation.LayeredSimulation"><code class="xref py py-class docutils literal notranslate"><span class="pre">LayeredSimulation</span></code></a></p>
 <p>Base class for simulation geometries.</p>
 <p>Generally, this class is intended to be subclassed by a specific simulation implementation; the
 implementation defines the simulation geometry and ports in <cite>build</cite>.</p>
-<p>A convenience class method <cite>Simulation.from_cell</cite> is provided to create a Simulation from an
-existing cell. In this case no ports will be added.</p>
 <p>Basically, 3D layout is built of substrates, which are separated from each other by vacuum boxes, however, this rule
 is modifiable by setting substrate and vacuum thicknesses to zero. In principle, one can stack faces on any of the
 imaginable surface of a substrate. If substrate or vacuum thickness is set to zero, then there can be two
@@ -1074,84 +1078,16 @@ individually from bottom to top or with single value. Any of the heights can be 
 is no vacuum between the substrates or substrate between the vacuum boxes. Also, the metal thickness (metal_height)
 can be set to zero, but that means the metal layer is modelled as infinitely thin sheet. The insulator dielectric
 can be set on any metal layer if non-zero dielectric_height is given.</p>
-<p>Initialize a Simulation.</p>
-<p>The initializer parses parameters, creates a top cell, and then calls <cite>self.build</cite> to create
-the simulation geometry, followed by <cite>self.create_simulation_layers</cite> to process the geometry
-so it is ready for exporting.</p>
+<p>Constructor for the Simulation class.</p>
+<p>Any parameter can be passed as a keyword argument.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>layout</strong> – the layout on which to create the simulation</p></li>
-<li><p><strong>ports</strong> – optional list of <cite>Port</cite> to assign to the simulation. This is meant for simulations
-created with an existing cell where <cite>build</cite> does not add ports itself, such as
-<cite>Simulation.from_cell</cite>. When given, the list replaces <cite>self.ports</cite> after <cite>build</cite> has
-run and before the simulation layers are created. Leave as None for subclasses that
-populate <cite>self.ports</cite> inside <cite>build</cite>.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Keyword Arguments<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>**kwargs</strong> – <p>Any parameter can be passed as a keyword argument.</p>
-<p>In addition, <cite>cell</cite> can be passed as keyword argument. If <cite>cell</cite> is supplied, it will be
-used as the top cell for the simulation. Otherwise, a new cell will be created. See
-<cite>Simulation.from_cell</cite> for creating simulations from existing cells.</p>
-</p>
-</dd>
-</dl>
-<dl class="py attribute">
-<dt class="sig sig-object py" id="kqcircuits.simulations.simulation.Simulation.LIBRARY_NAME">
-<span class="sig-name descname"><span class="pre">LIBRARY_NAME</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#kqcircuits.simulations.simulation.Simulation.LIBRARY_NAME" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="kqcircuits.simulations.simulation.Simulation.ports">
-<span class="sig-name descname"><span class="pre">ports</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="kqcircuits.simulations.port.html#kqcircuits.simulations.port.Port" title="kqcircuits.simulations.port.Port"><span class="pre">Port</span></a><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#kqcircuits.simulations.simulation.Simulation.ports" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="kqcircuits.simulations.simulation.Simulation.from_cell">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_cell</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cell</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">margin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">300</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grid_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ports</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/kqcircuits/simulations/simulation.html#Simulation.from_cell"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#kqcircuits.simulations.simulation.Simulation.from_cell" title="Link to this definition"></a></dt>
-<dd><p>Create a Simulation from an existing cell.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>cell</strong> – existing top cell for the Simulation</p></li>
-<li><p><strong>margin</strong> – distance (μm) to expand the simulation box (ground plane) around the bounding
-box of the cell If the <cite>box</cite> keyword argument is given, margin is ignored.</p></li>
-<li><p><strong>grid_size</strong> – size of the simulation box will be rounded to this resolution
-If the <cite>box</cite> keyword argument is given, grid_size is ignored.</p></li>
-<li><p><strong>ports</strong> – optional list of <cite>Port</cite> to assign to the simulation. Pass this when the ports are
-determined from the existing geometry, since the default <cite>build</cite> does not add ports.</p></li>
-<li><p><strong>**kwargs</strong> – any simulation parameters passed</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Simulation instance</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="kqcircuits.simulations.simulation.Simulation.build">
-<em class="property"><span class="pre">abstract</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">build</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/kqcircuits/simulations/simulation.html#Simulation.build"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#kqcircuits.simulations.simulation.Simulation.build" title="Link to this definition"></a></dt>
-<dd><p>Build simulation geometry.</p>
-<p>This method is to be overridden, and the overriding method should create the geometry to be
-simulated and add any ports to <cite>self.ports</cite>.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="kqcircuits.simulations.simulation.Simulation.get_schema">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_schema</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">noparents</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">abstract_class</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kqcircuits.simulations.simulation.Simulation.get_schema" title="Link to this definition"></a></dt>
-<dd><p>Returns the combined parameters of the class “cls” and all its ancestor classes.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>noparents</strong> – If True then only return the parameters of “cls”, not including ancestors.</p></li>
-<li><p><strong>abstract_class</strong> – Return parameters up to this abstract class if specified.</p></li>
+<li><p><strong>cell</strong> – top cell for the simulation. If not given, a new cell will be created.</p></li>
 </ul>
 </dd>
 </dl>
-</dd></dl>
-
 <dl class="py method">
 <dt class="sig sig-object py" id="kqcircuits.simulations.simulation.Simulation.face">
 <span class="sig-name descname"><span class="pre">face</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">face_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kqcircuits.simulations.simulation.Simulation.face" title="Link to this definition"></a></dt>
@@ -1254,6 +1190,40 @@ the parent refpoint name, <cite>DPoint</cite> or <cite>DVector</cite>. Default i
 <dd></dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="kqcircuits.simulations.simulation.Simulation.face_id_across_vac">
+<span class="sig-name descname"><span class="pre">face_id_across_vac</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">face</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kqcircuits.simulations.simulation.Simulation.face_id_across_vac" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="kqcircuits.simulations.simulation.Simulation.face_across_vac">
+<span class="sig-name descname"><span class="pre">face_across_vac</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">face</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kqcircuits.simulations.simulation.Simulation.face_across_vac" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="kqcircuits.simulations.simulation.Simulation.face_id_across_sub">
+<span class="sig-name descname"><span class="pre">face_id_across_sub</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">face</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kqcircuits.simulations.simulation.Simulation.face_id_across_sub" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="kqcircuits.simulations.simulation.Simulation.face_across_sub">
+<span class="sig-name descname"><span class="pre">face_across_sub</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">face</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kqcircuits.simulations.simulation.Simulation.face_across_sub" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="kqcircuits.simulations.simulation.Simulation.build">
+<span class="sig-name descname"><span class="pre">build</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/kqcircuits/simulations/simulation.html#Simulation.build"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#kqcircuits.simulations.simulation.Simulation.build" title="Link to this definition"></a></dt>
+<dd><p>Builds the simulation geometry.</p>
+<p>This method is to be overridden, and the overriding method should create the source layers from which the
+simulation layers are generated and add any ports to <cite>self.ports</cite>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="kqcircuits.simulations.simulation.Simulation.create_geometry">
+<span class="sig-name descname"><span class="pre">create_geometry</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/kqcircuits/simulations/simulation.html#Simulation.create_geometry"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#kqcircuits.simulations.simulation.Simulation.create_geometry" title="Link to this definition"></a></dt>
+<dd><p>Creates the simulation geometry.</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="kqcircuits.simulations.simulation.Simulation.face_stack_list_of_lists">
 <span class="sig-name descname"><span class="pre">face_stack_list_of_lists</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/kqcircuits/simulations/simulation.html#Simulation.face_stack_list_of_lists"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#kqcircuits.simulations.simulation.Simulation.face_stack_list_of_lists" title="Link to this definition"></a></dt>
 <dd><p>Return self.face_stack forced to be list of lists</p>
@@ -1282,87 +1252,9 @@ keys return surface z-levels in ascending order (including domain boundary botto
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="kqcircuits.simulations.simulation.Simulation.simplified_region">
-<span class="sig-name descname"><span class="pre">simplified_region</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">region</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">expansion</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/kqcircuits/simulations/simulation.html#Simulation.simplified_region"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#kqcircuits.simulations.simulation.Simulation.simplified_region" title="Link to this definition"></a></dt>
-<dd><p>Returns a region that is simplified by functions region_with_merged_polygons and region_with_merged_points.
-More precisely:
-- Merges polygons ignoring gaps that are smaller than self.polygon_tolerance
-- Expands/shrinks region by amount given by ‘expansion’
-- In each polygon of the region, removes points that are closer to other points than self.minimum_point_spacing</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="kqcircuits.simulations.simulation.Simulation.insert_layer">
-<span class="sig-name descname"><span class="pre">insert_layer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layer_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">region</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z1</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">params</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/kqcircuits/simulations/simulation.html#Simulation.insert_layer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#kqcircuits.simulations.simulation.Simulation.insert_layer" title="Link to this definition"></a></dt>
-<dd><p>Adds layer parameters into ‘self.layers’ if region is non-empty.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="kqcircuits.simulations.simulation.Simulation.insert_stacked_up_layers">
-<span class="sig-name descname"><span class="pre">insert_stacked_up_layers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stack</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/kqcircuits/simulations/simulation.html#Simulation.insert_stacked_up_layers"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#kqcircuits.simulations.simulation.Simulation.insert_stacked_up_layers" title="Link to this definition"></a></dt>
-<dd><p>Produces the layer stack-up and adds the layers into ‘self.layers’.
-Each layer is split into sub-layers by their z-level.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>stack</strong> – list of layers in form of tuples containing (region, layer name, thickness, material)</p></li>
-<li><p><strong>z0</strong> – the base z-level for the layer stack-up</p></li>
-</ul>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
 <dt class="sig sig-object py" id="kqcircuits.simulations.simulation.Simulation.insert_layers_between_faces">
 <span class="sig-name descname"><span class="pre">insert_layers_between_faces</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">i</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">opp_i</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer_name</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">params</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/kqcircuits/simulations/simulation.html#Simulation.insert_layers_between_faces"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#kqcircuits.simulations.simulation.Simulation.insert_layers_between_faces" title="Link to this definition"></a></dt>
 <dd><p>Helper function to be used to produce indium bumps and TSVs</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="kqcircuits.simulations.simulation.Simulation.is_metal">
-<span class="sig-name descname"><span class="pre">is_metal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">material</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/kqcircuits/simulations/simulation.html#Simulation.is_metal"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#kqcircuits.simulations.simulation.Simulation.is_metal" title="Link to this definition"></a></dt>
-<dd><p>Return True if material is metal and False otherwise</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="kqcircuits.simulations.simulation.Simulation.split_metal_layers_by_excitation">
-<span class="sig-name descname"><span class="pre">split_metal_layers_by_excitation</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/kqcircuits/simulations/simulation.html#Simulation.split_metal_layers_by_excitation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#kqcircuits.simulations.simulation.Simulation.split_metal_layers_by_excitation" title="Link to this definition"></a></dt>
-<dd><p>Split metal layers in self.layers such that ground and signal metals are separated.</p>
-<p>Adds ‘excitation’ keyword to metal layers. Excitation 0 means ground and other excitations are signals.</p>
-<p>The signal numbers start from 1, and they are ordered such that first comes metals connected to ports (ordered
-by port number). The floating metals (that are not connected to any port) are also assigned as signals and their
-numbering is quite arbitrary after the port metals. Note that the excitation number does not necessarily match
-with port numbers.</p>
-<p>This function should be called before <cite>produce_layers</cite>.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="kqcircuits.simulations.simulation.Simulation.create_simulation_layers">
-<span class="sig-name descname"><span class="pre">create_simulation_layers</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/kqcircuits/simulations/simulation.html#Simulation.create_simulation_layers"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#kqcircuits.simulations.simulation.Simulation.create_simulation_layers" title="Link to this definition"></a></dt>
-<dd><p>Create the layers used for simulation export.</p>
-<p>Based on any geometry defined on the relevant lithography layers.</p>
-<p>This method is called from <cite>__init__</cite> after <cite>build</cite>, and should not be called directly.</p>
-<p>Geometry is added to layers created specifically for simulation purposes. The layer numbers, z-levels,
-thicknesses, materials, and other properties are stored in ‘self.layers’ parameter.</p>
-<p>In the simulation-specific layers, all geometry has been merged and converted to simple polygons, that is,
-polygons without holes.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="kqcircuits.simulations.simulation.Simulation.produce_layers">
-<span class="sig-name descname"><span class="pre">produce_layers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parts</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/kqcircuits/simulations/simulation.html#Simulation.produce_layers"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#kqcircuits.simulations.simulation.Simulation.produce_layers" title="Link to this definition"></a></dt>
-<dd><p>Finalizes and partitions self.layers.</p>
-<p>Metals and non-model objects are left without partitioning. We assume that these do not overlap.</p>
-<p>Vacuum or dielectric objects are partitioned if parts is not empty. If these objects overlap, the smaller is
-subtracted from larger.</p>
-<p>Non-model objects are subtracted from vacuum or dielectric objects only if non-model object is mentioned in
-subtract_keys of vacuum or dielectric object.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="kqcircuits.simulations.simulation.Simulation.warn_of_small_shapes">
-<span class="sig-name descname"><span class="pre">warn_of_small_shapes</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/kqcircuits/simulations/simulation.html#Simulation.warn_of_small_shapes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#kqcircuits.simulations.simulation.Simulation.warn_of_small_shapes" title="Link to this definition"></a></dt>
-<dd><p>Warns of small shapes in simulation layers.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -1405,12 +1297,6 @@ Defaults to the value of the <cite>waveguide_length</cite> parameter.</p></li>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="kqcircuits.simulations.simulation.Simulation.get_parameters">
-<span class="sig-name descname"><span class="pre">get_parameters</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/kqcircuits/simulations/simulation.html#Simulation.get_parameters"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#kqcircuits.simulations.simulation.Simulation.get_parameters" title="Link to this definition"></a></dt>
-<dd><p>Return dictionary with all parameters and their values.</p>
-</dd></dl>
-
-<dl class="py method">
 <dt class="sig sig-object py" id="kqcircuits.simulations.simulation.Simulation.etched_line">
 <span class="sig-name descname"><span class="pre">etched_line</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">DPoint</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p2</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">DPoint</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/kqcircuits/simulations/simulation.html#Simulation.etched_line"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#kqcircuits.simulations.simulation.Simulation.etched_line" title="Link to this definition"></a></dt>
 <dd><p>Return the end points of line segment after extending it at both ends by amount of over_etching.
@@ -1432,112 +1318,10 @@ This function must be used when initializing InternalPort.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="kqcircuits.simulations.simulation.Simulation.get_port_data">
-<span class="sig-name descname"><span class="pre">get_port_data</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/kqcircuits/simulations/simulation.html#Simulation.get_port_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#kqcircuits.simulations.simulation.Simulation.get_port_data" title="Link to this definition"></a></dt>
-<dd><p>Return the port data in dictionary form and add the information of port polygon. Includes following:</p>
-<ul class="simple">
-<li><p>Items from <cite>Port</cite> instance</p></li>
-<li><p>polygon: point coordinates of the port polygon</p></li>
-<li><p>signal_edge: point coordinates of the signal edge</p></li>
-<li><p>ground_edge: point coordinates of the ground edge</p></li>
-</ul>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="kqcircuits.simulations.simulation.Simulation.get_material_dict">
-<span class="sig-name descname"><span class="pre">get_material_dict</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/kqcircuits/simulations/simulation.html#Simulation.get_material_dict"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#kqcircuits.simulations.simulation.Simulation.get_material_dict" title="Link to this definition"></a></dt>
-<dd><p>Return material_dict as dictionary.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="kqcircuits.simulations.simulation.Simulation.check_material_dict">
-<span class="sig-name descname"><span class="pre">check_material_dict</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/kqcircuits/simulations/simulation.html#Simulation.check_material_dict"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#kqcircuits.simulations.simulation.Simulation.check_material_dict" title="Link to this definition"></a></dt>
-<dd><p>Check that used materials are defined in material_dict and return material_dict as dictionary.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="kqcircuits.simulations.simulation.Simulation.get_simulation_data">
-<span class="sig-name descname"><span class="pre">get_simulation_data</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/kqcircuits/simulations/simulation.html#Simulation.get_simulation_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#kqcircuits.simulations.simulation.Simulation.get_simulation_data" title="Link to this definition"></a></dt>
-<dd><p>Return the simulation data in dictionary form. Contains following:</p>
-<ul class="simple">
-<li><p>units: length unit in simulations, ‘um’,</p></li>
-<li><p>layers: geometry data,</p></li>
-<li><p>material_dict: Dictionary of dielectric materials,</p></li>
-<li><p>box: Boundary box,</p></li>
-<li><p>ports: Port data in dictionary form, see self.get_port_data(),</p></li>
-</ul>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="kqcircuits.simulations.simulation.Simulation.get_layers">
-<span class="sig-name descname"><span class="pre">get_layers</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/kqcircuits/simulations/simulation.html#Simulation.get_layers"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#kqcircuits.simulations.simulation.Simulation.get_layers" title="Link to this definition"></a></dt>
-<dd><p>Returns simulation layer numbers in list. Only return layers that are in use.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="kqcircuits.simulations.simulation.Simulation.get_partition_regions">
-<span class="sig-name descname"><span class="pre">get_partition_regions</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/kqcircuits/simulations/simulation.html#Simulation.get_partition_regions"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#kqcircuits.simulations.simulation.Simulation.get_partition_regions" title="Link to this definition"></a></dt>
-<dd><p>Returns partition regions for the simulation instance.</p>
-<p>If member function not overriden, will simply return whatever was passed as <code class="docutils literal notranslate"><span class="pre">partition_regions</span></code>, if any.
-Can be overriden, for example, to use partition regions defined in kqcircuits.simulations.epr.</p>
-</dd></dl>
-
-<dl class="py method">
 <dt class="sig sig-object py" id="kqcircuits.simulations.simulation.Simulation.delete_instances">
 <em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">delete_instances</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cell</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(0,)</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/kqcircuits/simulations/simulation.html#Simulation.delete_instances"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#kqcircuits.simulations.simulation.Simulation.delete_instances" title="Link to this definition"></a></dt>
 <dd><p>Allows for deleting a sub-cell of the top ‘cell’ with a specific ‘name’. The ‘index’ argument can be used to
 access more than one sub-cell sharing the same ‘name’, but with different appended ‘index’ to the ‘name’.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="kqcircuits.simulations.simulation.Simulation.visualise_region">
-<span class="sig-name descname"><span class="pre">visualise_region</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">region</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Region</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">label</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'visualisation'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">points</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">DPoint</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">DPoint</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../_modules/kqcircuits/simulations/simulation.html#Simulation.visualise_region"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#kqcircuits.simulations.simulation.Simulation.visualise_region" title="Link to this definition"></a></dt>
-<dd><p>Visualises given region in a dedicated layer in the preview geometry file.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>region</strong> – pya.Region to visualise</p></li>
-<li><p><strong>label</strong> – Label of the region, rendered using pya.DText objects</p></li>
-<li><p><strong>layer</strong> – Name of the KLayout layer to place the visualised region</p></li>
-<li><p><strong>points</strong> – pya.DPoint or list of DPoints to place as labels to the region.
-By default places one point at the middle of the region’s boundary box.</p></li>
-</ul>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="kqcircuits.simulations.simulation.Simulation.visualise_ports">
-<span class="sig-name descname"><span class="pre">visualise_ports</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/kqcircuits/simulations/simulation.html#Simulation.visualise_ports"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#kqcircuits.simulations.simulation.Simulation.visualise_ports" title="Link to this definition"></a></dt>
-<dd><p>Visualise all ports in a dedicated ‘simulation_ports’ layer using get_port_data().</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="kqcircuits.simulations.simulation.Simulation.face_id_across_vac">
-<span class="sig-name descname"><span class="pre">face_id_across_vac</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">face</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/kqcircuits/simulations/simulation.html#Simulation.face_id_across_vac"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#kqcircuits.simulations.simulation.Simulation.face_id_across_vac" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="kqcircuits.simulations.simulation.Simulation.face_across_vac">
-<span class="sig-name descname"><span class="pre">face_across_vac</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">face</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/kqcircuits/simulations/simulation.html#Simulation.face_across_vac"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#kqcircuits.simulations.simulation.Simulation.face_across_vac" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="kqcircuits.simulations.simulation.Simulation.face_id_across_sub">
-<span class="sig-name descname"><span class="pre">face_id_across_sub</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">face</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/kqcircuits/simulations/simulation.html#Simulation.face_id_across_sub"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#kqcircuits.simulations.simulation.Simulation.face_id_across_sub" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="kqcircuits.simulations.simulation.Simulation.face_across_sub">
-<span class="sig-name descname"><span class="pre">face_across_sub</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">face</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/kqcircuits/simulations/simulation.html#Simulation.face_across_sub"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#kqcircuits.simulations.simulation.Simulation.face_across_sub" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="kqcircuits.simulations.simulation.Simulation.geometry_equals_to">
-<span class="sig-name descname"><span class="pre">geometry_equals_to</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="../_modules/kqcircuits/simulations/simulation.html#Simulation.geometry_equals_to"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#kqcircuits.simulations.simulation.Simulation.geometry_equals_to" title="Link to this definition"></a></dt>
-<dd><p>Compare Simulation geometry to another Simulation.</p>
-<p>For Simulations to be considered equal, all data used in <cite>_compute_geometry_key</cite> should match.
-Notable exception of parameter which is not compared is self.name</p>
 </dd></dl>
 
 </dd></dl>
@@ -1547,10 +1331,7 @@ Notable exception of parameter which is not compared is self.name</p>
 <li><p><strong>box</strong><em> (Shape)</em><span> - Boundary box</span><em>, default=</em><code class="docutils literal notranslate"><span class="pre">(0,0;10000,10000)</span></code></p></li>
 <li><p><strong>ground_grid_box</strong><em> (Shape)</em><span> - Border</span><em>, default=</em><code class="docutils literal notranslate"><span class="pre">(0,0;10000,10000)</span></code></p></li>
 <li><p><strong>with_grid</strong><em> (Boolean)</em><span> - Make ground plane grid</span><em>, default=</em><code class="docutils literal notranslate"><span class="pre">False</span></code></p></li>
-<li><p><strong>name</strong><em> (String)</em><span> - Name of the simulation</span><em>, default=</em><code class="docutils literal notranslate"><span class="pre">Simulation</span></code></p></li>
-<li><p><strong>use_ports</strong><em> (Boolean)</em><span> - Turn off to disable all ports (for debugging)</span><em>, default=</em><code class="docutils literal notranslate"><span class="pre">True</span></code></p></li>
 <li><p><strong>use_internal_ports</strong><em> (Boolean)</em><span> - Use internal (lumped) ports. The alternative is wave ports.</span><em>, default=</em><code class="docutils literal notranslate"><span class="pre">True</span></code></p></li>
-<li><p><strong>port_size</strong><em> (Double)</em><span> - The port size can also be set as a list specifying the extensions from the center of the port to left, right, down and up, respectively.</span><em>, default=</em><code class="docutils literal notranslate"><span class="pre">400.0</span></code><em>, unit=</em><code class="docutils literal notranslate"><span class="pre">µm</span></code></p></li>
 <li><p><strong>upper_box_height</strong><em> (Double)</em><span> - Height of vacuum above top substrate</span><em>, default=</em><code class="docutils literal notranslate"><span class="pre">1000.0</span></code><em>, unit=</em><code class="docutils literal notranslate"><span class="pre">µm</span></code></p></li>
 <li><p><strong>lower_box_height</strong><em> (Double)</em><span> - Set &gt; 0 to start face counting from substrate bottom layer.</span><em>, default=</em><code class="docutils literal notranslate"><span class="pre">0</span></code><em>, unit=</em><code class="docutils literal notranslate"><span class="pre">µm</span></code></p></li>
 <li><p><strong>fixed_level_stackup</strong><em> (Boolean)</em><span> - Use fixed level multi-face stack-up</span><em>, default=</em><code class="docutils literal notranslate"><span class="pre">True</span></code></p></li>
@@ -1558,7 +1339,6 @@ Notable exception of parameter which is not compared is self.name</p>
 <li><p><strong>substrate_height</strong><em> (List)</em><span> - The value can be scalar or list of scalars. Set as list to use individual substrate heights from bottom to top.</span><em>, default=</em><code class="docutils literal notranslate"><span class="pre">[550.0,</span> <span class="pre">375.0]</span></code><em>, unit=</em><code class="docutils literal notranslate"><span class="pre">[µm]</span></code></p></li>
 <li><p><strong>substrate_box</strong><em> (List)</em><span> - Set as a list of pya.DBox objects to give substrate dimensions individually from bottom to top. If a value in the list is not pya.DBox object, the correspondingsubstrate covers fully the general boundary box.</span><em>, default=</em><code class="docutils literal notranslate"><span class="pre">[None]</span></code></p></li>
 <li><p><strong>substrate_material</strong><em> (List)</em><span> - Value can be string or list of strings. Use only keywords introduced in material_dict. Set as list to use individual materials from bottom to top.</span><em>, default=</em><code class="docutils literal notranslate"><span class="pre">['silicon']</span></code></p></li>
-<li><p><strong>material_dict</strong><em> (String)</em><span> - Contains the material names as keys and material properties as values. If the material property has positive value for keyword ‘conductivity’, the material is considered as metal. Otherwise, the material is considered as dielectric. The material names ‘vacuum’ and ‘pec’ (perfect electric conductor) are excluded and they can be used without defining them explicitly. The property keyword ‘permittivity’ is fully supported and keywords ‘conductivity’, ‘dielectric_loss_tangent’, ‘permeability’, ‘magnetic_loss_tangent’, and ‘london_penetration_depth’ are partly supported depending on the solver.</span><em>, default=</em><code class="docutils literal notranslate"><span class="pre">{'silicon':</span> <span class="pre">{'permittivity':</span> <span class="pre">11.45}}</span></code></p></li>
 <li><p><strong>chip_distance</strong><em> (List)</em><span> - The value can be scalar or list of scalars. Set as list to use individual chip distances from bottom to top. The chip distances are measured between the closest layers of the opposing chips.</span><em>, default=</em><code class="docutils literal notranslate"><span class="pre">[8.0]</span></code><em>, unit=</em><code class="docutils literal notranslate"><span class="pre">[µm]</span></code></p></li>
 <li><p><strong>airbridge_height</strong><em> (Double)</em><span> - Height of airbridges.</span><em>, default=</em><code class="docutils literal notranslate"><span class="pre">3.4</span></code><em>, unit=</em><code class="docutils literal notranslate"><span class="pre">µm</span></code></p></li>
 <li><p><strong>metal_height</strong><em> (List)</em><span> - Height of base metal on each face.</span><em>, default=</em><code class="docutils literal notranslate"><span class="pre">[0.0]</span></code><em>, unit=</em><code class="docutils literal notranslate"><span class="pre">µm</span></code></p></li>
@@ -1569,17 +1349,11 @@ Notable exception of parameter which is not compared is self.name</p>
 <li><p><strong>over_etching</strong><em> (Double)</em><span> - Expansion of metal gaps (negative to shrink the gaps).</span><em>, default=</em><code class="docutils literal notranslate"><span class="pre">0</span></code><em>, unit=</em><code class="docutils literal notranslate"><span class="pre">μm</span></code></p></li>
 <li><p><strong>vertical_over_etching</strong><em> (Double)</em><span> - Vertical over-etching into substrates at gaps.</span><em>, default=</em><code class="docutils literal notranslate"><span class="pre">0</span></code><em>, unit=</em><code class="docutils literal notranslate"><span class="pre">μm</span></code></p></li>
 <li><p><strong>hollow_tsv</strong><em> (Double)</em><span> - Thickness of the TSV metal boundary or 0 for solid metal.</span><em>, default=</em><code class="docutils literal notranslate"><span class="pre">0</span></code><em>, unit=</em><code class="docutils literal notranslate"><span class="pre">μm</span></code></p></li>
-<li><p><strong>partition_regions</strong><em> (String)</em><span> - See constructor of the PartitionRegion class for parameter definitions.</span><em>, default=</em><code class="docutils literal notranslate"><span class="pre">[]</span></code></p></li>
 <li><p><strong>tls_layer_thickness</strong><em> (List)</em><span> - Thickness of TLS interface layers (MA, MS, and SA, respectively)</span><em>, default=</em><code class="docutils literal notranslate"><span class="pre">[0.0]</span></code><em>, unit=</em><code class="docutils literal notranslate"><span class="pre">µm</span></code></p></li>
 <li><p><strong>tls_layer_material</strong><em> (List)</em><span> - Use only keywords introduced in material_dict. Valid only if tls_sheet_approximation=False.</span><em>, default=</em><code class="docutils literal notranslate"><span class="pre">['vacuum',</span> <span class="pre">'silicon',</span> <span class="pre">'silicon']</span></code></p></li>
 <li><p><strong>tls_sheet_approximation</strong><em> (Boolean)</em><span> - Approximate TLS interface layers as sheets</span><em>, default=</em><code class="docutils literal notranslate"><span class="pre">False</span></code></p></li>
 <li><p><strong>detach_tls_sheets_from_body</strong><em> (Boolean)</em><span> - Only has an effect when tls_sheet_approximation=True.Setting to False when using `ElmerEPR3DSolution` significantly improves simulation performance</span><em>, default=</em><code class="docutils literal notranslate"><span class="pre">True</span></code></p></li>
-<li><p><strong>minimum_point_spacing</strong><em> (Double)</em><span> - Tolerance for merging adjacent points in polygon</span><em>, default=</em><code class="docutils literal notranslate"><span class="pre">0.01</span></code><em>, unit=</em><code class="docutils literal notranslate"><span class="pre">µm</span></code></p></li>
-<li><p><strong>polygon_tolerance</strong><em> (Double)</em><span> - Tolerance for merging adjacent polygons in a layer</span><em>, default=</em><code class="docutils literal notranslate"><span class="pre">0.004</span></code><em>, unit=</em><code class="docutils literal notranslate"><span class="pre">µm</span></code></p></li>
-<li><p><strong>small_shape_area</strong><em> (Double)</em><span> - Area below which shapes will trigger a warning.</span><em>, default=</em><code class="docutils literal notranslate"><span class="pre">1.0</span></code><em>, unit=</em><code class="docutils literal notranslate"><span class="pre">µm²</span></code></p></li>
 <li><p><strong>base_metal_addition_layers</strong><em> (List)</em><span> - Layers to be added to base metal</span><em>, default=</em><code class="docutils literal notranslate"><span class="pre">['base_metal_addition']</span></code></p></li>
-<li><p><strong>parent_simulation</strong><em> (None)</em><span> - Instance of Simulation subclass to determine excitations</span><em>, default=</em><code class="docutils literal notranslate"><span class="pre">None</span></code></p></li>
-<li><p><strong>extra_json_data</strong><em> (None)</em><span> - This field may be used to store ‘virtual’ parameters useful for your simulations</span><em>, default=</em><code class="docutils literal notranslate"><span class="pre">None</span></code></p></li>
 <li><p><strong>junction_total_length</strong><em> (Double)</em><span> - Simulation junction total length</span><em>, default=</em><code class="docutils literal notranslate"><span class="pre">33</span></code><em>, unit=</em><code class="docutils literal notranslate"><span class="pre">µm</span></code></p></li>
 <li><p><strong>junction_upper_pad_width</strong><em> (Double)</em><span> - Simulation junction upper metal pad width</span><em>, default=</em><code class="docutils literal notranslate"><span class="pre">8</span></code><em>, unit=</em><code class="docutils literal notranslate"><span class="pre">µm</span></code></p></li>
 <li><p><strong>junction_upper_pad_length</strong><em> (Double)</em><span> - Simulation junction upper metal pad length</span><em>, default=</em><code class="docutils literal notranslate"><span class="pre">13</span></code><em>, unit=</em><code class="docutils literal notranslate"><span class="pre">µm</span></code></p></li>
@@ -1613,7 +1387,7 @@ Notable exception of parameter which is not compared is self.name</p>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="kqcircuits.simulations.post_process.html" class="btn btn-neutral float-left" title="kqcircuits.simulations.post_process" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="kqcircuits.simulations.single_element_simulation.html" class="btn btn-neutral float-right" title="kqcircuits.simulations.single_element_simulation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="kqcircuits.simulations.simulation_from_cell.html" class="btn btn-neutral float-right" title="kqcircuits.simulations.simulation_from_cell" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

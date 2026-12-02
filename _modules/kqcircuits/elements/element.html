@@ -256,6 +256,14 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../../developer/coding_style.html">Coding Style</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../developer/precommit.html">Pre-commit Hooks</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../developer/precommit.html#installation">Installation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../developer/precommit.html#running-hooks-manually">Running hooks manually</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../developer/precommit.html#updating-hooks">Updating hooks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../developer/precommit.html#security-considerations">Security considerations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../developer/precommit.html#pycharm-configuration">PyCharm configuration</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="../../../developer/documentation.html">Documentation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../contributing.html">Contributing</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#versioning">Versioning</a></li>
@@ -628,6 +636,11 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.simulations.export.html#module-kqcircuits.simulations.export">Module contents</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/kqcircuits.simulations.abstract_simulation.html">kqcircuits.simulations.abstract_simulation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.simulations.abstract_simulation.html#kqcircuits.simulations.abstract_simulation.get_simulation_layer_by_name"><code class="docutils literal notranslate"><span class="pre">get_simulation_layer_by_name()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.simulations.abstract_simulation.html#kqcircuits.simulations.abstract_simulation.AbstractSimulation"><code class="docutils literal notranslate"><span class="pre">AbstractSimulation</span></code></a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/kqcircuits.simulations.airbridges_sim.html">kqcircuits.simulations.airbridges_sim</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.simulations.airbridges_sim.html#kqcircuits.simulations.airbridges_sim.AirbridgesSim"><code class="docutils literal notranslate"><span class="pre">AirbridgesSim</span></code></a></li>
 </ul>
@@ -636,8 +649,12 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.simulations.cross_section_simulation.html#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation"><code class="docutils literal notranslate"><span class="pre">CrossSectionSimulation</span></code></a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="../../../api/kqcircuits.simulations.empty_simulation.html">kqcircuits.simulations.empty_simulation</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.simulations.empty_simulation.html#kqcircuits.simulations.empty_simulation.EmptySimulation"><code class="docutils literal notranslate"><span class="pre">EmptySimulation</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/kqcircuits.simulations.gds_simulation.html">kqcircuits.simulations.gds_simulation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.simulations.gds_simulation.html#kqcircuits.simulations.gds_simulation.GdsSimulation"><code class="docutils literal notranslate"><span class="pre">GdsSimulation</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/kqcircuits.simulations.layered_simulation.html">kqcircuits.simulations.layered_simulation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.simulations.layered_simulation.html#kqcircuits.simulations.layered_simulation.LayeredSimulation"><code class="docutils literal notranslate"><span class="pre">LayeredSimulation</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/kqcircuits.simulations.partition_region.html">kqcircuits.simulations.partition_region</a><ul>
@@ -656,9 +673,11 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/kqcircuits.simulations.simulation.html">kqcircuits.simulations.simulation</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.get_simulation_layer_by_name"><code class="docutils literal notranslate"><span class="pre">get_simulation_layer_by_name()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.to_1d_list"><code class="docutils literal notranslate"><span class="pre">to_1d_list()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation"><code class="docutils literal notranslate"><span class="pre">Simulation</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/kqcircuits.simulations.simulation_from_cell.html">kqcircuits.simulations.simulation_from_cell</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.simulations.simulation_from_cell.html#kqcircuits.simulations.simulation_from_cell.simulation_from_cell"><code class="docutils literal notranslate"><span class="pre">simulation_from_cell()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/kqcircuits.simulations.single_element_simulation.html">kqcircuits.simulations.single_element_simulation</a><ul>
@@ -1049,6 +1068,8 @@
 <span class="c1"># Please see our contribution agreements for individuals (meetiqm.com/iqm-individual-contributor-license-agreement)</span>
 <span class="c1"># and organizations (meetiqm.com/iqm-organization-contributor-license-agreement).</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">inspect</span><span class="w"> </span><span class="kn">import</span> <span class="n">isclass</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">kqcircuits.defaults</span><span class="w"> </span><span class="kn">import</span> <span class="n">default_layers</span><span class="p">,</span> <span class="n">default_faces</span><span class="p">,</span> <span class="n">stacks</span><span class="p">,</span> <span class="n">default_port_layers</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">kqcircuits.layer_config.stack_info</span><span class="w"> </span><span class="kn">import</span> <span class="n">StackInfo</span>
@@ -1058,7 +1079,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">kqcircuits.util.gui_epr_preview</span><span class="w"> </span><span class="kn">import</span> <span class="n">draw_epr_markers</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">kqcircuits.util.library_helper</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_libraries</span><span class="p">,</span> <span class="n">to_library_name</span><span class="p">,</span> <span class="n">to_module_name</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">kqcircuits.util.parameters</span><span class="w"> </span><span class="kn">import</span> <span class="n">Param</span><span class="p">,</span> <span class="n">pdt</span><span class="p">,</span> <span class="n">add_parameters_from</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">kqcircuits.util.refpoints</span><span class="w"> </span><span class="kn">import</span> <span class="n">Refpoints</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">kqcircuits.util.refpoints</span><span class="w"> </span><span class="kn">import</span> <span class="n">Refpoints</span><span class="p">,</span> <span class="n">WaveguideToSimPort</span>
 
 
 <div class="viewcode-block" id="get_refpoints">
@@ -1936,11 +1957,14 @@
 <div class="viewcode-block" id="Element.get_sim_ports">
 <a class="viewcode-back" href="../../../api/kqcircuits.elements.element.html#kqcircuits.elements.element.Element.get_sim_ports">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">get_sim_ports</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">simulation</span><span class="p">):</span>  <span class="c1"># pylint: disable=unused-argument</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_sim_ports</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">simulation</span><span class="p">,</span> <span class="n">rec_levels</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;List of RefpointToSimPort objects defining which refpoints</span>
 <span class="sd">        should be turned to simulation ports for the given element class</span>
 
-<span class="sd">        Returns empty list if not implemented for Element subclass.</span>
+<span class="sd">        If not implemented for Element subclass, returns WaveguideToSimPort objects</span>
+<span class="sd">        for each port in get_all_ports() which has a port_*_corner refpoint indicating its direction.</span>
+
+
 <span class="sd">        When implementing this method, the best practice is for this method</span>
 <span class="sd">        to have no &quot;side effects&quot;, that is all code contained within this method</span>
 <span class="sd">        should only serve to derive the list of RefpointToSimPort objects and nothing</span>
@@ -1951,11 +1975,47 @@
 <span class="sd">            simulation: Simulation object where a cell of this element class is placed.</span>
 <span class="sd">                Use this argument if you need to decide certain arguments</span>
 <span class="sd">                for RefpointToSimPort objects based on simulation&#39;s parameters</span>
+<span class="sd">            rec_levels: recursion level when looking for refpoints from subcells. Defaults to 1.</span>
 
 <span class="sd">        Returns:</span>
-<span class="sd">            List of RefpointToSimPort objects, empty list by default</span>
+<span class="sd">            List of RefpointToSimPort objects</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="p">[]</span></div>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">_get_side</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">            </span><span class="sd">&quot;&quot;&quot;Returns the side of simulation box a vector is pointing to&quot;&quot;&quot;</span>
+            <span class="n">sides</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;right&quot;</span><span class="p">,</span> <span class="s2">&quot;top&quot;</span><span class="p">,</span> <span class="s2">&quot;left&quot;</span><span class="p">,</span> <span class="s2">&quot;bottom&quot;</span><span class="p">]</span>
+            <span class="k">return</span> <span class="n">sides</span><span class="p">[</span><span class="n">math</span><span class="o">.</span><span class="n">floor</span><span class="p">(((</span><span class="n">math</span><span class="o">.</span><span class="n">atan2</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span> <span class="o">+</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mi">4</span><span class="p">)</span> <span class="o">%</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span><span class="p">))</span> <span class="o">/</span> <span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mi">2</span><span class="p">))]</span>
+
+        <span class="n">ports</span> <span class="o">=</span> <span class="n">get_all_ports</span><span class="p">(</span><span class="n">simulation</span><span class="o">.</span><span class="n">layout</span><span class="p">,</span> <span class="n">simulation</span><span class="o">.</span><span class="n">cell</span><span class="p">,</span> <span class="n">rec_levels</span><span class="o">=</span><span class="n">rec_levels</span><span class="p">)</span>
+        <span class="n">refpoint_layer</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">layer</span><span class="p">(</span><span class="n">default_layers</span><span class="p">[</span><span class="s2">&quot;refpoints&quot;</span><span class="p">])</span>
+        <span class="n">refpoints</span> <span class="o">=</span> <span class="n">get_refpoints</span><span class="p">(</span><span class="n">refpoint_layer</span><span class="p">,</span> <span class="n">simulation</span><span class="o">.</span><span class="n">cell</span><span class="p">,</span> <span class="n">rec_levels</span><span class="o">=</span><span class="n">rec_levels</span><span class="p">)</span><span class="o">.</span><span class="n">dict</span><span class="p">()</span>
+
+        <span class="n">warn_klayout_version</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="n">sim_ports</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">port_id</span><span class="p">,</span> <span class="n">port_data</span> <span class="ow">in</span> <span class="n">ports</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">port_name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;port_</span><span class="si">{</span><span class="n">port_id</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="n">port_corner</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">port_name</span><span class="si">}</span><span class="s2">_corner&quot;</span>
+            <span class="n">port_prop</span> <span class="o">=</span> <span class="n">port_data</span><span class="p">[</span><span class="s2">&quot;properties&quot;</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">port_corner</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">refpoints</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">port_prop</span><span class="p">:</span>
+                <span class="c1"># Check klayout version, if outdated, print this message</span>
+                <span class="k">if</span> <span class="n">warn_klayout_version</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">pya</span><span class="p">,</span> <span class="s2">&quot;DTextWithProperties&quot;</span><span class="p">):</span>
+                    <span class="n">warn_klayout_version</span> <span class="o">=</span> <span class="kc">False</span>
+                    <span class="n">logging</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
+                        <span class="s2">&quot;You are attempting to call non-overloaded &#39;get_sim_ports&#39; function &quot;</span>
+                        <span class="sa">f</span><span class="s2">&quot;on </span><span class="si">{</span><span class="bp">cls</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> element using an outdated KLayout (&lt; 0.30), which is not supported. &quot;</span>
+                        <span class="s2">&quot;You can either update klayout pip library, or you can overload &#39;get_sim_ports&#39; &quot;</span>
+                        <span class="s2">&quot;to implement your own functionality.&quot;</span>
+                    <span class="p">)</span>
+                <span class="k">continue</span>
+
+            <span class="n">face</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">face_ids</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">port_prop</span><span class="p">[</span><span class="s2">&quot;face_id&quot;</span><span class="p">])</span>
+            <span class="n">side_v</span> <span class="o">=</span> <span class="n">refpoints</span><span class="p">[</span><span class="n">port_corner</span><span class="p">]</span> <span class="o">-</span> <span class="n">refpoints</span><span class="p">[</span><span class="n">port_name</span><span class="p">]</span>
+            <span class="n">side</span> <span class="o">=</span> <span class="n">_get_side</span><span class="p">(</span><span class="n">side_v</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">side_v</span><span class="o">.</span><span class="n">y</span><span class="p">)</span>
+            <span class="n">sim_ports</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">WaveguideToSimPort</span><span class="p">(</span><span class="n">port_name</span><span class="p">,</span> <span class="n">a</span><span class="o">=</span><span class="n">port_prop</span><span class="p">[</span><span class="s2">&quot;a&quot;</span><span class="p">],</span> <span class="n">b</span><span class="o">=</span><span class="n">port_prop</span><span class="p">[</span><span class="s2">&quot;b&quot;</span><span class="p">],</span> <span class="n">face</span><span class="o">=</span><span class="n">face</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="n">side</span><span class="p">))</span>
+
+        <span class="k">return</span> <span class="n">sim_ports</span></div>
 </div>
 
 </pre></div>
