@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>kqcircuits.elements.flip_chip_connectors.flip_chip_connector_rf &mdash; KQCircuits  documentation</title>
+  <title>kqcircuits.elements.flip_chip_connectors.flip_chip_connector_rf &mdash; KQCircuits 4.9.15 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=34bb78ad" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=19f00094" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=eafc0fe6" />
@@ -17,7 +17,7 @@
   
         <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
         <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="../../../../_static/documentation_options.js?v=5929fcd5"></script>
+        <script src="../../../../_static/documentation_options.js?v=645bf8f5"></script>
         <script src="../../../../_static/doctools.js?v=888ff710"></script>
         <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../../_static/js/theme.js"></script>
@@ -1078,16 +1078,17 @@
     <span class="n">n_center_bumps</span> <span class="o">=</span> <span class="n">Param</span><span class="p">(</span><span class="n">pdt</span><span class="o">.</span><span class="n">TypeInt</span><span class="p">,</span> <span class="s2">&quot;Number of center bumps in series&quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
     <span class="n">face_id_across_vacuum</span> <span class="o">=</span> <span class="n">Param</span><span class="p">(</span><span class="n">pdt</span><span class="o">.</span><span class="n">TypeString</span><span class="p">,</span> <span class="s2">&quot;Face id of the face across from the active face&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span>
 
+<div class="viewcode-block" id="FlipChipConnectorRf.coerce_parameters_impl">
+<a class="viewcode-back" href="../../../../api/kqcircuits.elements.flip_chip_connectors.flip_chip_connector_rf.html#kqcircuits.elements.flip_chip_connectors.flip_chip_connector_rf.FlipChipConnectorRf.coerce_parameters_impl">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">coerce_parameters_impl</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">face_id_across_vacuum</span> <span class="o">==</span> <span class="s2">&quot;&quot;</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">face_id_across_vacuum</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stack</span><span class="o">.</span><span class="n">get_face_info</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">face_ids</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">active_face</span><span class="p">])</span><span class="o">.</span><span class="n">face_id_across_vacuum</span></div>
+
+
 <div class="viewcode-block" id="FlipChipConnectorRf.build">
 <a class="viewcode-back" href="../../../../api/kqcircuits.elements.flip_chip_connectors.flip_chip_connector_rf.html#kqcircuits.elements.flip_chip_connectors.flip_chip_connector_rf.FlipChipConnectorRf.build">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-
-        <span class="c1"># get opposite face</span>
-        <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;FlipChipConnectorRf.build() face_ids </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">face_ids</span><span class="si">}</span><span class="s2">, active_face </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">active_face</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">face_id_across_vacuum</span> <span class="o">==</span> <span class="s2">&quot;&quot;</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">face_id_across_vacuum</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stack</span><span class="o">.</span><span class="n">get_face_info</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">face_ids</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">active_face</span><span class="p">])</span><span class="o">.</span><span class="n">face_id_across_vacuum</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">face_across_vacuum</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">face_ids</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">face_id_across_vacuum</span><span class="p">)</span>
-
+        <span class="n">face_across_vacuum</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">face_ids</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">face_id_across_vacuum</span><span class="p">)</span>
         <span class="c1"># Flip-chip bump</span>
         <span class="n">bump_active_face</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">active_face</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">stack</span><span class="o">.</span><span class="n">ml_stack</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -1153,7 +1154,7 @@
                 <span class="p">)</span>
 
             <span class="n">produce_shape</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">active_face</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">a</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">b</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
-            <span class="n">produce_shape</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">face_across_vacuum</span><span class="p">,</span> <span class="n">eval_a2</span><span class="p">(</span><span class="bp">self</span><span class="p">),</span> <span class="n">eval_b2</span><span class="p">(</span><span class="bp">self</span><span class="p">),</span> <span class="mi">180</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">output_rotation</span> <span class="o">-</span> <span class="mi">180</span><span class="p">)</span>
+            <span class="n">produce_shape</span><span class="p">(</span><span class="n">face_across_vacuum</span><span class="p">,</span> <span class="n">eval_a2</span><span class="p">(</span><span class="bp">self</span><span class="p">),</span> <span class="n">eval_b2</span><span class="p">(</span><span class="bp">self</span><span class="p">),</span> <span class="mi">180</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">output_rotation</span> <span class="o">-</span> <span class="mi">180</span><span class="p">)</span>
 
         <span class="k">else</span><span class="p">:</span>
             <span class="c1"># Taper geometry</span>
@@ -1188,7 +1189,7 @@
                     <span class="n">pya</span><span class="o">.</span><span class="n">DPoint</span><span class="p">(</span><span class="n">l</span><span class="p">,</span> <span class="o">-</span><span class="n">ubm</span> <span class="o">/</span> <span class="mi">2</span><span class="p">),</span>
                     <span class="n">pya</span><span class="o">.</span><span class="n">DPoint</span><span class="p">(</span><span class="n">l</span> <span class="o">-</span> <span class="n">ibm</span><span class="p">,</span> <span class="o">-</span><span class="n">ubm</span> <span class="o">/</span> <span class="mi">2</span><span class="p">),</span>
                 <span class="p">]</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">cell</span><span class="o">.</span><span class="n">shapes</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">get_layer</span><span class="p">(</span><span class="s2">&quot;base_metal_addition&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">face_ids</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">face_across_vacuum</span><span class="p">]))</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">cell</span><span class="o">.</span><span class="n">shapes</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">get_layer</span><span class="p">(</span><span class="s2">&quot;base_metal_addition&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">face_id_across_vacuum</span><span class="p">))</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span>
                     <span class="n">pya</span><span class="o">.</span><span class="n">DPolygon</span><span class="p">(</span><span class="n">pts</span><span class="p">)</span>
                 <span class="p">)</span>
 
@@ -1198,7 +1199,7 @@
                     <span class="n">Launcher</span><span class="p">,</span>
                     <span class="n">ts</span> <span class="o">*</span> <span class="n">trans</span><span class="p">,</span>
                     <span class="n">inst_name</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-                    <span class="n">active_face</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">face_across_vacuum</span><span class="p">,</span>
+                    <span class="n">active_face</span><span class="o">=</span><span class="n">face_across_vacuum</span><span class="p">,</span>
                     <span class="n">s</span><span class="o">=</span><span class="n">s</span> <span class="o">-</span> <span class="n">lc</span><span class="p">,</span>
                     <span class="n">l</span><span class="o">=</span><span class="n">ubm</span><span class="p">,</span>
                     <span class="n">a_launcher</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">connector_a</span><span class="p">,</span>
@@ -1215,8 +1216,8 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">insert_cell</span><span class="p">(</span>
                 <span class="n">Launcher</span><span class="p">,</span>
                 <span class="n">tt</span> <span class="o">*</span> <span class="n">trans</span><span class="p">,</span>
-                <span class="n">inst_name</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">face_ids</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">face_across_vacuum</span><span class="p">],</span>
-                <span class="n">active_face</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">face_across_vacuum</span><span class="p">,</span>
+                <span class="n">inst_name</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">face_id_across_vacuum</span><span class="p">,</span>
+                <span class="n">active_face</span><span class="o">=</span><span class="n">face_across_vacuum</span><span class="p">,</span>
                 <span class="n">s</span><span class="o">=</span><span class="n">s</span><span class="p">,</span>
                 <span class="n">l</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">connector_a</span><span class="p">,</span>
                 <span class="n">a_launcher</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">connector_a</span><span class="p">,</span>
@@ -1228,7 +1229,7 @@
             <span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_insert_ground_bumps</span><span class="p">(</span><span class="n">bump</span><span class="p">)</span>
-        <span class="k">for</span> <span class="n">face_id</span> <span class="ow">in</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">face_ids</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">active_face</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">face_ids</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">face_across_vacuum</span><span class="p">]]:</span>
+        <span class="k">for</span> <span class="n">face_id</span> <span class="ow">in</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">face_ids</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">active_face</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">face_id_across_vacuum</span><span class="p">]:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">refpoints</span><span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">face_id</span><span class="si">}</span><span class="s2">_signal_bump&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">pya</span><span class="o">.</span><span class="n">DPoint</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span></div>
 
 
