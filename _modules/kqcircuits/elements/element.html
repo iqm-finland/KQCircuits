@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>kqcircuits.elements.element &mdash; KQCircuits 4.9.15 documentation</title>
+  <title>kqcircuits.elements.element &mdash; KQCircuits 4.9.16 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=34bb78ad" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=19f00094" />
       <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=eafc0fe6" />
@@ -17,7 +17,7 @@
   
         <script src="../../../_static/jquery.js?v=5d32c60e"></script>
         <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="../../../_static/documentation_options.js?v=645bf8f5"></script>
+        <script src="../../../_static/documentation_options.js?v=53a3729f"></script>
         <script src="../../../_static/doctools.js?v=888ff710"></script>
         <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../_static/js/theme.js"></script>
@@ -418,9 +418,11 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/kqcircuits.elements.element.html">kqcircuits.elements.element</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.elements.element.html#kqcircuits.elements.element.get_refpoints"><code class="docutils literal notranslate"><span class="pre">get_refpoints()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.elements.element.html#kqcircuits.elements.element.get_all_ports"><code class="docutils literal notranslate"><span class="pre">get_all_ports()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.elements.element.html#kqcircuits.elements.element.insert_cell_into"><code class="docutils literal notranslate"><span class="pre">insert_cell_into()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.elements.element.html#kqcircuits.elements.element.resolve_face"><code class="docutils literal notranslate"><span class="pre">resolve_face()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.elements.element.html#kqcircuits.elements.element.parameter_order_key"><code class="docutils literal notranslate"><span class="pre">parameter_order_key()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.elements.element.html#kqcircuits.elements.element.set_default_stack"><code class="docutils literal notranslate"><span class="pre">set_default_stack()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.elements.element.html#kqcircuits.elements.element.Element"><code class="docutils literal notranslate"><span class="pre">Element</span></code></a></li>
 </ul>
 </li>
@@ -1044,18 +1046,16 @@
 <span class="c1"># (meetiqm.com/iqm-open-source-trademark-policy). IQM welcomes contributions to the code.</span>
 <span class="c1"># Please see our contribution agreements for individuals (meetiqm.com/iqm-individual-contributor-license-agreement)</span>
 <span class="c1"># and organizations (meetiqm.com/iqm-organization-contributor-license-agreement).</span>
-
-
 <span class="kn">from</span><span class="w"> </span><span class="nn">inspect</span><span class="w"> </span><span class="kn">import</span> <span class="n">isclass</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">kqcircuits.defaults</span><span class="w"> </span><span class="kn">import</span> <span class="n">default_layers</span><span class="p">,</span> <span class="n">default_faces</span><span class="p">,</span> <span class="n">stacks</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">kqcircuits.defaults</span><span class="w"> </span><span class="kn">import</span> <span class="n">default_layers</span><span class="p">,</span> <span class="n">default_faces</span><span class="p">,</span> <span class="n">stacks</span><span class="p">,</span> <span class="n">default_port_layers</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">kqcircuits.layer_config.stack_info</span><span class="w"> </span><span class="kn">import</span> <span class="n">StackInfo</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">kqcircuits.pya_resolver</span><span class="w"> </span><span class="kn">import</span> <span class="n">pya</span><span class="p">,</span> <span class="n">lay</span><span class="p">,</span> <span class="n">is_standalone_session</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">kqcircuits.simulations.epr.gui_config</span><span class="w"> </span><span class="kn">import</span> <span class="n">epr_gui_visualised_partition_regions</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">kqcircuits.util.geometry_helper</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_cell_path_length</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">kqcircuits.util.gui_epr_preview</span><span class="w"> </span><span class="kn">import</span> <span class="n">draw_epr_markers</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">kqcircuits.util.library_helper</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_libraries</span><span class="p">,</span> <span class="n">to_library_name</span><span class="p">,</span> <span class="n">to_module_name</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">kqcircuits.util.parameters</span><span class="w"> </span><span class="kn">import</span> <span class="n">Param</span><span class="p">,</span> <span class="n">pdt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">kqcircuits.util.parameters</span><span class="w"> </span><span class="kn">import</span> <span class="n">Param</span><span class="p">,</span> <span class="n">pdt</span><span class="p">,</span> <span class="n">add_parameters_from</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">kqcircuits.util.refpoints</span><span class="w"> </span><span class="kn">import</span> <span class="n">Refpoints</span>
 
 
@@ -1075,6 +1075,30 @@
 
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">return</span> <span class="n">Refpoints</span><span class="p">(</span><span class="n">layer</span><span class="p">,</span> <span class="n">cell</span><span class="p">,</span> <span class="n">cell_transf</span><span class="p">,</span> <span class="n">rec_levels</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="get_all_ports">
+<a class="viewcode-back" href="../../../api/kqcircuits.elements.element.html#kqcircuits.elements.element.get_all_ports">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_all_ports</span><span class="p">(</span><span class="n">layout</span><span class="p">,</span> <span class="n">cell</span><span class="p">,</span> <span class="n">rec_levels</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">port_layer_list</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="n">all_ports</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">if</span> <span class="n">port_layer_list</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">port_layer_dict</span> <span class="o">=</span> <span class="p">{</span><span class="n">layer_name</span><span class="p">:</span> <span class="n">default_layers</span><span class="p">[</span><span class="n">layer_name</span><span class="p">]</span> <span class="k">for</span> <span class="n">layer_name</span> <span class="ow">in</span> <span class="n">default_port_layers</span><span class="p">}</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">port_layer_dict</span> <span class="o">=</span> <span class="p">{</span><span class="n">layer_name</span><span class="p">:</span> <span class="n">default_layers</span><span class="p">[</span><span class="n">layer_name</span><span class="p">]</span> <span class="k">for</span> <span class="n">layer_name</span> <span class="ow">in</span> <span class="n">port_layer_list</span><span class="p">}</span>
+    <span class="k">for</span> <span class="n">layer_name</span><span class="p">,</span> <span class="n">layer</span> <span class="ow">in</span> <span class="n">port_layer_dict</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">shapes_iter</span> <span class="o">=</span> <span class="n">pya</span><span class="o">.</span><span class="n">RecursiveShapeIterator</span><span class="p">(</span><span class="n">cell</span><span class="o">.</span><span class="n">layout</span><span class="p">(),</span> <span class="n">cell</span><span class="p">,</span> <span class="n">layout</span><span class="o">.</span><span class="n">layer</span><span class="p">(</span><span class="n">layer</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">rec_levels</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">shapes_iter</span><span class="o">.</span><span class="n">max_depth</span> <span class="o">=</span> <span class="n">rec_levels</span>
+        <span class="k">while</span> <span class="ow">not</span> <span class="n">shapes_iter</span><span class="o">.</span><span class="n">at_end</span><span class="p">():</span>
+            <span class="n">shape</span> <span class="o">=</span> <span class="n">shapes_iter</span><span class="o">.</span><span class="n">shape</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">shape</span><span class="o">.</span><span class="n">is_text</span><span class="p">():</span>
+                <span class="n">all_ports</span><span class="p">[</span><span class="n">shape</span><span class="o">.</span><span class="n">dtext</span><span class="o">.</span><span class="n">string</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+                    <span class="s2">&quot;pos&quot;</span><span class="p">:</span> <span class="n">pya</span><span class="o">.</span><span class="n">DPoint</span><span class="p">(</span><span class="n">shape</span><span class="o">.</span><span class="n">dtext</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">shape</span><span class="o">.</span><span class="n">dtext</span><span class="o">.</span><span class="n">y</span><span class="p">),</span>
+                    <span class="s2">&quot;properties&quot;</span><span class="p">:</span> <span class="n">shape</span><span class="o">.</span><span class="n">properties</span><span class="p">()</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">shape</span><span class="p">,</span> <span class="s2">&quot;properties&quot;</span><span class="p">)</span> <span class="k">else</span> <span class="p">{},</span>
+                <span class="p">}</span>
+            <span class="n">shapes_iter</span><span class="o">.</span><span class="n">next</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">all_ports</span></div>
 
 
 
@@ -1161,6 +1185,27 @@
     <span class="k">if</span> <span class="n">param_name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;_epr_&quot;</span><span class="p">):</span>
         <span class="k">return</span> <span class="p">(</span><span class="mi">1</span><span class="p">,)</span>
     <span class="k">return</span> <span class="mi">0</span><span class="p">,</span> <span class="n">param_name</span></div>
+
+
+
+<div class="viewcode-block" id="set_default_stack">
+<a class="viewcode-back" href="../../../api/kqcircuits.elements.element.html#kqcircuits.elements.element.set_default_stack">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">set_default_stack</span><span class="p">(</span><span class="n">stack_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">active_face</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">active_face_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Shorthand decorator to set ``stack_name``, ``face_ids`` and ``active_face`` parameters.</span>
+
+<span class="sd">    ``face_ids`` is taken from the phyiscal order of face ids in the stack definition. The active face can either be</span>
+<span class="sd">    set by the integer index ``active_face``, or by the face id string ``active_face_id``. If neither are supplied, the</span>
+<span class="sd">    lowest order face is used.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        stack_name: the stack name in default_stacks to use by default for this element</span>
+<span class="sd">        active_face: default active face index to use for this element. Defaults to 0.</span>
+<span class="sd">        active_face_id: default active face id string to use. If supplied, ``active_face`` is ignored.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">face_ids</span> <span class="o">=</span> <span class="n">stacks</span><span class="p">[</span><span class="n">stack_name</span><span class="p">]</span><span class="o">.</span><span class="n">physical_order_face_ids</span>
+    <span class="k">if</span> <span class="n">active_face_id</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">active_face</span> <span class="o">=</span> <span class="n">face_ids</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">active_face_id</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">add_parameters_from</span><span class="p">(</span><span class="n">Element</span><span class="p">,</span> <span class="n">stack_name</span><span class="o">=</span><span class="n">stack_name</span><span class="p">,</span> <span class="n">face_ids</span><span class="o">=</span><span class="n">face_ids</span><span class="p">,</span> <span class="n">active_face</span><span class="o">=</span><span class="n">active_face</span><span class="p">)</span></div>
 
 
 
@@ -1434,6 +1479,58 @@
         <span class="k">return</span> <span class="n">default_faces</span><span class="p">[</span><span class="n">resolve_face</span><span class="p">(</span><span class="n">face_id</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">face_ids</span><span class="p">)]</span></div>
 
 
+<div class="viewcode-block" id="Element.face_id_across_vac">
+<a class="viewcode-back" href="../../../api/kqcircuits.elements.element.html#kqcircuits.elements.element.Element.face_id_across_vac">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">face_id_across_vac</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">face_id</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">face_id</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">face_id</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">active_face</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">stack</span><span class="o">.</span><span class="n">get_face_info</span><span class="p">(</span><span class="n">resolve_face</span><span class="p">(</span><span class="n">face_id</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">face_ids</span><span class="p">))</span><span class="o">.</span><span class="n">face_id_across_vacuum</span></div>
+
+
+<div class="viewcode-block" id="Element.face_across_vac">
+<a class="viewcode-back" href="../../../api/kqcircuits.elements.element.html#kqcircuits.elements.element.Element.face_across_vac">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">face_across_vac</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">face_id</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">face_ids</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">face_id_across_vac</span><span class="p">(</span><span class="n">face_id</span><span class="p">))</span></div>
+
+
+<div class="viewcode-block" id="Element.face_id_across_sub">
+<a class="viewcode-back" href="../../../api/kqcircuits.elements.element.html#kqcircuits.elements.element.Element.face_id_across_sub">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">face_id_across_sub</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">face_id</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">face_id</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">face_id</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">active_face</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">stack</span><span class="o">.</span><span class="n">get_face_info</span><span class="p">(</span><span class="n">resolve_face</span><span class="p">(</span><span class="n">face_id</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">face_ids</span><span class="p">))</span><span class="o">.</span><span class="n">face_id_across_substrate</span></div>
+
+
+<div class="viewcode-block" id="Element.face_across_sub">
+<a class="viewcode-back" href="../../../api/kqcircuits.elements.element.html#kqcircuits.elements.element.Element.face_across_sub">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">face_across_sub</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">face_id</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">face_ids</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">face_id_across_sub</span><span class="p">(</span><span class="n">face_id</span><span class="p">))</span></div>
+
+
+<div class="viewcode-block" id="Element.get_face_above">
+<a class="viewcode-back" href="../../../api/kqcircuits.elements.element.html#kqcircuits.elements.element.Element.get_face_above">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_face_above</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">face_id</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">face_id</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">face_id</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">active_face</span>
+        <span class="n">face_id</span> <span class="o">=</span> <span class="n">resolve_face</span><span class="p">(</span><span class="n">face_id</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">face_ids</span><span class="p">)</span>
+        <span class="n">order</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stack</span><span class="o">.</span><span class="n">physical_order_face_ids</span>
+        <span class="k">if</span> <span class="n">face_id</span> <span class="o">==</span> <span class="n">order</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Current face_id </span><span class="si">{</span><span class="n">face_id</span><span class="si">}</span><span class="s2"> is the highest face&quot;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">face_ids</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">order</span><span class="p">[</span><span class="n">order</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">face_id</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">])</span></div>
+
+
+<div class="viewcode-block" id="Element.get_face_below">
+<a class="viewcode-back" href="../../../api/kqcircuits.elements.element.html#kqcircuits.elements.element.Element.get_face_below">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_face_below</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">face_id</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">face_id</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">face_id</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">active_face</span>
+        <span class="n">face_id</span> <span class="o">=</span> <span class="n">resolve_face</span><span class="p">(</span><span class="n">face_id</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">face_ids</span><span class="p">)</span>
+        <span class="n">order</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stack</span><span class="o">.</span><span class="n">physical_order_face_ids</span>
+        <span class="k">if</span> <span class="n">face_id</span> <span class="o">==</span> <span class="n">order</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Current face_id </span><span class="si">{</span><span class="n">face_id</span><span class="si">}</span><span class="s2"> is the lowest face&quot;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">face_ids</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">order</span><span class="p">[</span><span class="n">order</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">face_id</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">])</span></div>
+
+
 <div class="viewcode-block" id="Element.pcell_params_by_name">
 <a class="viewcode-back" href="../../../api/kqcircuits.elements.element.html#kqcircuits.elements.element.Element.pcell_params_by_name">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">pcell_params_by_name</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="bp">cls</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">parameters</span><span class="p">):</span>
@@ -1465,7 +1562,7 @@
 
 <div class="viewcode-block" id="Element.add_port">
 <a class="viewcode-back" href="../../../api/kqcircuits.elements.element.html#kqcircuits.elements.element.Element.add_port">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">add_port</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">pos</span><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">face_id</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_port</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">pos</span><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">face_id</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">a</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">port_properties</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Add a port location to the list of reference points as well as ports layer for netlist extraction</span>
 
 <span class="sd">        Args:</span>
@@ -1480,7 +1577,19 @@
         <span class="k">if</span> <span class="n">face_id</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">face_id</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">active_face</span>
         <span class="n">text</span> <span class="o">=</span> <span class="n">pya</span><span class="o">.</span><span class="n">DText</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">pos</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">pos</span><span class="o">.</span><span class="n">y</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">cell</span><span class="o">.</span><span class="n">shapes</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">get_layer</span><span class="p">(</span><span class="s2">&quot;ports&quot;</span><span class="p">,</span> <span class="n">face_id</span><span class="p">))</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">pya</span><span class="p">,</span> <span class="s2">&quot;DTextWithProperties&quot;</span><span class="p">):</span>  <span class="c1"># Klayout version 0.28 and 0.29 don&#39;t have DTextWithProperties</span>
+            <span class="n">props</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="s2">&quot;face_id&quot;</span><span class="p">:</span> <span class="n">face_id</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">face_id</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">face_ids</span><span class="p">[</span><span class="n">face_id</span><span class="p">],</span>
+                <span class="s2">&quot;a&quot;</span><span class="p">:</span> <span class="n">a</span> <span class="k">if</span> <span class="n">a</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">a</span><span class="p">,</span>
+                <span class="s2">&quot;b&quot;</span><span class="p">:</span> <span class="n">b</span> <span class="k">if</span> <span class="n">b</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">b</span><span class="p">,</span>
+                <span class="o">**</span><span class="n">port_properties</span><span class="p">,</span>
+            <span class="p">}</span>
+            <span class="n">prop_id</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">properties_id</span><span class="p">(</span><span class="n">props</span><span class="p">)</span>
+            <span class="n">text_with_props</span> <span class="o">=</span> <span class="n">pya</span><span class="o">.</span><span class="n">DTextWithProperties</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">prop_id</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">cell</span><span class="o">.</span><span class="n">shapes</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">get_layer</span><span class="p">(</span><span class="s2">&quot;ports&quot;</span><span class="p">,</span> <span class="n">face_id</span><span class="p">))</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="n">text_with_props</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">cell</span><span class="o">.</span><span class="n">shapes</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">get_layer</span><span class="p">(</span><span class="s2">&quot;ports&quot;</span><span class="p">,</span> <span class="n">face_id</span><span class="p">))</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
 
         <span class="n">port_name</span> <span class="o">=</span> <span class="n">name</span> <span class="k">if</span> <span class="s2">&quot;port&quot;</span> <span class="ow">in</span> <span class="n">name</span> <span class="k">else</span> <span class="p">(</span><span class="s2">&quot;port_&quot;</span> <span class="o">+</span> <span class="n">name</span> <span class="k">if</span> <span class="n">name</span> <span class="k">else</span> <span class="s2">&quot;port&quot;</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">refpoints</span><span class="p">[</span><span class="n">port_name</span><span class="p">]</span> <span class="o">=</span> <span class="n">pos</span>
@@ -1592,7 +1701,7 @@
             <span class="n">etch_shape</span> <span class="o">=</span> <span class="n">pya</span><span class="o">.</span><span class="n">Region</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cell</span><span class="o">.</span><span class="n">begin_shapes_rec</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">get_layer</span><span class="p">(</span><span class="s2">&quot;ground_grid_avoidance&quot;</span><span class="p">)))</span><span class="o">.</span><span class="n">merged</span><span class="p">()</span>
             <span class="n">etch_shape</span><span class="o">.</span><span class="n">size</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">etch_opposite_face_margin</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">margin</span><span class="p">)</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">dbu</span><span class="p">)</span>
             <span class="n">protection</span> <span class="o">=</span> <span class="n">etch_shape</span><span class="o">.</span><span class="n">sized</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">margin</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">dbu</span><span class="p">)</span>
-            <span class="n">opposite_face</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stack</span><span class="o">.</span><span class="n">get_face_info</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">face_ids</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">active_face</span><span class="p">])</span><span class="o">.</span><span class="n">face_id_across_vacuum</span>
+            <span class="n">opposite_face</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">face_id_across_vac</span><span class="p">()</span>
             <span class="k">if</span> <span class="n">opposite_face</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">cell</span><span class="o">.</span><span class="n">shapes</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">get_layer</span><span class="p">(</span><span class="s2">&quot;base_metal_gap_wo_grid&quot;</span><span class="p">,</span> <span class="n">opposite_face</span><span class="p">))</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="n">etch_shape</span><span class="p">)</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">cell</span><span class="o">.</span><span class="n">shapes</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">get_layer</span><span class="p">(</span><span class="s2">&quot;ground_grid_avoidance&quot;</span><span class="p">,</span> <span class="n">opposite_face</span><span class="p">))</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="n">protection</span><span class="p">)</span></div>
@@ -1670,10 +1779,8 @@
             <span class="n">face_id</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">active_face</span>
         <span class="k">if</span> <span class="n">layer_name</span> <span class="ow">in</span> <span class="n">default_layers</span><span class="p">:</span>
             <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">layer</span><span class="p">(</span><span class="n">default_layers</span><span class="p">[</span><span class="n">layer_name</span><span class="p">])</span>
-        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">face_id</span><span class="p">,</span> <span class="nb">int</span><span class="p">):</span>
-            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">layer</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">face</span><span class="p">(</span><span class="n">face_id</span><span class="p">)[</span><span class="n">layer_name</span><span class="p">])</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">layer</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">face</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">face_ids</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">face_id</span><span class="p">))[</span><span class="n">layer_name</span><span class="p">])</span></div>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">layer</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">face</span><span class="p">(</span><span class="n">face_id</span><span class="p">)[</span><span class="n">layer_name</span><span class="p">])</span></div>
 
 
     <span class="nd">@staticmethod</span>
@@ -1788,21 +1895,21 @@
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">stack</span><span class="o">.</span><span class="n">ml_stack</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="k">if</span> <span class="n">face_id</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">stack</span><span class="o">.</span><span class="n">ml_stack</span><span class="p">:</span>
                     <span class="k">if</span> <span class="n">face_id</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">stack</span><span class="o">.</span><span class="n">ml_stack</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">:]:</span>
-                        <span class="n">face_above</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stack</span><span class="o">.</span><span class="n">get_face_above</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">face_ids</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">face_ids</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">face_id</span><span class="p">))</span>
+                        <span class="n">face_above</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_face_above</span><span class="p">(</span><span class="n">face_id</span><span class="p">)</span>
                         <span class="bp">self</span><span class="o">.</span><span class="n">cell</span><span class="o">.</span><span class="n">shapes</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">get_layer</span><span class="p">(</span><span class="s2">&quot;ground_grid_avoidance&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">face_ids</span><span class="p">[</span><span class="n">face_above</span><span class="p">]))</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span>
                             <span class="n">shape</span>
                         <span class="p">)</span>
                     <span class="k">if</span> <span class="n">face_id</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stack</span><span class="o">.</span><span class="n">ml_stack</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
-                        <span class="n">face_below</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stack</span><span class="o">.</span><span class="n">get_face_below</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">face_ids</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">face_ids</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">face_id</span><span class="p">))</span>
+                        <span class="n">face_below</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_face_below</span><span class="p">(</span><span class="n">face_id</span><span class="p">)</span>
                         <span class="bp">self</span><span class="o">.</span><span class="n">cell</span><span class="o">.</span><span class="n">shapes</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">get_layer</span><span class="p">(</span><span class="s2">&quot;ground_grid_avoidance&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">face_ids</span><span class="p">[</span><span class="n">face_below</span><span class="p">]))</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span>
                             <span class="n">shape</span>
                         <span class="p">)</span>
                 <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">stack</span><span class="o">.</span><span class="n">get_face_info</span><span class="p">(</span><span class="n">face_id</span><span class="p">)</span><span class="o">.</span><span class="n">face_id_across_vacuum</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-                    <span class="n">opposite_face_id</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stack</span><span class="o">.</span><span class="n">face_id_x_vac</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">face_ids</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">face_ids</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">face_id</span><span class="p">))</span>
+                    <span class="n">opposite_face_id</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">face_id_across_vac</span><span class="p">(</span><span class="n">face_id</span><span class="p">)</span>
                     <span class="bp">self</span><span class="o">.</span><span class="n">cell</span><span class="o">.</span><span class="n">shapes</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">get_layer</span><span class="p">(</span><span class="s2">&quot;ground_grid_avoidance&quot;</span><span class="p">,</span> <span class="n">opposite_face_id</span><span class="p">))</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="n">shape</span><span class="p">)</span>
 
             <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">stack</span><span class="o">.</span><span class="n">get_face_info</span><span class="p">(</span><span class="n">face_id</span><span class="p">)</span><span class="o">.</span><span class="n">face_id_across_vacuum</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-                <span class="n">opposite_face_id</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stack</span><span class="o">.</span><span class="n">face_id_x_vac</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">face_ids</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">face_ids</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">face_id</span><span class="p">))</span>
+                <span class="n">opposite_face_id</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">face_id_across_vac</span><span class="p">(</span><span class="n">face_id</span><span class="p">)</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">cell</span><span class="o">.</span><span class="n">shapes</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">get_layer</span><span class="p">(</span><span class="s2">&quot;ground_grid_avoidance&quot;</span><span class="p">,</span> <span class="n">opposite_face_id</span><span class="p">))</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="n">shape</span><span class="p">)</span></div>
 
 

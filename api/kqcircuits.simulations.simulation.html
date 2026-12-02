@@ -4,7 +4,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>kqcircuits.simulations.simulation &mdash; KQCircuits 4.9.15 documentation</title>
+  <title>kqcircuits.simulations.simulation &mdash; KQCircuits 4.9.16 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=34bb78ad" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=eafc0fe6" />
@@ -18,7 +18,7 @@
   
         <script src="../_static/jquery.js?v=5d32c60e"></script>
         <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="../_static/documentation_options.js?v=645bf8f5"></script>
+        <script src="../_static/documentation_options.js?v=53a3729f"></script>
         <script src="../_static/doctools.js?v=888ff710"></script>
         <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/js/theme.js"></script>
@@ -421,9 +421,11 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="kqcircuits.elements.element.html">kqcircuits.elements.element</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="kqcircuits.elements.element.html#kqcircuits.elements.element.get_refpoints"><code class="docutils literal notranslate"><span class="pre">get_refpoints()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.elements.element.html#kqcircuits.elements.element.get_all_ports"><code class="docutils literal notranslate"><span class="pre">get_all_ports()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="kqcircuits.elements.element.html#kqcircuits.elements.element.insert_cell_into"><code class="docutils literal notranslate"><span class="pre">insert_cell_into()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="kqcircuits.elements.element.html#kqcircuits.elements.element.resolve_face"><code class="docutils literal notranslate"><span class="pre">resolve_face()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="kqcircuits.elements.element.html#kqcircuits.elements.element.parameter_order_key"><code class="docutils literal notranslate"><span class="pre">parameter_order_key()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.elements.element.html#kqcircuits.elements.element.set_default_stack"><code class="docutils literal notranslate"><span class="pre">set_default_stack()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="kqcircuits.elements.element.html#kqcircuits.elements.element.Element"><code class="docutils literal notranslate"><span class="pre">Element</span></code></a></li>
 </ul>
 </li>
@@ -1243,6 +1245,11 @@ the parent refpoint name, <cite>DPoint</cite> or <cite>DVector</cite>. Default i
 </dd>
 </dl>
 </dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="kqcircuits.simulations.simulation.Simulation.stack">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">stack</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="kqcircuits.layer_config.stack_info.html#kqcircuits.layer_config.stack_info.StackInfo" title="kqcircuits.layer_config.stack_info.StackInfo"><span class="pre">StackInfo</span></a></em><a class="headerlink" href="#kqcircuits.simulations.simulation.Simulation.stack" title="Link to this definition"></a></dt>
+<dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="kqcircuits.simulations.simulation.Simulation.face_stack_list_of_lists">

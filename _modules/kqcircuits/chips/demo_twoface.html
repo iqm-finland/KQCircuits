@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>kqcircuits.chips.demo_twoface &mdash; KQCircuits 4.9.15 documentation</title>
+  <title>kqcircuits.chips.demo_twoface &mdash; KQCircuits 4.9.16 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=34bb78ad" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=19f00094" />
       <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=eafc0fe6" />
@@ -17,7 +17,7 @@
   
         <script src="../../../_static/jquery.js?v=5d32c60e"></script>
         <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="../../../_static/documentation_options.js?v=645bf8f5"></script>
+        <script src="../../../_static/documentation_options.js?v=53a3729f"></script>
         <script src="../../../_static/doctools.js?v=888ff710"></script>
         <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../_static/js/theme.js"></script>
@@ -418,9 +418,11 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/kqcircuits.elements.element.html">kqcircuits.elements.element</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.elements.element.html#kqcircuits.elements.element.get_refpoints"><code class="docutils literal notranslate"><span class="pre">get_refpoints()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.elements.element.html#kqcircuits.elements.element.get_all_ports"><code class="docutils literal notranslate"><span class="pre">get_all_ports()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.elements.element.html#kqcircuits.elements.element.insert_cell_into"><code class="docutils literal notranslate"><span class="pre">insert_cell_into()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.elements.element.html#kqcircuits.elements.element.resolve_face"><code class="docutils literal notranslate"><span class="pre">resolve_face()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.elements.element.html#kqcircuits.elements.element.parameter_order_key"><code class="docutils literal notranslate"><span class="pre">parameter_order_key()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.elements.element.html#kqcircuits.elements.element.set_default_stack"><code class="docutils literal notranslate"><span class="pre">set_default_stack()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.elements.element.html#kqcircuits.elements.element.Element"><code class="docutils literal notranslate"><span class="pre">Element</span></code></a></li>
 </ul>
 </li>
@@ -1209,8 +1211,8 @@
         <span class="n">point_3</span> <span class="o">=</span> <span class="n">point_2</span> <span class="o">+</span> <span class="n">pya</span><span class="o">.</span><span class="n">DPoint</span><span class="p">(</span><span class="o">-</span><span class="mi">400</span> <span class="k">if</span> <span class="n">mirrored</span> <span class="k">else</span> <span class="mi">400</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
         <span class="n">point_4</span> <span class="o">=</span> <span class="n">point_3</span> <span class="o">+</span> <span class="n">pya</span><span class="o">.</span><span class="n">DPoint</span><span class="p">(</span><span class="o">-</span><span class="mi">100</span> <span class="k">if</span> <span class="n">mirrored</span> <span class="k">else</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
 
-        <span class="n">face_across_vacuum</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stack</span><span class="o">.</span><span class="n">face_x_vac</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">face_ids</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">active_face</span><span class="p">)</span>
-        <span class="n">face_id_across_vacuum</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stack</span><span class="o">.</span><span class="n">face_id_x_vac</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">face_ids</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">active_face</span><span class="p">)</span>
+        <span class="n">face_across_vacuum</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">face_across_vac</span><span class="p">()</span>
+        <span class="n">face_id_across_vacuum</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">face_id_across_vac</span><span class="p">()</span>
 
         <span class="n">waveguide_inst</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">insert_cell</span><span class="p">(</span>
             <span class="n">WaveguideComposite</span><span class="p">,</span>
@@ -1273,8 +1275,8 @@
 <a class="viewcode-back" href="../../../api/kqcircuits.chips.demo_twoface.html#kqcircuits.chips.demo_twoface.DemoTwoface.produce_probeline">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">produce_probeline</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">probeline_name</span><span class="p">,</span> <span class="n">qubit_a_nr</span><span class="p">,</span> <span class="n">qubit_b_nr</span><span class="p">,</span> <span class="n">mirrored</span><span class="p">,</span> <span class="n">cap_finger_nr</span><span class="p">):</span>
 
-        <span class="n">face_across_vacuum</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stack</span><span class="o">.</span><span class="n">face_x_vac</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">face_ids</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">active_face</span><span class="p">)</span>
-        <span class="n">face_id_across_vacuum</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stack</span><span class="o">.</span><span class="n">face_id_x_vac</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">face_ids</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">active_face</span><span class="p">)</span>
+        <span class="n">face_across_vacuum</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">face_across_vac</span><span class="p">()</span>
+        <span class="n">face_id_across_vacuum</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">face_id_across_vac</span><span class="p">()</span>
 
         <span class="n">cap_cell</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">add_element</span><span class="p">(</span>
             <span class="n">FingerCapacitorTaper</span><span class="p">,</span> <span class="n">finger_number</span><span class="o">=</span><span class="n">cap_finger_nr</span><span class="p">,</span> <span class="n">taper_length</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">active_face</span><span class="o">=</span><span class="n">face_across_vacuum</span>
