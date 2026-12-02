@@ -16,6 +16,7 @@ kqcircuits.simulations
    kqcircuits.simulations.cross_section_simulation
    kqcircuits.simulations.gds_simulation
    kqcircuits.simulations.layered_simulation
+   kqcircuits.simulations.lumped_element
    kqcircuits.simulations.partition_region
    kqcircuits.simulations.port
    kqcircuits.simulations.post_process

@@ -3,13 +3,6 @@
 Testing
 =======
 
-KQCircuits uses `tox` for running tests. It runs tools for different types of
-tests, such as `pytest` for unit tests or `pylint` for linting. The
-configuration of `tox` is done in `tox.ini`. You can execute all tests by
-executing `tox`, or you can use separate commands like `pytest` to run
-certain types of tests. The CI/CD pipeline uses `tox` to run the tests.
-
-
 Unit tests
 ----------
 
@@ -58,3 +51,11 @@ so you can be sure that the bug wil not be reintroduced later.
 
 Please note that the empty :git_url:`conftest.py` file in the project root is required
 so that pytest can follow imports to source code.
+
+tox
+---
+
+In the Gitlab CI/CD pipeline we use tox to perform various integration tasks
+within virtual environments. The configuration of `tox` is done in `tox.ini`.
+We do not maintain tox configuration for other use cases, therefore it is
+not recommended to use in local device testing or for use in other CI servers.

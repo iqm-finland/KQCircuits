@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>kqcircuits.simulations.layered_simulation &mdash; KQCircuits  documentation</title>
+  <title>kqcircuits.simulations.layered_simulation &mdash; KQCircuits 4.9.20 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=34bb78ad" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=19f00094" />
       <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=eafc0fe6" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=eeab0646" />
 
   
@@ -17,9 +18,11 @@
   
         <script src="../../../_static/jquery.js?v=5d32c60e"></script>
         <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+        <script src="../../../_static/documentation_options.js?v=91021687"></script>
         <script src="../../../_static/doctools.js?v=888ff710"></script>
         <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+        <script src="../../../_static/copybutton.js?v=f281be69"></script>
     <script src="../../../_static/js/theme.js"></script>
     <link rel="author" title="About these documents" href="../../../about.html" />
     <link rel="index" title="Index" href="../../../genindex.html" />
@@ -253,6 +256,7 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../../developer/testing.html">Testing</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../developer/testing.html#unit-tests">Unit tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../developer/testing.html#tox">tox</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../../developer/coding_style.html">Coding Style</a></li>
@@ -655,6 +659,10 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/kqcircuits.simulations.layered_simulation.html">kqcircuits.simulations.layered_simulation</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.simulations.layered_simulation.html#kqcircuits.simulations.layered_simulation.LayeredSimulation"><code class="docutils literal notranslate"><span class="pre">LayeredSimulation</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/kqcircuits.simulations.lumped_element.html">kqcircuits.simulations.lumped_element</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/kqcircuits.simulations.lumped_element.html#kqcircuits.simulations.lumped_element.LumpedElement"><code class="docutils literal notranslate"><span class="pre">LumpedElement</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/kqcircuits.simulations.partition_region.html">kqcircuits.simulations.partition_region</a><ul>
@@ -1124,6 +1132,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_data</span><span class="p">[</span><span class="s2">&quot;parent_simulation&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_parameters</span><span class="p">()[</span><span class="s2">&quot;parent_simulation&quot;</span><span class="p">]</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">layers</span> <span class="o">=</span> <span class="p">{}</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">ports</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">lumped_elements</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">create_geometry</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_process_layers</span><span class="p">()</span>
 
@@ -1134,7 +1143,7 @@
 
 <span class="sd">        This method is to be overridden, and the overriding method should describe self.layers and self.ports needed for</span>
 <span class="sd">        the simulation geometry. It&#39;s recommended to use self.insert_layer, self.insert_drop_down_layers, or similar to</span>
-<span class="sd">        add new layers into the model.</span>
+<span class="sd">        add new layers into the model. Lumped elements can be added into self.lumped_elements.</span>
 <span class="sd">        &quot;&quot;&quot;</span></div>
 
 
@@ -1149,6 +1158,7 @@
 <span class="sd">        * processes layer data and partition regions into self._data[&quot;layers&quot;]</span>
 <span class="sd">        * warns or small shapes in self._data[&quot;layers&quot;]</span>
 <span class="sd">        * processes port data into self._data[&quot;ports&quot;]</span>
+<span class="sd">        * processes lumped element data into self._data[&quot;lumped_elements&quot;]</span>
 <span class="sd">        * visualizes ports and partition regions in layout layers</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_calculate_bounding_box</span><span class="p">()</span>
@@ -1162,6 +1172,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_produce_layer_data</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_warn_of_small_shapes</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">small_shape_area</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_produce_port_data</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_produce_lumped_element_data</span><span class="p">()</span>
 
         <span class="c1"># Visualise partition regions and ports</span>
         <span class="k">for</span> <span class="n">part</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_parts</span><span class="p">:</span>
@@ -1172,12 +1183,13 @@
             <span class="k">if</span> <span class="n">part</span><span class="o">.</span><span class="n">visualise</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">visualise_region</span><span class="p">(</span><span class="n">part</span><span class="o">.</span><span class="n">region</span><span class="p">,</span> <span class="n">part</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;part_reg_</span><span class="si">{</span><span class="n">part</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_visualise_ports</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_visualise_lumped_elements</span><span class="p">()</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_compute_geometry_key</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Computes a unique hashable object for the geometry. This determines whether the meshing can be reused between</span>
 <span class="sd">        simulations.&quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_compute_geometry_key</span><span class="p">(),</span> <span class="o">*</span><span class="p">[</span>
-            <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_data</span><span class="p">[</span><span class="n">k</span><span class="p">],</span> <span class="bp">cls</span><span class="o">=</span><span class="n">GeometryJsonEncoder</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;box&quot;</span><span class="p">,</span> <span class="s2">&quot;ports&quot;</span><span class="p">]</span>
+            <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_data</span><span class="p">[</span><span class="n">k</span><span class="p">],</span> <span class="bp">cls</span><span class="o">=</span><span class="n">GeometryJsonEncoder</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;box&quot;</span><span class="p">,</span> <span class="s2">&quot;ports&quot;</span><span class="p">,</span> <span class="s2">&quot;lumped_elements&quot;</span><span class="p">]</span>
         <span class="p">]</span>
 
 <div class="viewcode-block" id="LayeredSimulation.simplified_region">
@@ -1743,13 +1755,7 @@
             <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">port</span><span class="p">,</span> <span class="n">InternalPort</span><span class="p">):</span>
                 <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">port</span><span class="p">,</span> <span class="s2">&quot;ground_location&quot;</span><span class="p">):</span>
                     <span class="k">try</span><span class="p">:</span>
-                        <span class="c1"># find list of metal polygons at port altitude</span>
-                        <span class="n">region</span> <span class="o">=</span> <span class="n">pya</span><span class="o">.</span><span class="n">Region</span><span class="p">()</span>
-                        <span class="k">for</span> <span class="n">lay</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_data</span><span class="p">[</span><span class="s2">&quot;layers&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
-                            <span class="k">if</span> <span class="s2">&quot;excitation&quot;</span> <span class="ow">in</span> <span class="n">lay</span> <span class="ow">and</span> <span class="s2">&quot;layer&quot;</span> <span class="ow">in</span> <span class="n">lay</span><span class="p">:</span>  <span class="c1"># applies only to metal polygons</span>
-                                <span class="k">if</span> <span class="n">lay</span><span class="p">[</span><span class="s2">&quot;z&quot;</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">port_z</span> <span class="o">&lt;=</span> <span class="n">lay</span><span class="p">[</span><span class="s2">&quot;z&quot;</span><span class="p">]</span> <span class="o">+</span> <span class="n">lay</span><span class="p">[</span><span class="s2">&quot;thickness&quot;</span><span class="p">]:</span>  <span class="c1"># z-level should match</span>
-                                    <span class="n">region</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cell</span><span class="o">.</span><span class="n">begin_shapes_rec</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">layer</span><span class="p">(</span><span class="n">lay</span><span class="p">[</span><span class="s2">&quot;layer&quot;</span><span class="p">],</span> <span class="mi">0</span><span class="p">)))</span>
-                        <span class="n">metal_polygons</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">region</span><span class="o">.</span><span class="n">each</span><span class="p">())</span>
+                        <span class="n">metal_polygons</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_metal_polygons_at</span><span class="p">(</span><span class="n">port_z</span><span class="p">)</span>
 
                         <span class="c1"># find signal and ground edges from the base metal polygons</span>
                         <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">signal_edge</span> <span class="o">=</span> <span class="n">find_edge_from_point_in_polygons</span><span class="p">(</span><span class="n">metal_polygons</span><span class="p">,</span> <span class="n">port</span><span class="o">.</span><span class="n">signal_location</span><span class="p">,</span> <span class="n">dbu</span><span class="p">)</span>
@@ -1776,6 +1782,11 @@
                             <span class="p">(</span><span class="n">ground_edge</span><span class="o">.</span><span class="n">x1</span><span class="p">,</span> <span class="n">ground_edge</span><span class="o">.</span><span class="n">y1</span><span class="p">,</span> <span class="n">port_z</span><span class="p">),</span>
                             <span class="p">(</span><span class="n">ground_edge</span><span class="o">.</span><span class="n">x2</span><span class="p">,</span> <span class="n">ground_edge</span><span class="o">.</span><span class="n">y2</span><span class="p">,</span> <span class="n">port_z</span><span class="p">),</span>
                         <span class="p">)</span>
+                        <span class="c1"># Snap the signal and ground locations onto the metal edges that span the port polygon,</span>
+                        <span class="c1"># so that current lines using them (e.g. the eigenmode junction Lumped RLC) lie exactly</span>
+                        <span class="c1"># on the port sheet boundary as Ansys requires.</span>
+                        <span class="n">p_data</span><span class="p">[</span><span class="s2">&quot;signal_location&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">_project_point_onto_edge</span><span class="p">(</span><span class="n">signal_edge</span><span class="p">,</span> <span class="n">port</span><span class="o">.</span><span class="n">signal_location</span><span class="p">)</span>
+                        <span class="n">p_data</span><span class="p">[</span><span class="s2">&quot;ground_location&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">_project_point_onto_edge</span><span class="p">(</span><span class="n">ground_edge</span><span class="p">,</span> <span class="n">port</span><span class="o">.</span><span class="n">ground_location</span><span class="p">)</span>
                     <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
                         <span class="n">logging</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
                             <span class="s2">&quot;Unable to create polygon for port </span><span class="si">%s</span><span class="s2">, because either signal or ground &quot;</span>
@@ -1792,6 +1803,88 @@
                     <span class="n">p_data</span><span class="p">[</span><span class="n">location</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">p_data</span><span class="p">[</span><span class="n">location</span><span class="p">]</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">p_data</span><span class="p">[</span><span class="n">location</span><span class="p">]</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="n">port_z</span><span class="p">]</span>
 
             <span class="bp">self</span><span class="o">.</span><span class="n">_data</span><span class="p">[</span><span class="s2">&quot;ports&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">p_data</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_metal_polygons_at</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">z</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns the metal polygons (in DBU) of the simulation layers at altitude z.&quot;&quot;&quot;</span>
+        <span class="n">region</span> <span class="o">=</span> <span class="n">pya</span><span class="o">.</span><span class="n">Region</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">lay</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_data</span><span class="p">[</span><span class="s2">&quot;layers&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+            <span class="k">if</span> <span class="s2">&quot;excitation&quot;</span> <span class="ow">in</span> <span class="n">lay</span> <span class="ow">and</span> <span class="s2">&quot;layer&quot;</span> <span class="ow">in</span> <span class="n">lay</span><span class="p">:</span>  <span class="c1"># applies only to metal polygons</span>
+                <span class="k">if</span> <span class="n">lay</span><span class="p">[</span><span class="s2">&quot;z&quot;</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">z</span> <span class="o">&lt;=</span> <span class="n">lay</span><span class="p">[</span><span class="s2">&quot;z&quot;</span><span class="p">]</span> <span class="o">+</span> <span class="n">lay</span><span class="p">[</span><span class="s2">&quot;thickness&quot;</span><span class="p">]:</span>  <span class="c1"># z-level should match</span>
+                    <span class="n">region</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cell</span><span class="o">.</span><span class="n">begin_shapes_rec</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">layer</span><span class="p">(</span><span class="n">lay</span><span class="p">[</span><span class="s2">&quot;layer&quot;</span><span class="p">],</span> <span class="mi">0</span><span class="p">)))</span>
+        <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="n">region</span><span class="o">.</span><span class="n">each</span><span class="p">())</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_produce_lumped_element_data</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Produces the lumped element data in dictionary form and adds the information of the sheet geometry.</span>
+<span class="sd">        Stores the data into self._data[&quot;lumped_elements&quot;]</span>
+
+<span class="sd">        The sheet polygon is spanned by the metal edges on which current_start and current_end lie, as for an</span>
+<span class="sd">        InternalPort. The lumped element data contains following:</span>
+<span class="sd">        * Items from `LumpedElement` instance</span>
+<span class="sd">        * polygon: point coordinates of the sheet polygon</span>
+<span class="sd">        * current_start: point coordinates of the start of the current line</span>
+<span class="sd">        * current_end: point coordinates of the end of the current line</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_data</span><span class="p">[</span><span class="s2">&quot;lumped_elements&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">elements</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">lumped_elements</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">elements</span><span class="p">:</span>
+            <span class="k">return</span>
+
+        <span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="n">element</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">element</span> <span class="ow">in</span> <span class="n">elements</span><span class="p">]</span>
+        <span class="n">duplicates</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">({</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">names</span> <span class="k">if</span> <span class="n">names</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">})</span>
+        <span class="k">if</span> <span class="n">duplicates</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Lumped element names must be unique, duplicates: </span><span class="si">{</span><span class="n">duplicates</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+        <span class="n">dbu</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">dbu</span>
+        <span class="k">for</span> <span class="n">element</span> <span class="ow">in</span> <span class="n">elements</span><span class="p">:</span>
+            <span class="n">z</span> <span class="o">=</span> <span class="n">element</span><span class="o">.</span><span class="n">z</span>
+            <span class="k">if</span> <span class="n">z</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">&quot;Lumped element &#39;</span><span class="si">{</span><span class="n">element</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&#39; altitude is not explicitly given. Either give z directly or use &quot;</span>
+                    <span class="s2">&quot;face, so that the altitude can be determined from the face stack.&quot;</span>
+                <span class="p">)</span>
+            <span class="n">metal_polygons</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_metal_polygons_at</span><span class="p">(</span><span class="n">z</span><span class="p">)</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="n">metal_polygons</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;no metal at z = </span><span class="si">{</span><span class="n">z</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">start_edge</span> <span class="o">=</span> <span class="n">find_edge_from_point_in_polygons</span><span class="p">(</span><span class="n">metal_polygons</span><span class="p">,</span> <span class="n">element</span><span class="o">.</span><span class="n">current_start</span><span class="p">,</span> <span class="n">dbu</span><span class="p">)</span>
+                <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">end_edge</span> <span class="o">=</span> <span class="n">find_edge_from_point_in_polygons</span><span class="p">(</span><span class="n">metal_polygons</span><span class="p">,</span> <span class="n">element</span><span class="o">.</span><span class="n">current_end</span><span class="p">,</span> <span class="n">dbu</span><span class="p">)</span>
+            <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">&quot;Lumped element &#39;</span><span class="si">{</span><span class="n">element</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&#39;: current_start and current_end must lie on metal edges (</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">)&quot;</span>
+                <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">e</span>
+            <span class="k">if</span> <span class="p">(</span>
+                <span class="n">start_edge</span><span class="o">.</span><span class="n">side_of</span><span class="p">(</span><span class="n">end_edge</span><span class="o">.</span><span class="n">p1</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">1</span>
+                <span class="ow">or</span> <span class="n">start_edge</span><span class="o">.</span><span class="n">side_of</span><span class="p">(</span><span class="n">end_edge</span><span class="o">.</span><span class="n">p2</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">1</span>
+                <span class="ow">or</span> <span class="n">end_edge</span><span class="o">.</span><span class="n">side_of</span><span class="p">(</span><span class="n">start_edge</span><span class="o">.</span><span class="n">p1</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">1</span>
+                <span class="ow">or</span> <span class="n">end_edge</span><span class="o">.</span><span class="n">side_of</span><span class="p">(</span><span class="n">start_edge</span><span class="o">.</span><span class="n">p2</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">1</span>
+            <span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">&quot;Lumped element &#39;</span><span class="si">{</span><span class="n">element</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&#39; is not correctly placed between metals: the metal edges at &quot;</span>
+                    <span class="s2">&quot;current_start and current_end must face each other.&quot;</span>
+                <span class="p">)</span>
+            <span class="n">points</span> <span class="o">=</span> <span class="p">[</span><span class="n">start_edge</span><span class="o">.</span><span class="n">p1</span><span class="p">,</span> <span class="n">start_edge</span><span class="o">.</span><span class="n">p2</span><span class="p">,</span> <span class="n">end_edge</span><span class="o">.</span><span class="n">p1</span><span class="p">,</span> <span class="n">end_edge</span><span class="o">.</span><span class="n">p2</span><span class="p">]</span>
+            <span class="c1"># Snap the current line endpoints onto the metal edges that span the sheet polygon. The raw refpoints</span>
+            <span class="c1"># can be off the (dbu-snapped) edges by a rounding error, which makes Ansys reject the boundary with</span>
+            <span class="c1"># &quot;Both endpoints of the directed line must lie on the boundary face.&quot;</span>
+            <span class="n">current_start</span> <span class="o">=</span> <span class="n">_project_point_onto_edge</span><span class="p">(</span><span class="n">start_edge</span><span class="p">,</span> <span class="n">element</span><span class="o">.</span><span class="n">current_start</span><span class="p">)</span>
+            <span class="n">current_end</span> <span class="o">=</span> <span class="n">_project_point_onto_edge</span><span class="p">(</span><span class="n">end_edge</span><span class="p">,</span> <span class="n">element</span><span class="o">.</span><span class="n">current_end</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">current_start</span> <span class="o">==</span> <span class="n">current_end</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">&quot;Lumped element &#39;</span><span class="si">{</span><span class="n">element</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&#39;: snapped current line endpoints coincide on the sheet boundary.&quot;</span>
+                <span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_data</span><span class="p">[</span><span class="s2">&quot;lumped_elements&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="p">{</span>
+                    <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="n">element</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                    <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="n">element</span><span class="o">.</span><span class="n">type</span><span class="p">,</span>
+                    <span class="s2">&quot;polygon&quot;</span><span class="p">:</span> <span class="p">[[</span><span class="n">p</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">]</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">points</span><span class="p">],</span>
+                    <span class="s2">&quot;current_start&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">current_start</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">current_start</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">],</span>
+                    <span class="s2">&quot;current_end&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">current_end</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">current_end</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">],</span>
+                    <span class="s2">&quot;rlc_type&quot;</span><span class="p">:</span> <span class="n">element</span><span class="o">.</span><span class="n">rlc_type</span><span class="p">,</span>
+                    <span class="s2">&quot;resistance&quot;</span><span class="p">:</span> <span class="n">element</span><span class="o">.</span><span class="n">resistance</span><span class="p">,</span>
+                    <span class="s2">&quot;inductance&quot;</span><span class="p">:</span> <span class="n">element</span><span class="o">.</span><span class="n">inductance</span><span class="p">,</span>
+                    <span class="s2">&quot;capacitance&quot;</span><span class="p">:</span> <span class="n">element</span><span class="o">.</span><span class="n">capacitance</span><span class="p">,</span>
+                <span class="p">}</span>
+            <span class="p">)</span>
 
 <div class="viewcode-block" id="LayeredSimulation.visualise_region">
 <a class="viewcode-back" href="../../../api/kqcircuits.simulations.layered_simulation.html#kqcircuits.simulations.layered_simulation.LayeredSimulation.visualise_region">[docs]</a>
@@ -1847,8 +1940,54 @@
 
             <span class="c1"># Visualize region</span>
             <span class="n">region</span> <span class="o">=</span> <span class="n">pya</span><span class="o">.</span><span class="n">Region</span><span class="p">(</span><span class="n">pya</span><span class="o">.</span><span class="n">DPolygon</span><span class="p">(</span><span class="n">points_2d</span><span class="p">)</span><span class="o">.</span><span class="n">to_itype</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">dbu</span><span class="p">))</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">visualise_region</span><span class="p">(</span><span class="n">region</span><span class="p">,</span> <span class="n">label</span><span class="p">,</span> <span class="s2">&quot;simulation_ports&quot;</span><span class="p">,</span> <span class="n">label_location</span><span class="p">)</span></div>
+            <span class="bp">self</span><span class="o">.</span><span class="n">visualise_region</span><span class="p">(</span><span class="n">region</span><span class="p">,</span> <span class="n">label</span><span class="p">,</span> <span class="s2">&quot;simulation_ports&quot;</span><span class="p">,</span> <span class="n">label_location</span><span class="p">)</span>
 
+    <span class="k">def</span><span class="w"> </span><span class="nf">_visualise_lumped_elements</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Visualise all lumped elements in a dedicated &#39;lumped_elements&#39; layer using the lumped element data.&quot;&quot;&quot;</span>
+        <span class="c1"># Not using get_sim_layer since this geometry is not part of any simulation</span>
+        <span class="n">shapes</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cell</span><span class="o">.</span><span class="n">shapes</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">layer</span><span class="p">(</span><span class="s2">&quot;lumped_elements&quot;</span><span class="p">))</span>
+        <span class="n">units</span> <span class="o">=</span> <span class="p">((</span><span class="s2">&quot;resistance&quot;</span><span class="p">,</span> <span class="s2">&quot;R&quot;</span><span class="p">,</span> <span class="s2">&quot;Ohm&quot;</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;inductance&quot;</span><span class="p">,</span> <span class="s2">&quot;L&quot;</span><span class="p">,</span> <span class="s2">&quot;H&quot;</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;capacitance&quot;</span><span class="p">,</span> <span class="s2">&quot;C&quot;</span><span class="p">,</span> <span class="s2">&quot;F&quot;</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">element_data</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_data</span><span class="p">[</span><span class="s2">&quot;lumped_elements&quot;</span><span class="p">]:</span>
+            <span class="n">polygon</span> <span class="o">=</span> <span class="n">pya</span><span class="o">.</span><span class="n">DPolygon</span><span class="p">([</span><span class="n">pya</span><span class="o">.</span><span class="n">DPoint</span><span class="p">(</span><span class="o">*</span><span class="n">p</span><span class="p">[:</span><span class="mi">2</span><span class="p">])</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">element_data</span><span class="p">[</span><span class="s2">&quot;polygon&quot;</span><span class="p">]])</span>
+            <span class="n">shapes</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="n">polygon</span><span class="p">)</span>
+            <span class="n">arrow_start</span> <span class="o">=</span> <span class="n">pya</span><span class="o">.</span><span class="n">DPoint</span><span class="p">(</span><span class="o">*</span><span class="n">element_data</span><span class="p">[</span><span class="s2">&quot;current_start&quot;</span><span class="p">][:</span><span class="mi">2</span><span class="p">])</span>
+            <span class="n">arrow_end</span> <span class="o">=</span> <span class="n">pya</span><span class="o">.</span><span class="n">DPoint</span><span class="p">(</span><span class="o">*</span><span class="n">element_data</span><span class="p">[</span><span class="s2">&quot;current_end&quot;</span><span class="p">][:</span><span class="mi">2</span><span class="p">])</span>
+            <span class="n">shapes</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="n">_current_line_arrow</span><span class="p">(</span><span class="n">arrow_start</span><span class="p">,</span> <span class="n">arrow_end</span><span class="p">))</span>
+            <span class="n">values</span> <span class="o">=</span> <span class="p">[</span>
+                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">symbol</span><span class="si">}</span><span class="s2">=</span><span class="si">{</span><span class="n">element_data</span><span class="p">[</span><span class="n">key</span><span class="p">]</span><span class="si">:</span><span class="s2">g</span><span class="si">}{</span><span class="n">unit</span><span class="si">}</span><span class="s2">&quot;</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">symbol</span><span class="p">,</span> <span class="n">unit</span> <span class="ow">in</span> <span class="n">units</span> <span class="k">if</span> <span class="n">element_data</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="p">]</span>
+            <span class="n">label</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">element_data</span><span class="p">[</span><span class="s1">&#39;name&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">element_data</span><span class="p">[</span><span class="s1">&#39;rlc_type&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">) &quot;</span> <span class="o">+</span> <span class="s2">&quot;, &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+            <span class="n">center</span> <span class="o">=</span> <span class="n">polygon</span><span class="o">.</span><span class="n">bbox</span><span class="p">()</span><span class="o">.</span><span class="n">center</span><span class="p">()</span>
+            <span class="n">shapes</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="n">pya</span><span class="o">.</span><span class="n">DText</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="n">pya</span><span class="o">.</span><span class="n">DTrans</span><span class="p">(</span><span class="n">center</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">center</span><span class="o">.</span><span class="n">y</span><span class="p">)))</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_project_point_onto_edge</span><span class="p">(</span><span class="n">edge</span><span class="p">:</span> <span class="n">pya</span><span class="o">.</span><span class="n">DEdge</span><span class="p">,</span> <span class="n">point</span><span class="p">:</span> <span class="n">pya</span><span class="o">.</span><span class="n">DPoint</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pya</span><span class="o">.</span><span class="n">DPoint</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Returns the point on the ``edge`` segment closest to ``point``, clamped to the segment endpoints.&quot;&quot;&quot;</span>
+    <span class="n">v</span> <span class="o">=</span> <span class="n">edge</span><span class="o">.</span><span class="n">p2</span> <span class="o">-</span> <span class="n">edge</span><span class="o">.</span><span class="n">p1</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">v</span><span class="o">.</span><span class="n">sprod</span><span class="p">(</span><span class="n">point</span> <span class="o">-</span> <span class="n">edge</span><span class="o">.</span><span class="n">p1</span><span class="p">)</span> <span class="o">/</span> <span class="n">v</span><span class="o">.</span><span class="n">sprod</span><span class="p">(</span><span class="n">v</span><span class="p">)))</span>
+    <span class="k">return</span> <span class="n">edge</span><span class="o">.</span><span class="n">p1</span> <span class="o">+</span> <span class="n">v</span> <span class="o">*</span> <span class="n">t</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_current_line_arrow</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Returns a flat arrow polygon from ``start`` to ``end``, used to visualise a lumped element current line.&quot;&quot;&quot;</span>
+    <span class="n">vector</span> <span class="o">=</span> <span class="n">end</span> <span class="o">-</span> <span class="n">start</span>
+    <span class="n">length</span> <span class="o">=</span> <span class="n">vector</span><span class="o">.</span><span class="n">length</span><span class="p">()</span>
+    <span class="n">u</span> <span class="o">=</span> <span class="n">vector</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">/</span> <span class="n">length</span><span class="p">)</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">pya</span><span class="o">.</span><span class="n">DVector</span><span class="p">(</span><span class="o">-</span><span class="n">u</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="n">u</span><span class="o">.</span><span class="n">x</span><span class="p">)</span>
+    <span class="n">shaft</span><span class="p">,</span> <span class="n">head</span> <span class="o">=</span> <span class="mf">0.04</span> <span class="o">*</span> <span class="n">length</span><span class="p">,</span> <span class="mf">0.3</span> <span class="o">*</span> <span class="n">length</span>
+    <span class="n">base</span> <span class="o">=</span> <span class="n">end</span> <span class="o">-</span> <span class="n">u</span> <span class="o">*</span> <span class="n">head</span>
+    <span class="k">return</span> <span class="n">pya</span><span class="o">.</span><span class="n">DPolygon</span><span class="p">(</span>
+        <span class="p">[</span>
+            <span class="n">start</span> <span class="o">+</span> <span class="n">n</span> <span class="o">*</span> <span class="n">shaft</span><span class="p">,</span>
+            <span class="n">base</span> <span class="o">+</span> <span class="n">n</span> <span class="o">*</span> <span class="n">shaft</span><span class="p">,</span>
+            <span class="n">base</span> <span class="o">+</span> <span class="n">n</span> <span class="o">*</span> <span class="p">(</span><span class="mi">3</span> <span class="o">*</span> <span class="n">shaft</span><span class="p">),</span>
+            <span class="n">end</span><span class="p">,</span>
+            <span class="n">base</span> <span class="o">-</span> <span class="n">n</span> <span class="o">*</span> <span class="p">(</span><span class="mi">3</span> <span class="o">*</span> <span class="n">shaft</span><span class="p">),</span>
+            <span class="n">base</span> <span class="o">-</span> <span class="n">n</span> <span class="o">*</span> <span class="n">shaft</span><span class="p">,</span>
+            <span class="n">start</span> <span class="o">-</span> <span class="n">n</span> <span class="o">*</span> <span class="n">shaft</span><span class="p">,</span>
+        <span class="p">]</span>
+    <span class="p">)</span>
 </pre></div>
 
            </div>

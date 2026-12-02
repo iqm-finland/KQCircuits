@@ -4,10 +4,11 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>kqcircuits.simulations.simulation_from_cell &mdash; KQCircuits  documentation</title>
+  <title>kqcircuits.simulations.simulation_from_cell &mdash; KQCircuits 4.9.20 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=34bb78ad" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=eafc0fe6" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
       <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=eeab0646" />
 
   
@@ -18,9 +19,11 @@
   
         <script src="../_static/jquery.js?v=5d32c60e"></script>
         <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+        <script src="../_static/documentation_options.js?v=91021687"></script>
         <script src="../_static/doctools.js?v=888ff710"></script>
         <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+        <script src="../_static/copybutton.js?v=f281be69"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="author" title="About these documents" href="../about.html" />
     <link rel="index" title="Index" href="../genindex.html" />
@@ -256,6 +259,7 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../developer/testing.html">Testing</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../developer/testing.html#unit-tests">Unit tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/testing.html#tox">tox</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../developer/coding_style.html">Coding Style</a></li>
@@ -660,6 +664,10 @@
 <li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.layered_simulation.html#kqcircuits.simulations.layered_simulation.LayeredSimulation"><code class="docutils literal notranslate"><span class="pre">LayeredSimulation</span></code></a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.lumped_element.html">kqcircuits.simulations.lumped_element</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.lumped_element.html#kqcircuits.simulations.lumped_element.LumpedElement"><code class="docutils literal notranslate"><span class="pre">LumpedElement</span></code></a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.partition_region.html">kqcircuits.simulations.partition_region</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.partition_region.html#kqcircuits.simulations.partition_region.get_list_of_two"><code class="docutils literal notranslate"><span class="pre">get_list_of_two()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.partition_region.html#kqcircuits.simulations.partition_region.PartitionRegion"><code class="docutils literal notranslate"><span class="pre">PartitionRegion</span></code></a></li>
@@ -1053,7 +1061,7 @@
 <span id="kqcircuits-simulations-simulation-from-cell"></span><h1>kqcircuits.simulations.simulation_from_cell<a class="headerlink" href="#module-kqcircuits.simulations.simulation_from_cell" title="Link to this heading"></a></h1>
 <dl class="py function">
 <dt class="sig sig-object py" id="kqcircuits.simulations.simulation_from_cell.simulation_from_cell">
-<span class="sig-prename descclassname"><span class="pre">kqcircuits.simulations.simulation_from_cell.</span></span><span class="sig-name descname"><span class="pre">simulation_from_cell</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cell</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">margin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">300</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grid_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">box</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ports</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/kqcircuits/simulations/simulation_from_cell.html#simulation_from_cell"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#kqcircuits.simulations.simulation_from_cell.simulation_from_cell" title="Link to this definition"></a></dt>
+<span class="sig-prename descclassname"><span class="pre">kqcircuits.simulations.simulation_from_cell.</span></span><span class="sig-name descname"><span class="pre">simulation_from_cell</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cell</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">margin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">300</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grid_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">box</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ports</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lumped_elements</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/kqcircuits/simulations/simulation_from_cell.html#simulation_from_cell"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#kqcircuits.simulations.simulation_from_cell.simulation_from_cell" title="Link to this definition"></a></dt>
 <dd><p>Returns a Simulation created from an existing cell.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -1066,6 +1074,7 @@ is ignored.</p></li>
 <li><p><strong>box</strong> – the simulation box, or None to defined box from the bounding box of the cell.</p></li>
 <li><p><strong>ports</strong> – optional list of <cite>Port</cite> to assign to the simulation. Pass this when the ports are determined from the
 existing geometry, since the default <cite>build</cite> does not add ports.</p></li>
+<li><p><strong>lumped_elements</strong> – optional list of <cite>LumpedElement</cite> to assign to the simulation.</p></li>
 <li><p><strong>**kwargs</strong> – any simulation parameters passed</p></li>
 </ul>
 </dd>

@@ -4,10 +4,11 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gmsh/Elmer export &mdash; KQCircuits  documentation</title>
+  <title>Gmsh/Elmer export &mdash; KQCircuits 4.9.20 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=34bb78ad" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=19f00094" />
       <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=eafc0fe6" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=eeab0646" />
 
   
@@ -18,9 +19,11 @@
   
         <script src="../../_static/jquery.js?v=5d32c60e"></script>
         <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+        <script src="../../_static/documentation_options.js?v=91021687"></script>
         <script src="../../_static/doctools.js?v=888ff710"></script>
         <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+        <script src="../../_static/copybutton.js?v=f281be69"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="author" title="About these documents" href="../../about.html" />
     <link rel="index" title="Index" href="../../genindex.html" />
@@ -256,6 +259,7 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../developer/testing.html">Testing</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../developer/testing.html#unit-tests">Unit tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/testing.html#tox">tox</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../developer/coding_style.html">Coding Style</a></li>
@@ -658,6 +662,10 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/kqcircuits.simulations.layered_simulation.html">kqcircuits.simulations.layered_simulation</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../api/kqcircuits.simulations.layered_simulation.html#kqcircuits.simulations.layered_simulation.LayeredSimulation"><code class="docutils literal notranslate"><span class="pre">LayeredSimulation</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/kqcircuits.simulations.lumped_element.html">kqcircuits.simulations.lumped_element</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../api/kqcircuits.simulations.lumped_element.html#kqcircuits.simulations.lumped_element.LumpedElement"><code class="docutils literal notranslate"><span class="pre">LumpedElement</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/kqcircuits.simulations.partition_region.html">kqcircuits.simulations.partition_region</a><ul>
@@ -1108,6 +1116,16 @@ Each script executes Gmsh (mesh creation), computes the FEM model using Elmer (c
 capacitance matrix), and visualizes the results using Paraview.</p>
 <p><cite>simulation.sh</cite> is a shell script for running all simulations at once.
 The simulations are executed by running the <cite>.sh</cite> file in the output folder (here <cite>waveguides_sim_elmer</cite>).</p>
+<p><cite>workflow.json</cite> contains the <code class="docutils literal notranslate"><span class="pre">ElmerWorkflow</span></code> parameters, which are shared by all simulations. The run scripts read
+the run settings from it, so they can be changed by editing this file after the export. The shell scripts are generated
+at export time, so for example the Slurm settings in them are not affected by the edits. Exports without
+<cite>workflow.json</cite> can still be run, the workflow is then read from the simulation <cite>.json</cite> files. If an export uses a
+<code class="docutils literal notranslate"><span class="pre">file_prefix</span></code> other than the default <code class="docutils literal notranslate"><span class="pre">simulation</span></code>, the file is named <code class="docutils literal notranslate"><span class="pre">&lt;file_prefix&gt;_workflow.json</span></code>, so that
+several exports into the same folder keep their own workflows. Each simulation <cite>.json</cite> has the key <code class="docutils literal notranslate"><span class="pre">workflow_file</span></code>
+that tells which workflow file it uses.</p>
+<p>By default the simulation geometries are opened in the KLayout GUI right after the export. This can be disabled by
+setting <code class="docutils literal notranslate"><span class="pre">run_klayout_gui=False</span></code> in <code class="docutils literal notranslate"><span class="pre">ElmerWorkflow</span></code>, or by running the simulation script with the <code class="docutils literal notranslate"><span class="pre">-q</span></code> option.
+For Ansys exports the same option is given directly as an argument of <code class="docutils literal notranslate"><span class="pre">export_ansys</span></code>.</p>
 </section>
 <section id="parallelization">
 <h2>Parallelization<a class="headerlink" href="#parallelization" title="Link to this heading"></a></h2>
@@ -1117,14 +1135,14 @@ The simulations are executed by running the <cite>.sh</cite> file in the output 
 do not need to communicate to other processes. This level of parallelism can be used with parameter sweeps
 where multiple Elmer simulations are needed. If the varied parameter does not affect meshing i.e. frequency
 or material parameters, the meshes will be only generated once for all simulations in the sweep.
-Number of parallel processes on this level can be controlled by setting <code class="docutils literal notranslate"><span class="pre">n_workers</span></code> in <code class="docutils literal notranslate"><span class="pre">workflow</span></code>.</p></li>
+Number of parallel processes on this level can be controlled by setting <code class="docutils literal notranslate"><span class="pre">n_workers</span></code> in <code class="docutils literal notranslate"><span class="pre">ElmerWorkflow</span></code>.</p></li>
 <li><p>dependent processes that are computing the same simulation and need to communicate
 with the others doing the same thing. This level of parallelism is handled by MPI.
 Number of dependent processes per independent process or simulation can be controlled
-by setting <code class="docutils literal notranslate"><span class="pre">elmer_n_processes</span></code> in <code class="docutils literal notranslate"><span class="pre">workflow</span></code>.</p></li>
+by setting <code class="docutils literal notranslate"><span class="pre">elmer_n_processes</span></code> in <code class="docutils literal notranslate"><span class="pre">ElmerWorkflow</span></code>.</p></li>
 <li><p>thread-level parallelism where multiple threads or cores are used per each dependent process.
 This is implemented using OpenMP. The number of threads per process can be controlled by
-setting <code class="docutils literal notranslate"><span class="pre">elmer_n_threads</span></code> in <code class="docutils literal notranslate"><span class="pre">workflow</span></code>. It is usually also most efficient to prefer MPI processes than threads.
+setting <code class="docutils literal notranslate"><span class="pre">elmer_n_threads</span></code> in <code class="docutils literal notranslate"><span class="pre">ElmerWorkflow</span></code>. It is usually also most efficient to prefer MPI processes than threads.
 However, when the mesh is small, it may be beneficial to increase the use of threads.</p></li>
 </ol>
 </dd>
@@ -1834,45 +1852,45 @@ However, when the mesh is small, it may be beneficial to increase the use of thr
 </svg>
 <p>The total number of threads running in parallel will then be <code class="docutils literal notranslate"><span class="pre">n_workers*elmer_n_processes*elmer_n_threads</span></code> .
 Requesting more computing resources than available might lead to poor performance.</p>
-<p>If the parallelization settings are not explicitly stated in <code class="docutils literal notranslate"><span class="pre">workflow</span></code>, the simulations are run sequentially. If the any
+<p>If the parallelization settings are not explicitly stated in <code class="docutils literal notranslate"><span class="pre">ElmerWorkflow</span></code>, the simulations are run sequentially. If the any
 of the numbers are set to <code class="docutils literal notranslate"><span class="pre">-1</span></code>, then as many processes/threads are used as available on the machine. For example in
 <cite>waveguides_sim_compare.py</cite> defining the following will use two parallel workers for independent computation, with the number of
 dependent processes automatically chosen. If there are 10 threads available on the computer then <code class="docutils literal notranslate"><span class="pre">elmer_n_processes</span></code> will be set
 automatically to <code class="docutils literal notranslate"><span class="pre">floor(</span> <span class="pre">10</span> <span class="pre">/</span> <span class="pre">n_workers)</span></code> = 5.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">workflow</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s1">&#39;run_gmsh_gui&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>    <span class="c1"># &lt;-------- For GMSH: if true, the mesh is shown after it is done, for large</span>
-                             <span class="c1">#           meshes this can take a long time</span>
-    <span class="s1">&#39;run_elmergrid&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>   <span class="c1"># &lt;-------- Run ElmerGrid to process the meshes to Elmer supported format</span>
-    <span class="s1">&#39;run_elmer&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>       <span class="c1"># &lt;-------- Run Elmer</span>
-    <span class="s1">&#39;run_paraview&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>    <span class="c1"># &lt;-------- Open visual view of the results. Can be set to False to speed up the process</span>
-    <span class="s1">&#39;python_executable&#39;</span><span class="p">:</span> <span class="s1">&#39;python&#39;</span><span class="p">,</span> <span class="c1"># &lt;-- Can be used to choose alternative python executable. For example this could</span>
-                                   <span class="c1">#     point to the singularity image via the symbolic link ``kqclib`` or full path</span>
-    <span class="s1">&#39;n_workers&#39;</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="c1"># &lt;----------------- This defines the number of parallel independent processes. Can be used</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">workflow</span> <span class="o">=</span> <span class="n">ElmerWorkflow</span><span class="p">(</span>
+    <span class="n">run_gmsh_gui</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>    <span class="c1"># &lt;-------- For GMSH: if true, the mesh is shown after it is done, for large</span>
+                          <span class="c1">#           meshes this can take a long time</span>
+    <span class="n">run_elmergrid</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>   <span class="c1"># &lt;-------- Run ElmerGrid to process the meshes to Elmer supported format</span>
+    <span class="n">run_elmer</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>       <span class="c1"># &lt;-------- Run Elmer</span>
+    <span class="n">run_paraview</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>    <span class="c1"># &lt;-------- Open visual view of the results. Can be set to False to speed up the process</span>
+    <span class="n">python_executable</span><span class="o">=</span><span class="s1">&#39;python&#39;</span><span class="p">,</span> <span class="c1"># &lt;-- Can be used to choose alternative python executable. For example this could</span>
+                                <span class="c1">#     point to the singularity image via the symbolic link ``kqclib`` or full path</span>
+    <span class="n">n_workers</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="c1"># &lt;------------------- This defines the number of parallel independent processes. Can be used</span>
                     <span class="c1">#                    To parallelize different simulations in a parameter sweep.</span>
                     <span class="c1">#                    Setting this larger than 1 activates the use of the simple workload manager.</span>
-    <span class="s1">&#39;elmer_n_processes&#39;</span><span class="p">:</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span>   <span class="c1"># &lt;------ This defines the number of</span>
+    <span class="n">elmer_n_processes</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span>   <span class="c1"># &lt;------ This defines the number of</span>
                                <span class="c1">#         processes in the second level</span>
                                <span class="c1">#         of parallelization. -1 uses all</span>
                                <span class="c1">#         the physical cores (based on</span>
                                <span class="c1">#         the machine which was used to</span>
                                <span class="c1">#         prepare the simulation)</span>
-    <span class="s1">&#39;elmer_n_threads&#39;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>  <span class="c1"># &lt;---------- This defines the number of omp threads per process</span>
-    <span class="s1">&#39;gmsh_n_threads&#39;</span><span class="p">:</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span>  <span class="c1"># &lt;---------- This defines the number of processes in the</span>
-                           <span class="c1">#             second level of parallelization. -1 uses all</span>
-                           <span class="c1">#             the physical cores (based on the machine which</span>
-                           <span class="c1">#             was used to prepare the simulation).</span>
-<span class="p">}</span>
+    <span class="n">elmer_n_threads</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>  <span class="c1"># &lt;---------- This defines the number of omp threads per process</span>
+    <span class="n">gmsh_n_threads</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span>  <span class="c1"># &lt;---------- This defines the number of processes in the</span>
+                        <span class="c1">#             second level of parallelization. -1 uses all</span>
+                        <span class="c1">#             the physical cores (based on the machine which</span>
+                        <span class="c1">#             was used to prepare the simulation).</span>
+<span class="p">)</span>
 </pre></div>
 </div>
 <p>Additionally, Slurm is supported for cluster computing (also available for desktop computers with Linux/BSD operating systems). Slurm can be used by
-defining <code class="docutils literal notranslate"><span class="pre">workflow['sbatch_parameters']</span></code> in the export script. An example can be found in <code class="docutils literal notranslate"><span class="pre">waveguides_sim_compare.py</span></code></p>
+defining <code class="docutils literal notranslate"><span class="pre">sbatch_parameters</span></code> of the <code class="docutils literal notranslate"><span class="pre">ElmerWorkflow</span></code> in the export script. An example can be found in <code class="docutils literal notranslate"><span class="pre">waveguides_sim_compare.py</span></code></p>
 <p>When using Slurm the simulation is run in 2 parts as Gmsh benefits from using multiple threads while Elmer benefits from using multiple processes.</p>
 <ol class="arabic simple">
 <li><p>“Gmsh” part, also contains ElmerGrid calls and writing Elmer sifs. Only multithreading with single task and node</p></li>
 <li><p>“Elmer” part. Runs ElmerSolver with any requested resources. Also runs writing the results and project version with single thread</p></li>
 </ol>
-<p>Instead of forwarding the settings directly to <code class="docutils literal notranslate"><span class="pre">sbatch</span></code> command from <code class="docutils literal notranslate"><span class="pre">workflow[sbatch_parameters]</span></code>, the following custom options are used:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">workflow</span><span class="p">[</span><span class="s1">&#39;sbatch_parameters&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+<p>Instead of forwarding the settings directly to <code class="docutils literal notranslate"><span class="pre">sbatch</span></code> command from <code class="docutils literal notranslate"><span class="pre">workflow.sbatch_parameters</span></code>, the following custom options are used:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">workflow</span> <span class="o">=</span> <span class="n">workflow</span><span class="o">.</span><span class="n">updated</span><span class="p">(</span><span class="n">sbatch_parameters</span><span class="o">=</span><span class="p">{</span>
     <span class="s1">&#39;n_workers&#39;</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span>             <span class="c1"># &lt;-- Number of parallel simulations, the total amount of resources requested</span>
                                 <span class="c1">#     is `n_workers` times the definitions below for single simulation</span>
     <span class="s1">&#39;max_threads_per_node&#39;</span><span class="p">:</span> <span class="mi">20</span><span class="p">,</span> <span class="c1"># &lt;-- Max number of tasks allowed on a node. dependent on the used remote host</span>
@@ -1888,18 +1906,18 @@ defining <code class="docutils literal notranslate"><span class="pre">workflow['
 
     <span class="s1">&#39;env_setup_cmds&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;module load elmer&quot;</span><span class="p">]</span> <span class="c1"># &lt;- Optional commands which can be used to setup the environment on the remote platform.</span>
                                             <span class="c1">#     An alternative is to add the commands to the remote profile file (e.g. `~/.bashrc`)</span>
-<span class="p">}</span>
+<span class="p">})</span>
 </pre></div>
 </div>
 <p>Additionally the account and partition info must be given:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">workflow</span><span class="p">[</span><span class="s1">&#39;sbatch_parameters&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">workflow</span> <span class="o">=</span> <span class="n">workflow</span><span class="o">.</span><span class="n">updated</span><span class="p">(</span><span class="n">sbatch_parameters</span><span class="o">=</span><span class="p">{</span>
     <span class="s1">&#39;--account&#39;</span><span class="p">:</span><span class="s1">&#39;project_0&#39;</span><span class="p">,</span>    <span class="c1"># &lt;-- Remote account for billing</span>
     <span class="s1">&#39;--partition&#39;</span><span class="p">:</span><span class="s1">&#39;test&#39;</span><span class="p">,</span>       <span class="c1"># &lt;-- Slurm partition used, options depend on the remote</span>
-<span class="p">}</span>
+<span class="p">})</span>
 </pre></div>
 </div>
 <p>The account can alternatively be set with an environment variable <code class="docutils literal notranslate"><span class="pre">KQC_REMOTE_ACCOUNT</span></code>. All other keys in
-<code class="docutils literal notranslate"><span class="pre">workflow['sbatch_parameters']</span></code> starting with <code class="docutils literal notranslate"><span class="pre">--</span></code> are used directly in both parts of the simulation.
+<code class="docutils literal notranslate"><span class="pre">workflow.sbatch_parameters</span></code> starting with <code class="docutils literal notranslate"><span class="pre">--</span></code> are used directly in both parts of the simulation.
 However, note that the custom parameters might overwrite these. Keys without <code class="docutils literal notranslate"><span class="pre">--</span></code>, which are none of the above are ignored.</p>
 <p>By running <code class="docutils literal notranslate"><span class="pre">RES=$(sbatch</span> <span class="pre">./simulation_meshes.sh)</span> <span class="pre">&amp;&amp;</span> <span class="pre">sbatch</span> <span class="pre">-d</span> <span class="pre">afterok:${RES##*</span> <span class="pre">}</span> <span class="pre">./simulation.sh</span></code>, the tasks will be sent to
 Slurm workload manager such that the Elmer part will only start once processing the meshes is finished.
@@ -1907,12 +1925,12 @@ For running the simulations on a remote machine see <a class="reference internal
 <p>We recommend using the <cite>n_workers</cite> approach for simple systems when computing queues are not needed (no shared resources),
 and Slurm approach for more complicated resource allocations (for example multiple users using the same machine).</p>
 <p>Gmsh can also be parallelized using OpenMP:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">workflow</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s1">&#39;gmsh_n_threads&#39;</span><span class="p">:</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span>  <span class="c1"># &lt;---------- This defines the number of processes in the</span>
-                           <span class="c1">#             second level of parallelization</span>
-                           <span class="c1">#             -1 uses all the physical cores (based on the machine</span>
-                           <span class="c1">#             which was used to prepare the simulation)</span>
-<span class="p">}</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">workflow</span> <span class="o">=</span> <span class="n">ElmerWorkflow</span><span class="p">(</span>
+    <span class="n">gmsh_n_threads</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span>  <span class="c1"># &lt;---------- This defines the number of processes in the</span>
+                        <span class="c1">#             second level of parallelization</span>
+                        <span class="c1">#             -1 uses all the physical cores (based on the machine</span>
+                        <span class="c1">#             which was used to prepare the simulation)</span>
+<span class="p">)</span>
 </pre></div>
 </div>
 </section>

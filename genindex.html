@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Index &mdash; KQCircuits  documentation</title>
+  <title>Index &mdash; KQCircuits 4.9.20 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=34bb78ad" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094" />
       <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=eafc0fe6" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
       <link rel="stylesheet" type="text/css" href="_static/css/custom.css?v=eeab0646" />
 
   
@@ -17,9 +18,11 @@
   
         <script src="_static/jquery.js?v=5d32c60e"></script>
         <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="_static/documentation_options.js?v=5929fcd5"></script>
+        <script src="_static/documentation_options.js?v=91021687"></script>
         <script src="_static/doctools.js?v=888ff710"></script>
         <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+        <script src="_static/copybutton.js?v=f281be69"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="author" title="About these documents" href="about.html" />
     <link rel="index" title="Index" href="#" />
@@ -253,6 +256,7 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="developer/testing.html">Testing</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="developer/testing.html#unit-tests">Unit tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="developer/testing.html#tox">tox</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="developer/coding_style.html">Coding Style</a></li>
@@ -655,6 +659,10 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="api/kqcircuits.simulations.layered_simulation.html">kqcircuits.simulations.layered_simulation</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="api/kqcircuits.simulations.layered_simulation.html#kqcircuits.simulations.layered_simulation.LayeredSimulation"><code class="docutils literal notranslate"><span class="pre">LayeredSimulation</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api/kqcircuits.simulations.lumped_element.html">kqcircuits.simulations.lumped_element</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/kqcircuits.simulations.lumped_element.html#kqcircuits.simulations.lumped_element.LumpedElement"><code class="docutils literal notranslate"><span class="pre">LumpedElement</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="api/kqcircuits.simulations.partition_region.html">kqcircuits.simulations.partition_region</a><ul>
@@ -1142,10 +1150,10 @@
 </li>
       <li><a href="api/kqcircuits.simulations.airbridges_sim.html#kqcircuits.simulations.airbridges_sim.AirbridgesSim">AirbridgesSim (class in kqcircuits.simulations.airbridges_sim)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/kqcircuits.util.node.html#kqcircuits.util.node.Node.align">align (kqcircuits.util.node.Node attribute)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/kqcircuits.masks.mask_layout.html#kqcircuits.masks.mask_layout.MaskLayout.align_to">align_to (kqcircuits.masks.mask_layout.MaskLayout attribute)</a>
 </li>
       <li><a href="api/kqcircuits.util.error_on_cell.html#kqcircuits.util.error_on_cell.all_cell_parents">all_cell_parents() (in module kqcircuits.util.error_on_cell)</a>
@@ -1202,8 +1210,12 @@
 </li>
       <li><a href="api/kqcircuits.run.html#kqcircuits.run.argument_parser">argument_parser() (in module kqcircuits.run)</a>
 </li>
-      <li><a href="api/kqcircuits.simulations.port.html#kqcircuits.simulations.port.Port.as_dict">as_dict() (kqcircuits.simulations.port.Port method)</a>
+      <li><a href="api/kqcircuits.simulations.lumped_element.html#kqcircuits.simulations.lumped_element.LumpedElement.as_dict">as_dict() (kqcircuits.simulations.lumped_element.LumpedElement method)</a>
+
+      <ul>
+        <li><a href="api/kqcircuits.simulations.port.html#kqcircuits.simulations.port.Port.as_dict">(kqcircuits.simulations.port.Port method)</a>
 </li>
+      </ul></li>
   </ul></td>
 </tr></table>
 
@@ -1684,6 +1696,8 @@
 </li>
       <li><a href="api/kqcircuits.util.library_helper.html#kqcircuits.util.library_helper.delete_library">delete_library() (in module kqcircuits.util.library_helper)</a>
 </li>
+      <li><a href="api/kqcircuits.simulations.export.elmer.workflow.html#kqcircuits.simulations.export.elmer.workflow.ElmerWorkflow.delete_meshes">delete_meshes (kqcircuits.simulations.export.elmer.workflow.ElmerWorkflow attribute)</a>
+</li>
       <li><a href="api/kqcircuits.chips.demo.html#kqcircuits.chips.demo.Demo">Demo (class in kqcircuits.chips.demo)</a>
 </li>
       <li><a href="api/kqcircuits.chips.demo_twoface.html#kqcircuits.chips.demo_twoface.DemoTwoface">DemoTwoface (class in kqcircuits.chips.demo_twoface)</a>
@@ -1742,6 +1756,10 @@
 </li>
       <li><a href="api/kqcircuits.util.library_helper.html#kqcircuits.util.library_helper.element_by_class_name">element_by_class_name() (in module kqcircuits.util.library_helper)</a>
 </li>
+      <li><a href="api/kqcircuits.simulations.export.elmer.workflow.html#kqcircuits.simulations.export.elmer.workflow.ElmerWorkflow.elmer_n_processes">elmer_n_processes (kqcircuits.simulations.export.elmer.workflow.ElmerWorkflow attribute)</a>
+</li>
+      <li><a href="api/kqcircuits.simulations.export.elmer.workflow.html#kqcircuits.simulations.export.elmer.workflow.ElmerWorkflow.elmer_n_threads">elmer_n_threads (kqcircuits.simulations.export.elmer.workflow.ElmerWorkflow attribute)</a>
+</li>
       <li><a href="api/kqcircuits.simulations.export.elmer.elmer_solution.html#kqcircuits.simulations.export.elmer.elmer_solution.ElmerCapacitanceSolution">ElmerCapacitanceSolution (class in kqcircuits.simulations.export.elmer.elmer_solution)</a>
 </li>
       <li><a href="api/kqcircuits.simulations.export.elmer.elmer_solution.html#kqcircuits.simulations.export.elmer.elmer_solution.ElmerCrossSectionSolution">ElmerCrossSectionSolution (class in kqcircuits.simulations.export.elmer.elmer_solution)</a>
@@ -1753,6 +1771,8 @@
       <li><a href="api/kqcircuits.simulations.export.elmer.elmer_solution.html#kqcircuits.simulations.export.elmer.elmer_solution.ElmerSolution">ElmerSolution (class in kqcircuits.simulations.export.elmer.elmer_solution)</a>
 </li>
       <li><a href="api/kqcircuits.simulations.export.elmer.elmer_solution.html#kqcircuits.simulations.export.elmer.elmer_solution.ElmerVectorHelmholtzSolution">ElmerVectorHelmholtzSolution (class in kqcircuits.simulations.export.elmer.elmer_solution)</a>
+</li>
+      <li><a href="api/kqcircuits.simulations.export.elmer.workflow.html#kqcircuits.simulations.export.elmer.workflow.ElmerWorkflow">ElmerWorkflow (class in kqcircuits.simulations.export.elmer.workflow)</a>
 </li>
       <li><a href="api/kqcircuits.chips.empty.html#kqcircuits.chips.empty.Empty">Empty (class in kqcircuits.chips.empty)</a>
 </li>
@@ -1780,12 +1800,12 @@
 </li>
       <li><a href="api/kqcircuits.masks.mask_export.html#kqcircuits.masks.mask_export.export_bitmaps">export_bitmaps() (in module kqcircuits.masks.mask_export)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/kqcircuits.util.netlist_extraction.html#kqcircuits.util.netlist_extraction.export_cell_netlist">export_cell_netlist() (in module kqcircuits.util.netlist_extraction)</a>
 </li>
       <li><a href="api/kqcircuits.masks.mask_export.html#kqcircuits.masks.mask_export.export_chip">export_chip() (in module kqcircuits.masks.mask_export)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/kqcircuits.masks.mask_export.html#kqcircuits.masks.mask_export.export_designs">export_designs() (in module kqcircuits.masks.mask_export)</a>
 </li>
       <li><a href="api/kqcircuits.masks.mask_export.html#kqcircuits.masks.mask_export.export_docs">export_docs() (in module kqcircuits.masks.mask_export)</a>
@@ -1984,6 +2004,8 @@
 </li>
       <li><a href="api/kqcircuits.simulations.export.ansys.ansys_solution.html#kqcircuits.simulations.export.ansys.ansys_solution.AnsysSolution.frequency_units">frequency_units (kqcircuits.simulations.export.ansys.ansys_solution.AnsysSolution attribute)</a>
 </li>
+      <li><a href="api/kqcircuits.simulations.export.elmer.workflow.html#kqcircuits.simulations.export.elmer.workflow.ElmerWorkflow.from_any">from_any() (kqcircuits.simulations.export.elmer.workflow.ElmerWorkflow class method)</a>
+</li>
   </ul></td>
 </tr></table>
 
@@ -2052,8 +2074,12 @@
 </li>
       <li><a href="api/kqcircuits.simulations.export.cross_section.epr_correction_export.html#kqcircuits.simulations.export.cross_section.epr_correction_export.get_epr_correction_simulations">get_epr_correction_simulations() (in module kqcircuits.simulations.export.cross_section.epr_correction_export)</a>
 </li>
-      <li><a href="api/kqcircuits.simulations.port.html#kqcircuits.simulations.port.InternalPort.get_etch_polygon">get_etch_polygon() (kqcircuits.simulations.port.InternalPort method)</a>
+      <li><a href="api/kqcircuits.simulations.lumped_element.html#kqcircuits.simulations.lumped_element.LumpedElement.get_etch_polygon">get_etch_polygon() (kqcircuits.simulations.lumped_element.LumpedElement method)</a>
+
+      <ul>
+        <li><a href="api/kqcircuits.simulations.port.html#kqcircuits.simulations.port.InternalPort.get_etch_polygon">(kqcircuits.simulations.port.InternalPort method)</a>
 </li>
+      </ul></li>
       <li><a href="api/kqcircuits.elements.element.html#kqcircuits.elements.element.Element.get_face_above">get_face_above() (kqcircuits.elements.element.Element method)</a>
 </li>
       <li><a href="api/kqcircuits.elements.element.html#kqcircuits.elements.element.Element.get_face_below">get_face_below() (kqcircuits.elements.element.Element method)</a>
@@ -2231,6 +2257,8 @@
       <li><a href="api/kqcircuits.simulations.cross_section_simulation.html#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.get_unfilled_region">get_unfilled_region() (kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation method)</a>
 </li>
       <li><a href="api/kqcircuits.util.gui_helper.html#kqcircuits.util.gui_helper.get_valid_node_elements">get_valid_node_elements() (in module kqcircuits.util.gui_helper)</a>
+</li>
+      <li><a href="api/kqcircuits.simulations.export.elmer.workflow.html#kqcircuits.simulations.export.elmer.workflow.ElmerWorkflow.gmsh_n_threads">gmsh_n_threads (kqcircuits.simulations.export.elmer.workflow.ElmerWorkflow attribute)</a>
 </li>
       <li><a href="api/kqcircuits.simulations.simulation.html#kqcircuits.simulations.simulation.Simulation.ground_grid_region">ground_grid_region() (kqcircuits.simulations.simulation.Simulation method)</a>
 </li>
@@ -3032,8 +3060,6 @@
         <li><a href="api/kqcircuits.qubits.double_pads_splines.html#module-kqcircuits.qubits.double_pads_splines">module</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li>
     kqcircuits.qubits.qubit
 
@@ -3041,6 +3067,8 @@
         <li><a href="api/kqcircuits.qubits.qubit.html#module-kqcircuits.qubits.qubit">module</a>
 </li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li>
     kqcircuits.qubits.swissmon
 
@@ -3238,6 +3266,13 @@
 </li>
       </ul></li>
       <li>
+    kqcircuits.simulations.export.elmer.workflow
+
+      <ul>
+        <li><a href="api/kqcircuits.simulations.export.elmer.workflow.html#module-kqcircuits.simulations.export.elmer.workflow">module</a>
+</li>
+      </ul></li>
+      <li>
     kqcircuits.simulations.export.export_and_run
 
       <ul>
@@ -3319,6 +3354,13 @@
 
       <ul>
         <li><a href="api/kqcircuits.simulations.layered_simulation.html#module-kqcircuits.simulations.layered_simulation">module</a>
+</li>
+      </ul></li>
+      <li>
+    kqcircuits.simulations.lumped_element
+
+      <ul>
+        <li><a href="api/kqcircuits.simulations.lumped_element.html#module-kqcircuits.simulations.lumped_element">module</a>
 </li>
       </ul></li>
       <li>
@@ -3822,6 +3864,10 @@
 </li>
       <li><a href="api/kqcircuits.simulations.export.simulation_validate.html#kqcircuits.simulations.export.simulation_validate.london_penetration_depth_with_ansys">london_penetration_depth_with_ansys() (in module kqcircuits.simulations.export.simulation_validate)</a>
 </li>
+      <li><a href="api/kqcircuits.simulations.export.simulation_validate.html#kqcircuits.simulations.export.simulation_validate.lumped_elements_with_supported_solution">lumped_elements_with_supported_solution() (in module kqcircuits.simulations.export.simulation_validate)</a>
+</li>
+      <li><a href="api/kqcircuits.simulations.lumped_element.html#kqcircuits.simulations.lumped_element.LumpedElement">LumpedElement (class in kqcircuits.simulations.lumped_element)</a>
+</li>
   </ul></td>
 </tr></table>
 
@@ -4224,6 +4270,8 @@
 </li>
         <li><a href="api/kqcircuits.simulations.export.elmer.mesh_size_helpers.html#module-kqcircuits.simulations.export.elmer.mesh_size_helpers">kqcircuits.simulations.export.elmer.mesh_size_helpers</a>
 </li>
+        <li><a href="api/kqcircuits.simulations.export.elmer.workflow.html#module-kqcircuits.simulations.export.elmer.workflow">kqcircuits.simulations.export.elmer.workflow</a>
+</li>
         <li><a href="api/kqcircuits.simulations.export.export_and_run.html#module-kqcircuits.simulations.export.export_and_run">kqcircuits.simulations.export.export_and_run</a>
 </li>
         <li><a href="api/kqcircuits.simulations.export.export_singularity.html#module-kqcircuits.simulations.export.export_singularity">kqcircuits.simulations.export.export_singularity</a>
@@ -4247,6 +4295,8 @@
         <li><a href="api/kqcircuits.simulations.gds_simulation.html#module-kqcircuits.simulations.gds_simulation">kqcircuits.simulations.gds_simulation</a>
 </li>
         <li><a href="api/kqcircuits.simulations.layered_simulation.html#module-kqcircuits.simulations.layered_simulation">kqcircuits.simulations.layered_simulation</a>
+</li>
+        <li><a href="api/kqcircuits.simulations.lumped_element.html#module-kqcircuits.simulations.lumped_element">kqcircuits.simulations.lumped_element</a>
 </li>
         <li><a href="api/kqcircuits.simulations.partition_region.html#module-kqcircuits.simulations.partition_region">kqcircuits.simulations.partition_region</a>
 </li>
@@ -4379,6 +4429,8 @@
         <li><a href="api/kqcircuits.simulations.export.elmer.elmer_solution.html#kqcircuits.simulations.export.elmer.elmer_solution.ElmerEigenmodeSolution.n_modes">(kqcircuits.simulations.export.elmer.elmer_solution.ElmerEigenmodeSolution attribute)</a>
 </li>
       </ul></li>
+      <li><a href="api/kqcircuits.simulations.export.elmer.workflow.html#kqcircuits.simulations.export.elmer.workflow.ElmerWorkflow.n_workers">n_workers (kqcircuits.simulations.export.elmer.workflow.ElmerWorkflow attribute)</a>
+</li>
       <li><a href="api/kqcircuits.masks.mask_layout.html#kqcircuits.masks.mask_layout.MaskLayout.name">name (kqcircuits.masks.mask_layout.MaskLayout attribute)</a>
 
       <ul>
@@ -4555,10 +4607,10 @@
 </li>
       <li><a href="api/kqcircuits.test_structures.test_structure.html#kqcircuits.test_structures.test_structure.TestStructure.produce_etched_region">produce_etched_region() (kqcircuits.test_structures.test_structure.TestStructure method)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/kqcircuits.elements.waveguide_composite.html#kqcircuits.elements.waveguide_composite.produce_fixed_length_bend">produce_fixed_length_bend() (in module kqcircuits.elements.waveguide_composite)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/kqcircuits.elements.waveguide_composite.html#kqcircuits.elements.waveguide_composite.WaveguideComposite.produce_fixed_length_waveguide">produce_fixed_length_waveguide() (kqcircuits.elements.waveguide_composite.WaveguideComposite static method)</a>
 </li>
       <li><a href="api/kqcircuits.chips.demo.html#kqcircuits.chips.demo.Demo.produce_fluxline">produce_fluxline() (kqcircuits.chips.demo.Demo method)</a>
@@ -4693,6 +4745,8 @@
 </li>
       <li><a href="api/kqcircuits.util.area.html#kqcircuits.util.area.AreaReceiver.put">put() (kqcircuits.util.area.AreaReceiver method)</a>
 </li>
+      <li><a href="api/kqcircuits.simulations.export.elmer.workflow.html#kqcircuits.simulations.export.elmer.workflow.ElmerWorkflow.python_executable">python_executable (kqcircuits.simulations.export.elmer.workflow.ElmerWorkflow attribute)</a>
+</li>
   </ul></td>
 </tr></table>
 
@@ -4759,14 +4813,14 @@
 </li>
       <li><a href="api/kqcircuits.util.geometry_helper.html#kqcircuits.util.geometry_helper.region_with_merged_polygons">region_with_merged_polygons() (in module kqcircuits.util.geometry_helper)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/kqcircuits.util.plugin_startup.html#kqcircuits.util.plugin_startup.register_plugins">register_plugins() (in module kqcircuits.util.plugin_startup)</a>
 </li>
       <li><a href="api/kqcircuits.simulations.export.cross_section.cut_simulation.html#kqcircuits.simulations.export.cross_section.cut_simulation.CutSimulation.regroup_layers">regroup_layers() (kqcircuits.simulations.export.cross_section.cut_simulation.CutSimulation method)</a>
 </li>
       <li><a href="api/kqcircuits.simulations.export.remote_export_and_run.html#kqcircuits.simulations.export.remote_export_and_run.remote_export_and_run">remote_export_and_run() (in module kqcircuits.simulations.export.remote_export_and_run)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/kqcircuits.simulations.export.remote_export_and_run.html#kqcircuits.simulations.export.remote_export_and_run.remote_run_only">remote_run_only() (in module kqcircuits.simulations.export.remote_export_and_run)</a>
 </li>
       <li><a href="api/kqcircuits.masks.mask_layout.html#kqcircuits.masks.mask_layout.MaskLayout.remove_chips">remove_chips (kqcircuits.masks.mask_layout.MaskLayout attribute)</a>
@@ -4787,11 +4841,25 @@
 </li>
       <li><a href="api/kqcircuits.run.html#kqcircuits.run.run">run() (in module kqcircuits.run)</a>
 </li>
+      <li><a href="api/kqcircuits.simulations.export.elmer.workflow.html#kqcircuits.simulations.export.elmer.workflow.ElmerWorkflow.run_elmer">run_elmer (kqcircuits.simulations.export.elmer.workflow.ElmerWorkflow attribute)</a>
+</li>
+      <li><a href="api/kqcircuits.simulations.export.elmer.workflow.html#kqcircuits.simulations.export.elmer.workflow.ElmerWorkflow.run_elmergrid">run_elmergrid (kqcircuits.simulations.export.elmer.workflow.ElmerWorkflow attribute)</a>
+</li>
       <li><a href="api/kqcircuits.simulations.export.export_and_run.html#kqcircuits.simulations.export.export_and_run.run_export_script">run_export_script() (in module kqcircuits.simulations.export.export_and_run)</a>
+</li>
+      <li><a href="api/kqcircuits.simulations.export.elmer.workflow.html#kqcircuits.simulations.export.elmer.workflow.ElmerWorkflow.run_gmsh">run_gmsh (kqcircuits.simulations.export.elmer.workflow.ElmerWorkflow attribute)</a>
+</li>
+      <li><a href="api/kqcircuits.simulations.export.elmer.workflow.html#kqcircuits.simulations.export.elmer.workflow.ElmerWorkflow.run_gmsh_gui">run_gmsh_gui (kqcircuits.simulations.export.elmer.workflow.ElmerWorkflow attribute)</a>
 </li>
       <li><a href="api/kqcircuits.simulations.export.elmer.elmer_solution.html#kqcircuits.simulations.export.elmer.elmer_solution.ElmerCrossSectionSolution.run_inductance_sim">run_inductance_sim (kqcircuits.simulations.export.elmer.elmer_solution.ElmerCrossSectionSolution attribute)</a>
 </li>
+      <li><a href="api/kqcircuits.simulations.export.elmer.workflow.html#kqcircuits.simulations.export.elmer.workflow.ElmerWorkflow.run_klayout_gui">run_klayout_gui (kqcircuits.simulations.export.elmer.workflow.ElmerWorkflow attribute)</a>
+</li>
       <li><a href="api/kqcircuits.run.html#kqcircuits.run.run_kqc">run_kqc() (in module kqcircuits.run)</a>
+</li>
+      <li><a href="api/kqcircuits.simulations.export.elmer.workflow.html#kqcircuits.simulations.export.elmer.workflow.ElmerWorkflow.run_paraview">run_paraview (kqcircuits.simulations.export.elmer.workflow.ElmerWorkflow attribute)</a>
+</li>
+      <li><a href="api/kqcircuits.simulations.export.elmer.workflow.html#kqcircuits.simulations.export.elmer.workflow.ElmerWorkflow.run_paraview_gui">run_paraview_gui (kqcircuits.simulations.export.elmer.workflow.ElmerWorkflow attribute)</a>
 </li>
       <li><a href="api/kqcircuits.simulations.export.export_and_run.html#kqcircuits.simulations.export.export_and_run.run_simulations">run_simulations() (in module kqcircuits.simulations.export.export_and_run)</a>
 </li>
@@ -4811,6 +4879,8 @@
         <li><a href="api/kqcircuits.klayout_view.html#kqcircuits.klayout_view.KLayoutView.save_layout">(kqcircuits.klayout_view.KLayoutView method)</a>
 </li>
       </ul></li>
+      <li><a href="api/kqcircuits.simulations.export.elmer.workflow.html#kqcircuits.simulations.export.elmer.workflow.ElmerWorkflow.sbatch_parameters">sbatch_parameters (kqcircuits.simulations.export.elmer.workflow.ElmerWorkflow attribute)</a>
+</li>
       <li><a href="api/kqcircuits.simulations.export.elmer.elmer_solution.html#kqcircuits.simulations.export.elmer.elmer_solution.ElmerVectorHelmholtzSolution.second_kind_basis">second_kind_basis (kqcircuits.simulations.export.elmer.elmer_solution.ElmerVectorHelmholtzSolution attribute)</a>
 </li>
       <li><a href="api/kqcircuits.elements.smooth_capacitor.html#kqcircuits.elements.smooth_capacitor.segment_points">segment_points() (in module kqcircuits.elements.smooth_capacitor)</a>
@@ -4851,10 +4921,10 @@
 </li>
       <li><a href="api/kqcircuits.simulations.export.solution.html#kqcircuits.simulations.export.solution.Solution">Solution (class in kqcircuits.simulations.export.solution)</a>
 </li>
-      <li><a href="api/kqcircuits.elements.spiral_capacitor.html#kqcircuits.elements.spiral_capacitor.SpiralCapacitor">SpiralCapacitor (class in kqcircuits.elements.spiral_capacitor)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/kqcircuits.elements.spiral_capacitor.html#kqcircuits.elements.spiral_capacitor.SpiralCapacitor">SpiralCapacitor (class in kqcircuits.elements.spiral_capacitor)</a>
+</li>
       <li><a href="api/kqcircuits.elements.spiral_resonator_polygon.html#kqcircuits.elements.spiral_resonator_polygon.SpiralResonatorPolygon">SpiralResonatorPolygon (class in kqcircuits.elements.spiral_resonator_polygon)</a>
 </li>
       <li><a href="api/kqcircuits.junctions.squid.html#kqcircuits.junctions.squid.Squid">Squid (class in kqcircuits.junctions.squid)</a>
@@ -4922,6 +4992,8 @@
       <li><a href="api/kqcircuits.test_structures.test_structure.html#kqcircuits.test_structures.test_structure.TestStructure">TestStructure (class in kqcircuits.test_structures.test_structure)</a>
 </li>
       <li><a href="api/kqcircuits.masks.mask_layout.html#kqcircuits.masks.mask_layout.MaskLayout.text_margin">text_margin (kqcircuits.masks.mask_layout.MaskLayout attribute)</a>
+</li>
+      <li><a href="api/kqcircuits.simulations.export.elmer.workflow.html#kqcircuits.simulations.export.elmer.workflow.ElmerWorkflow.to_dict">to_dict() (kqcircuits.simulations.export.elmer.workflow.ElmerWorkflow method)</a>
 </li>
       <li><a href="api/kqcircuits.util.library_helper.html#kqcircuits.util.library_helper.to_library_name">to_library_name() (in module kqcircuits.util.library_helper)</a>
 </li>
@@ -5013,8 +5085,12 @@
 </li>
       <li><a href="api/kqcircuits.elements.smooth_capacitor.html#kqcircuits.elements.smooth_capacitor.unit_vector">unit_vector() (in module kqcircuits.elements.smooth_capacitor)</a>
 </li>
-      <li><a href="api/kqcircuits.simulations.export.solution.html#kqcircuits.simulations.export.solution.Solution.updated">updated() (kqcircuits.simulations.export.solution.Solution method)</a>
+      <li><a href="api/kqcircuits.simulations.export.elmer.workflow.html#kqcircuits.simulations.export.elmer.workflow.ElmerWorkflow.updated">updated() (kqcircuits.simulations.export.elmer.workflow.ElmerWorkflow method)</a>
+
+      <ul>
+        <li><a href="api/kqcircuits.simulations.export.solution.html#kqcircuits.simulations.export.solution.Solution.updated">(kqcircuits.simulations.export.solution.Solution method)</a>
 </li>
+      </ul></li>
       <li><a href="api/kqcircuits.simulations.export.elmer.elmer_solution.html#kqcircuits.simulations.export.elmer.elmer_solution.ElmerVectorHelmholtzSolution.use_av">use_av (kqcircuits.simulations.export.elmer.elmer_solution.ElmerVectorHelmholtzSolution attribute)</a>
 </li>
   </ul></td>
@@ -5089,12 +5165,12 @@
 </li>
       <li><a href="api/kqcircuits.elements.waveguide_coplanar_curved.html#kqcircuits.elements.waveguide_coplanar_curved.WaveguideCoplanarCurved">WaveguideCoplanarCurved (class in kqcircuits.elements.waveguide_coplanar_curved)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/kqcircuits.elements.waveguide_coplanar_splitter.html#kqcircuits.elements.waveguide_coplanar_splitter.WaveguideCoplanarSplitter">WaveguideCoplanarSplitter (class in kqcircuits.elements.waveguide_coplanar_splitter)</a>
 </li>
       <li><a href="api/kqcircuits.elements.waveguide_coplanar_straight.html#kqcircuits.elements.waveguide_coplanar_straight.WaveguideCoplanarStraight">WaveguideCoplanarStraight (class in kqcircuits.elements.waveguide_coplanar_straight)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/kqcircuits.elements.waveguide_coplanar_taper.html#kqcircuits.elements.waveguide_coplanar_taper.WaveguideCoplanarTaper">WaveguideCoplanarTaper (class in kqcircuits.elements.waveguide_coplanar_taper)</a>
 </li>
       <li><a href="api/kqcircuits.simulations.waveguides_sim.html#kqcircuits.simulations.waveguides_sim.WaveGuidesSim">WaveGuidesSim (class in kqcircuits.simulations.waveguides_sim)</a>
@@ -5107,7 +5183,13 @@
         <li><a href="api/kqcircuits.masks.mask_set.html#kqcircuits.masks.mask_set.MaskSet.with_grid">(kqcircuits.masks.mask_set.MaskSet attribute)</a>
 </li>
       </ul></li>
+      <li><a href="api/kqcircuits.simulations.export.elmer.workflow.html#kqcircuits.simulations.export.elmer.workflow.workflow_filename">workflow_filename() (in module kqcircuits.simulations.export.elmer.workflow)</a>
+</li>
+      <li><a href="api/kqcircuits.simulations.export.elmer.workflow.html#kqcircuits.simulations.export.elmer.workflow.ElmerWorkflow.write">write() (kqcircuits.simulations.export.elmer.workflow.ElmerWorkflow method)</a>
+</li>
       <li><a href="api/kqcircuits.util.export_helper.html#kqcircuits.util.export_helper.write_commit_reference_file">write_commit_reference_file() (in module kqcircuits.util.export_helper)</a>
+</li>
+      <li><a href="api/kqcircuits.simulations.export.elmer.workflow.html#kqcircuits.simulations.export.elmer.workflow.ElmerWorkflow.write_elmer_sifs">write_elmer_sifs (kqcircuits.simulations.export.elmer.workflow.ElmerWorkflow attribute)</a>
 </li>
       <li><a href="api/kqcircuits.util.export_helper.html#kqcircuits.util.export_helper.write_export_machine_versions_file">write_export_machine_versions_file() (in module kqcircuits.util.export_helper)</a>
 </li>

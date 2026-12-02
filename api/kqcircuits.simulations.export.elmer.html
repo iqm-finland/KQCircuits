@@ -4,10 +4,11 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>kqcircuits.simulations.export.elmer &mdash; KQCircuits  documentation</title>
+  <title>kqcircuits.simulations.export.elmer &mdash; KQCircuits 4.9.20 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=34bb78ad" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=eafc0fe6" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
       <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=eeab0646" />
 
   
@@ -18,9 +19,11 @@
   
         <script src="../_static/jquery.js?v=5d32c60e"></script>
         <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+        <script src="../_static/documentation_options.js?v=91021687"></script>
         <script src="../_static/doctools.js?v=888ff710"></script>
         <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+        <script src="../_static/copybutton.js?v=f281be69"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="author" title="About these documents" href="../about.html" />
     <link rel="index" title="Index" href="../genindex.html" />
@@ -256,6 +259,7 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../developer/testing.html">Testing</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../developer/testing.html#unit-tests">Unit tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/testing.html#tox">tox</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../developer/coding_style.html">Coding Style</a></li>
@@ -658,6 +662,10 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.layered_simulation.html">kqcircuits.simulations.layered_simulation</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.layered_simulation.html#kqcircuits.simulations.layered_simulation.LayeredSimulation"><code class="docutils literal notranslate"><span class="pre">LayeredSimulation</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.lumped_element.html">kqcircuits.simulations.lumped_element</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.simulations.lumped_element.html#kqcircuits.simulations.lumped_element.LumpedElement"><code class="docutils literal notranslate"><span class="pre">LumpedElement</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.partition_region.html">kqcircuits.simulations.partition_region</a><ul>
@@ -1156,6 +1164,32 @@
 </li>
 <li class="toctree-l1"><a class="reference internal" href="kqcircuits.simulations.export.elmer.mesh_size_helpers.html">kqcircuits.simulations.export.elmer.mesh_size_helpers</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="kqcircuits.simulations.export.elmer.mesh_size_helpers.html#kqcircuits.simulations.export.elmer.mesh_size_helpers.refine_metal_edges"><code class="docutils literal notranslate"><span class="pre">refine_metal_edges()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="kqcircuits.simulations.export.elmer.workflow.html">kqcircuits.simulations.export.elmer.workflow</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="kqcircuits.simulations.export.elmer.workflow.html#kqcircuits.simulations.export.elmer.workflow.workflow_filename"><code class="docutils literal notranslate"><span class="pre">workflow_filename()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="kqcircuits.simulations.export.elmer.workflow.html#kqcircuits.simulations.export.elmer.workflow.ElmerWorkflow"><code class="docutils literal notranslate"><span class="pre">ElmerWorkflow</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.export.elmer.workflow.html#kqcircuits.simulations.export.elmer.workflow.ElmerWorkflow.run_gmsh"><code class="docutils literal notranslate"><span class="pre">ElmerWorkflow.run_gmsh</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.export.elmer.workflow.html#kqcircuits.simulations.export.elmer.workflow.ElmerWorkflow.run_gmsh_gui"><code class="docutils literal notranslate"><span class="pre">ElmerWorkflow.run_gmsh_gui</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.export.elmer.workflow.html#kqcircuits.simulations.export.elmer.workflow.ElmerWorkflow.run_elmergrid"><code class="docutils literal notranslate"><span class="pre">ElmerWorkflow.run_elmergrid</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.export.elmer.workflow.html#kqcircuits.simulations.export.elmer.workflow.ElmerWorkflow.write_elmer_sifs"><code class="docutils literal notranslate"><span class="pre">ElmerWorkflow.write_elmer_sifs</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.export.elmer.workflow.html#kqcircuits.simulations.export.elmer.workflow.ElmerWorkflow.run_elmer"><code class="docutils literal notranslate"><span class="pre">ElmerWorkflow.run_elmer</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.export.elmer.workflow.html#kqcircuits.simulations.export.elmer.workflow.ElmerWorkflow.run_paraview"><code class="docutils literal notranslate"><span class="pre">ElmerWorkflow.run_paraview</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.export.elmer.workflow.html#kqcircuits.simulations.export.elmer.workflow.ElmerWorkflow.run_paraview_gui"><code class="docutils literal notranslate"><span class="pre">ElmerWorkflow.run_paraview_gui</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.export.elmer.workflow.html#kqcircuits.simulations.export.elmer.workflow.ElmerWorkflow.run_klayout_gui"><code class="docutils literal notranslate"><span class="pre">ElmerWorkflow.run_klayout_gui</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.export.elmer.workflow.html#kqcircuits.simulations.export.elmer.workflow.ElmerWorkflow.python_executable"><code class="docutils literal notranslate"><span class="pre">ElmerWorkflow.python_executable</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.export.elmer.workflow.html#kqcircuits.simulations.export.elmer.workflow.ElmerWorkflow.n_workers"><code class="docutils literal notranslate"><span class="pre">ElmerWorkflow.n_workers</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.export.elmer.workflow.html#kqcircuits.simulations.export.elmer.workflow.ElmerWorkflow.elmer_n_processes"><code class="docutils literal notranslate"><span class="pre">ElmerWorkflow.elmer_n_processes</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.export.elmer.workflow.html#kqcircuits.simulations.export.elmer.workflow.ElmerWorkflow.elmer_n_threads"><code class="docutils literal notranslate"><span class="pre">ElmerWorkflow.elmer_n_threads</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.export.elmer.workflow.html#kqcircuits.simulations.export.elmer.workflow.ElmerWorkflow.gmsh_n_threads"><code class="docutils literal notranslate"><span class="pre">ElmerWorkflow.gmsh_n_threads</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.export.elmer.workflow.html#kqcircuits.simulations.export.elmer.workflow.ElmerWorkflow.delete_meshes"><code class="docutils literal notranslate"><span class="pre">ElmerWorkflow.delete_meshes</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.export.elmer.workflow.html#kqcircuits.simulations.export.elmer.workflow.ElmerWorkflow.sbatch_parameters"><code class="docutils literal notranslate"><span class="pre">ElmerWorkflow.sbatch_parameters</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.export.elmer.workflow.html#kqcircuits.simulations.export.elmer.workflow.ElmerWorkflow.from_any"><code class="docutils literal notranslate"><span class="pre">ElmerWorkflow.from_any()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.export.elmer.workflow.html#kqcircuits.simulations.export.elmer.workflow.ElmerWorkflow.updated"><code class="docutils literal notranslate"><span class="pre">ElmerWorkflow.updated()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.export.elmer.workflow.html#kqcircuits.simulations.export.elmer.workflow.ElmerWorkflow.to_dict"><code class="docutils literal notranslate"><span class="pre">ElmerWorkflow.to_dict()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="kqcircuits.simulations.export.elmer.workflow.html#kqcircuits.simulations.export.elmer.workflow.ElmerWorkflow.write"><code class="docutils literal notranslate"><span class="pre">ElmerWorkflow.write()</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
