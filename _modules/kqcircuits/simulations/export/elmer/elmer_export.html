@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>kqcircuits.simulations.export.elmer.elmer_export &mdash; KQCircuits 4.9.17 documentation</title>
+  <title>kqcircuits.simulations.export.elmer.elmer_export &mdash; KQCircuits  documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=34bb78ad" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=19f00094" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=eafc0fe6" />
@@ -17,7 +17,7 @@
   
         <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
         <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="../../../../../_static/documentation_options.js?v=f7dbf686"></script>
+        <script src="../../../../../_static/documentation_options.js?v=5929fcd5"></script>
         <script src="../../../../../_static/doctools.js?v=888ff710"></script>
         <script src="../../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../../../_static/js/theme.js"></script>
@@ -537,6 +537,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../../../api/kqcircuits.layer_config.example_layer_config.html">kqcircuits.layer_config.example_layer_config</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../../api/kqcircuits.layer_config.stack_info.html">kqcircuits.layer_config.stack_info</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../../../api/kqcircuits.layer_config.stack_info.html#kqcircuits.layer_config.stack_info.FaceInfo"><code class="docutils literal notranslate"><span class="pre">FaceInfo</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../../api/kqcircuits.layer_config.stack_info.html#kqcircuits.layer_config.stack_info.FrameInfo"><code class="docutils literal notranslate"><span class="pre">FrameInfo</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../../api/kqcircuits.layer_config.stack_info.html#kqcircuits.layer_config.stack_info.StackInfo"><code class="docutils literal notranslate"><span class="pre">StackInfo</span></code></a></li>
 </ul>
 </li>
@@ -1557,7 +1558,7 @@
                 <span class="n">_sim_part_echo</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="s2">&quot;Elmer&quot;</span><span class="p">),</span>
                 <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">python_run_cmd</span><span class="si">}</span><span class="s2"> --only-elmer</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span>
                 <span class="n">_sim_part_echo</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="s2">&quot;Paraview&quot;</span><span class="p">),</span>
-                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">python_run_cmd</span><span class="si">}</span><span class="s2"> --only-paraview</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span>
+                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">python_run_cmd</span><span class="si">}</span><span class="s2"> --only-paraview &gt;&gt; log_files/paraview.log</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span>
                 <span class="n">_sim_part_echo</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="s2">&quot;Write results json&quot;</span><span class="p">),</span>
                 <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">python_run_cmd</span><span class="si">}</span><span class="s1"> --write-project-results </span><span class="si">{</span><span class="n">get_log_cmd</span><span class="p">(</span><span class="s2">&quot;write_project_results&quot;</span><span class="p">)</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span>
             <span class="p">]</span>
@@ -1674,15 +1675,8 @@
     <span class="n">mesh_reuse_name</span> <span class="o">=</span> <span class="n">n_sim</span> <span class="o">*</span> <span class="p">[</span><span class="kc">None</span><span class="p">]</span>
     <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_sim</span><span class="p">):</span>
         <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">i</span><span class="p">):</span>
-            <span class="k">if</span> <span class="p">(</span>
-                <span class="n">sim_objects</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">==</span> <span class="n">sim_objects</span><span class="p">[</span><span class="n">j</span><span class="p">]</span>
-                <span class="ow">and</span> <span class="n">sol_objects</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">mesh_size</span> <span class="o">==</span> <span class="n">sol_objects</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">mesh_size</span>
-                <span class="ow">and</span> <span class="n">sol_objects</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">mesh_optimizer</span> <span class="o">==</span> <span class="n">sol_objects</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">mesh_optimizer</span>
-                <span class="ow">and</span> <span class="n">sol_objects</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">tool</span> <span class="o">==</span> <span class="n">sol_objects</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">tool</span>
-            <span class="p">):</span>
-                <span class="n">mesh_reuse_name</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
-                    <span class="n">mesh_reuse_name</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="k">if</span> <span class="n">mesh_reuse_name</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="k">else</span> <span class="p">(</span><span class="n">sim_objects</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">name</span> <span class="o">+</span> <span class="n">sol_objects</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
-                <span class="p">)</span>
+            <span class="k">if</span> <span class="n">sim_objects</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">geometry_equals_to</span><span class="p">(</span><span class="n">sim_objects</span><span class="p">[</span><span class="n">j</span><span class="p">])</span> <span class="ow">and</span> <span class="n">sol_objects</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">mesh_equals_to</span><span class="p">(</span><span class="n">sol_objects</span><span class="p">[</span><span class="n">j</span><span class="p">]):</span>
+                <span class="n">mesh_reuse_name</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">mesh_reuse_name</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="ow">or</span> <span class="p">(</span><span class="n">sim_objects</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">name</span> <span class="o">+</span> <span class="n">sol_objects</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
                 <span class="k">break</span>
 
     <span class="k">if</span> <span class="n">workflow</span><span class="p">[</span><span class="s2">&quot;delete_meshes&quot;</span><span class="p">]</span> <span class="ow">and</span> <span class="nb">any</span><span class="p">(</span><span class="n">mesh_reuse_name</span><span class="p">):</span>
@@ -1818,7 +1812,6 @@
         <span class="n">workflow</span><span class="p">[</span><span class="s2">&quot;gmsh_n_threads&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">gmsh_n_threads</span>
 
         <span class="n">workflow</span><span class="p">[</span><span class="s2">&quot;delete_meshes&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">workflow</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;delete_meshes&quot;</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
-
     <span class="n">parser</span> <span class="o">=</span> <span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span><span class="p">()</span>
     <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;-q&quot;</span><span class="p">,</span> <span class="s2">&quot;--quiet&quot;</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">&quot;store_true&quot;</span><span class="p">)</span>
     <span class="n">args</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse_known_args</span><span class="p">()</span>
@@ -1828,9 +1821,11 @@
             <span class="p">{</span>
                 <span class="s2">&quot;run_gmsh_gui&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>  <span class="c1"># For GMSH: if true, the mesh is shown after it is done</span>
                 <span class="c1"># (for large meshes this can take a long time)</span>
-                <span class="s2">&quot;run_paraview&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>  <span class="c1"># this is visual view of the results</span>
+                <span class="s2">&quot;run_paraview_gui&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>  <span class="c1"># -q: paraview GUI is not opened; pvbatch creates screenshots</span>
             <span class="p">}</span>
         <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">workflow</span><span class="p">[</span><span class="s2">&quot;run_paraview_gui&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
 
     <span class="k">return</span> <span class="n">workflow</span>
 </pre></div>

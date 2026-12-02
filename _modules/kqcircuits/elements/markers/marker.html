@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>kqcircuits.elements.markers.marker &mdash; KQCircuits 4.9.17 documentation</title>
+  <title>kqcircuits.elements.markers.marker &mdash; KQCircuits  documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=34bb78ad" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=19f00094" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=eafc0fe6" />
@@ -17,7 +17,7 @@
   
         <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
         <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="../../../../_static/documentation_options.js?v=f7dbf686"></script>
+        <script src="../../../../_static/documentation_options.js?v=5929fcd5"></script>
         <script src="../../../../_static/doctools.js?v=888ff710"></script>
         <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../../_static/js/theme.js"></script>
@@ -537,6 +537,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../../api/kqcircuits.layer_config.example_layer_config.html">kqcircuits.layer_config.example_layer_config</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../api/kqcircuits.layer_config.stack_info.html">kqcircuits.layer_config.stack_info</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../../api/kqcircuits.layer_config.stack_info.html#kqcircuits.layer_config.stack_info.FaceInfo"><code class="docutils literal notranslate"><span class="pre">FaceInfo</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/kqcircuits.layer_config.stack_info.html#kqcircuits.layer_config.stack_info.FrameInfo"><code class="docutils literal notranslate"><span class="pre">FrameInfo</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../api/kqcircuits.layer_config.stack_info.html#kqcircuits.layer_config.stack_info.StackInfo"><code class="docutils literal notranslate"><span class="pre">StackInfo</span></code></a></li>
 </ul>
 </li>
@@ -1062,8 +1063,6 @@
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Base Class for Markers.&quot;&quot;&quot;</span>
 
     <span class="n">default_type</span> <span class="o">=</span> <span class="n">default_marker_type</span>
-
-    <span class="n">diagonal_squares</span> <span class="o">=</span> <span class="n">Param</span><span class="p">(</span><span class="n">pdt</span><span class="o">.</span><span class="n">TypeInt</span><span class="p">,</span> <span class="s2">&quot;Number of diagonal squares in the marker&quot;</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
     <span class="n">window</span> <span class="o">=</span> <span class="n">Param</span><span class="p">(</span><span class="n">pdt</span><span class="o">.</span><span class="n">TypeBoolean</span><span class="p">,</span> <span class="s2">&quot;Window in airbridge flyover layer&quot;</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
 
 <div class="viewcode-block" id="Marker.create">
@@ -1137,22 +1136,7 @@
         <span class="p">)</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">window</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">alpha</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]:</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">cell</span><span class="o">.</span><span class="n">shapes</span><span class="p">(</span><span class="n">layer_flyover</span><span class="p">)</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="n">pya</span><span class="o">.</span><span class="n">DTrans</span><span class="p">(</span><span class="n">alpha</span><span class="p">)</span> <span class="o">*</span> <span class="n">aflw</span><span class="p">)</span>
-
-        <span class="c1"># marker diagonal</span>
-        <span class="n">sqr</span> <span class="o">=</span> <span class="n">pya</span><span class="o">.</span><span class="n">DBox</span><span class="p">(</span>
-            <span class="n">pya</span><span class="o">.</span><span class="n">DPoint</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span>
-            <span class="n">pya</span><span class="o">.</span><span class="n">DPoint</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span>
-        <span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">diagonals</span> <span class="o">=</span> <span class="n">pya</span><span class="o">.</span><span class="n">Region</span><span class="p">()</span>
-        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">diagonal_squares</span><span class="p">):</span>
-            <span class="n">ds</span> <span class="o">=</span> <span class="n">pya</span><span class="o">.</span><span class="n">DCplxTrans</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="n">pya</span><span class="o">.</span><span class="n">DVector</span><span class="p">(</span><span class="mi">50</span> <span class="o">*</span> <span class="n">i</span> <span class="o">-</span> <span class="mi">3</span> <span class="o">*</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">50</span> <span class="o">*</span> <span class="n">i</span> <span class="o">-</span> <span class="mi">3</span> <span class="o">*</span> <span class="mi">6</span><span class="p">))</span> <span class="o">*</span> <span class="n">sqr</span>
-            <span class="n">insert_to_main_layers</span><span class="p">(</span><span class="n">ds</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">cell</span><span class="o">.</span><span class="n">shapes</span><span class="p">(</span><span class="n">layer_pads</span><span class="p">)</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="n">ds</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">diagonals</span> <span class="o">+=</span> <span class="n">ds</span><span class="o">.</span><span class="n">to_itype</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">dbu</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">cell</span><span class="o">.</span><span class="n">shapes</span><span class="p">(</span><span class="n">layer_protection</span><span class="p">)</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span>
-                <span class="n">pya</span><span class="o">.</span><span class="n">DCplxTrans</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="n">pya</span><span class="o">.</span><span class="n">DVector</span><span class="p">(</span><span class="mi">50</span> <span class="o">*</span> <span class="n">i</span> <span class="o">-</span> <span class="mi">20</span> <span class="o">*</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">50</span> <span class="o">*</span> <span class="n">i</span> <span class="o">-</span> <span class="mi">20</span> <span class="o">*</span> <span class="mi">6</span><span class="p">))</span> <span class="o">*</span> <span class="n">sqr</span>
-            <span class="p">)</span></div>
+                <span class="bp">self</span><span class="o">.</span><span class="n">cell</span><span class="o">.</span><span class="n">shapes</span><span class="p">(</span><span class="n">layer_flyover</span><span class="p">)</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="n">pya</span><span class="o">.</span><span class="n">DTrans</span><span class="p">(</span><span class="n">alpha</span><span class="p">)</span> <span class="o">*</span> <span class="n">aflw</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="Marker.get_marker_locations">

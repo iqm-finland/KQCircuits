@@ -4,7 +4,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>kqcircuits.simulations.cross_section_simulation &mdash; KQCircuits 4.9.17 documentation</title>
+  <title>kqcircuits.simulations.cross_section_simulation &mdash; KQCircuits  documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=34bb78ad" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=eafc0fe6" />
@@ -18,7 +18,7 @@
   
         <script src="../_static/jquery.js?v=5d32c60e"></script>
         <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="../_static/documentation_options.js?v=f7dbf686"></script>
+        <script src="../_static/documentation_options.js?v=5929fcd5"></script>
         <script src="../_static/doctools.js?v=888ff710"></script>
         <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/js/theme.js"></script>
@@ -540,6 +540,7 @@
 <li class="toctree-l3"><a class="reference internal" href="kqcircuits.layer_config.example_layer_config.html">kqcircuits.layer_config.example_layer_config</a></li>
 <li class="toctree-l3"><a class="reference internal" href="kqcircuits.layer_config.stack_info.html">kqcircuits.layer_config.stack_info</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="kqcircuits.layer_config.stack_info.html#kqcircuits.layer_config.stack_info.FaceInfo"><code class="docutils literal notranslate"><span class="pre">FaceInfo</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="kqcircuits.layer_config.stack_info.html#kqcircuits.layer_config.stack_info.FrameInfo"><code class="docutils literal notranslate"><span class="pre">FrameInfo</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="kqcircuits.layer_config.stack_info.html#kqcircuits.layer_config.stack_info.StackInfo"><code class="docutils literal notranslate"><span class="pre">StackInfo</span></code></a></li>
 </ul>
 </li>
@@ -1099,6 +1100,20 @@ the simulation geometry.</p>
 <dt class="sig sig-object py" id="kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.check_material_dict">
 <span class="sig-name descname"><span class="pre">check_material_dict</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.check_material_dict" title="Link to this definition"></a></dt>
 <dd><p>Check that used materials are defined in material_dict and return material_dict as dictionary.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.get_refpoints">
+<span class="sig-name descname"><span class="pre">get_refpoints</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cell</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cell_transf=r0</span> <span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rec_levels=None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.get_refpoints" title="Link to this definition"></a></dt>
+<dd><p>See <cite>get_refpoints</cite>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.geometry_equals_to">
+<span class="sig-name descname"><span class="pre">geometry_equals_to</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#kqcircuits.simulations.cross_section_simulation.CrossSectionSimulation.geometry_equals_to" title="Link to this definition"></a></dt>
+<dd><p>Compare Simulation geometry to another Simulation.</p>
+<p>For Simulations to be considered equal, all data used in <cite>_compute_geometry_key</cite> should match.
+Notable exception of parameter which is not compared is self.name</p>
 </dd></dl>
 
 <dl class="py method">
